@@ -113,7 +113,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <div class="combo" hidden><label for="ami1">Ville de la 2e personne</label><input type="text" id="ami1" role="combobox" aria-expanded="false" aria-controls="ami1L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va1" aria-label="Enlever cette personne" hidden>×</button><div id="ami1L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div><div class="combo" hidden><label for="ami2">Ville de la 3e personne</label><input type="text" id="ami2" role="combobox" aria-expanded="false" aria-controls="ami2L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va2" aria-label="Enlever cette personne" hidden>×</button><div id="ami2L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div>
 <div class="w"><button type="button" id="plus"></button></div>
 <fieldset class="w"><legend>Quel week-end ?</legend><p id="mois">Les billets TGV MAX sont visibles un mois à l’avance.</p><div class="chips" id="we"></div>
-<div id="sema" hidden><label class="ck" for="sem"><input type="checkbox" id="sem">Toute la semaine, pas seulement le week-end</label><label for="nu" id="nuits">Durée du séjour<select id="nu"><option value="0">De 1 à 4 nuits</option><option value="1">1 nuit</option><option value="2">2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option></select></label></div></fieldset>
+<div id="sema" hidden><label class="ck" for="sem"><input type="checkbox" id="sem">Toute la semaine, pas seulement le week-end</label><label for="nu" id="nuits">Durée du séjour<select id="nu"><option value="0">De 1 à 7 nuits</option><option value="1">1 nuit</option><option value="2">2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option></select></label></div></fieldset>
 <label for="d1" class="dt">Aller le<input type="date" id="d1"></label><label for="d2" class="dt">Retour le<input type="date" id="d2"></label>
 <label for="h1"><span id="l1">Partir</span><select id="h1"></select></label><label for="h2"><span id="l2">Revenir</span><select id="h2"></select></label>
 <label class="ck" for="p1"><input type="checkbox" id="p1"><span id="t1"></span></label><label class="ck" for="p2"><input type="checkbox" id="p2"><span id="t2"></span></label>
@@ -252,7 +252,7 @@ const motCiel = p => p >= SOLEIL ? 'soleil' : p >= 35 ? 'éclaircies' : 'couvert
 const semaine = () => S.we === 'tous' && S.sem;
 function toutes(plus) {
   const f = { ...S, ...plus }, l = []; if (!f.sem) return wes.flatMap(w => cherche(w, plusJours(w, 2), plus));
-  const net = { ...plus, p0: false, p1: false, p2: false, p3: false }, nuits = f.nu === '0' ? [1, 2, 3, 4] : [+f.nu];
+  const net = { ...plus, p0: false, p1: false, p2: false, p3: false }, nuits = f.nu === '0' ? [1, 2, 3, 4, 5, 6, 7] : [+f.nu];
   for (let d = $('d1').min; d < info.fin; d = plusJours(d, 1)) for (const n of nuits) { const e = plusJours(d, n); if (e <= info.fin) l.push(...cherche(d, e, net)); }
   return l;
 }
@@ -388,7 +388,7 @@ function vide() {
   // « Peu importe » : proposer toute la semaine, ou toutes les durées.
   if (w === 'tous' && !chezAmi) {
     const set = !S.sem ? { sem: true, nu: '0' } : S.nu !== '0' ? { nu: '0' } : null, l = set ? toutes(set) : [];
-    if (l.length) { plans.push({ set }); bout.unshift(`<button type="button" data-i="${plans.length - 1}"><b>${esc(S.dest ? S.dest : nomsVilles(l))}</b><span>${S.sem ? 'De 1 à 4 nuits, toute la semaine' : 'Toute la semaine, pas seulement le week-end'}</span></button>`); }
+    if (l.length) { plans.push({ set }); bout.unshift(`<button type="button" data-i="${plans.length - 1}"><b>${esc(S.dest ? S.dest : nomsVilles(l))}</b><span>${S.sem ? 'De 1 à 7 nuits, toute la semaine' : 'Toute la semaine, pas seulement le week-end'}</span></button>`); }
   }
   // En dernier recours : garder les dates et lever les filtres de type.
   if (!S.dest && (S.sol || genres || S.gr)) {
