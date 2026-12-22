@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#2447c9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101f5e" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="polices/polices.css">
 <style>
-:root{color-scheme:light dark;--sea:light-dark(#2447c9,#101f5e);--sea2:light-dark(#1b38a8,#0b1747);--land:light-dark(#fff,#2f479f);--near:light-dark(#5571dc,#1a2d78);--on:#fff;--soft:light-dark(#dfe6ff,#c3cffb);--bg:light-dark(#fff,#0c1230);--ink:light-dark(#101a45,#eef1ff);--mut:light-dark(#4d5780,#b3bce4);--line:light-dark(#d3daf3,#2a3568);--pop:light-dark(#e63c1f,#ff6a4d);--sun:#ffd43a;--dot:light-dark(#2447c9,#c3cffb);--maplab:light-dark(#101a45,#fff)}
+:root{color-scheme:light dark;--sea:light-dark(#2447c9,#101f5e);--sea2:light-dark(#1b38a8,#0b1747);--land:light-dark(#fff,#2f479f);--near:light-dark(#5571dc,#1a2d78);--on:#fff;--soft:light-dark(#dfe6ff,#c3cffb);--bg:light-dark(#fff,#0c1230);--ink:light-dark(#101a45,#eef1ff);--mut:light-dark(#4d5780,#b3bce4);--line:light-dark(#d3daf3,#2a3568);--pop:light-dark(#e63c1f,#ff6a4d);--sun:#ffd43a;--a1:light-dark(#007d63,#3fe0b8);--a2:light-dark(#8133e8,#d3a6ff);--dot:light-dark(#2447c9,#c3cffb);--maplab:light-dark(#101a45,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
@@ -31,10 +31,10 @@ label,legend{font-weight:600;font-size:15px}.w{grid-column:1/-1}
 fieldset{border:0;margin:0;padding:0}
 select,input[type=date],input[type=text]{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font:600 16px "Sofia Sans",sans-serif;color:#101a45;background:#fff;border:0;border-radius:6px;color-scheme:light}
 input::placeholder{color:#4d5780;font-weight:400;opacity:1}
-.combo{position:relative}.combo label{display:block}#dest{padding-right:44px;text-overflow:ellipsis}
-#vid{position:absolute;right:0;bottom:0;width:44px;height:46px;border:0;background:none;color:#101a45;font-size:24px;line-height:1}
+.combo{position:relative}.combo label{display:block}#dest,#ami1,#ami2{padding-right:44px;text-overflow:ellipsis}
+.vid{position:absolute;right:0;bottom:0;width:44px;height:46px;border:0;background:none;color:#101a45;font-size:24px;line-height:1}
 .sug{position:absolute;z-index:5;top:100%;left:0;width:max(100%,250px);max-height:310px;overflow-y:auto;margin-top:4px;padding:4px;border-radius:6px;background:#fff;color:#101a45;box-shadow:0 8px 28px #0006}
-#destL{left:auto;right:0}
+#destL,#ami2L{left:auto;right:0}
 .sug div{padding:9px 10px;border-radius:4px;cursor:pointer;min-height:44px;display:flex;align-items:center}.sug [aria-selected=true]{background:#dfe6ff}.sug p{margin:0;padding:10px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -51,11 +51,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 #map .d{cursor:pointer}#map text{font:700 calc(15px*var(--u,1)) "Sofia Sans",sans-serif;fill:var(--maplab);paint-order:stroke;stroke:var(--land);stroke-width:calc(4px*var(--u,1));stroke-linejoin:round;pointer-events:none}
 #map text.sel{font:800 calc(32px*var(--u,1)) "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;fill:var(--pop)}
 #map .rt{fill:none;stroke:var(--pop);stroke-width:calc(4px*var(--u,1));stroke-linecap:round}
+#map .r1{stroke:var(--a1)}#map .r2{stroke:var(--a2)}
+#plus{min-height:44px;padding:0 14px;border:2px dashed var(--soft);border-radius:6px;background:none;color:#fff;font-weight:600;text-align:left}
+#favs{margin-top:18px}#favs h2{font:600 16px/1.3 "Sofia Sans",system-ui,sans-serif}#favs .neuf{background:var(--sun);color:#101a45}#favs .neuf small{color:#101a45;font-weight:600}
+.actes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.actes button,.actes a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:none;color:var(--ink);font-weight:600;text-decoration:none}
+#envoi{margin-top:12px;padding:12px 14px;border-radius:8px;background:light-dark(#eef2ff,#1a2453)}#envoi input{border:1.5px solid var(--mut)}#envoi p{margin:0}
+.idees{margin-top:16px}.idees ul{margin:4px 0 0;padding-left:20px;color:inherit}.idees li{margin:3px 0}
+.grp{grid-column:1/-1}.grp>h3{font-size:26px;margin-bottom:10px;padding-left:12px;border-left:8px solid var(--pop)}.grp.g1>h3{border-color:var(--a1)}.grp.g2>h3{border-color:var(--a2)}
+#recu{margin-bottom:20px;padding:14px 16px;border-radius:8px;background:var(--sun);color:#101a45}#recu b{display:block;font-size:18px}
 #mois{margin:2px 0 8px;font-size:15px;color:var(--soft)}#plan{margin:0}#aide{margin:10px 0 0;color:var(--soft)}
 #cap{display:block;width:100%;min-height:52px;margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#101a45;text-align:left;line-height:1.3}#cap b{font-size:18px}#cap span{display:block;font-weight:600;color:#2447c9;text-decoration:underline}
 #leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}#leg li{display:flex;align-items:center;gap:7px}
 #leg i{flex:none;width:14px;height:14px;border-radius:50%}#leg .o{background:var(--sun);border:3px solid #101a45}#leg .s{background:var(--pop)}#leg .p{width:18px;height:18px;background:var(--dot);border:4px solid var(--land)}
-#leg .al,#leg .re{width:26px;height:0;border-radius:0;border-top:4px solid var(--pop)}#leg .re{border-top-style:dotted}
+#leg .al,#leg .re,#leg .t0,#leg .t1,#leg .t2{width:26px;height:0;border-radius:0;border-top:4px solid var(--pop)}#leg .t0,#leg .t1,#leg .t2{height:12px;border:3px solid #fff;background:var(--pop);border-radius:4px}#leg .t1{background:var(--a1)}#leg .t2{background:var(--a2)}#leg .re{border-top-style:dotted}
 #pick .in{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr)}
 #pick .big{font-size:clamp(56px,10vw,104px);color:var(--pop);line-height:.9;overflow-wrap:anywhere}
 #pick p{margin:8px 0 0}
@@ -81,7 +89,8 @@ ol small{display:block;color:var(--mut);font-size:14px}.chg div{font-weight:600;
 #list button:hover,#list [aria-current=true]{background:light-dark(#eef2ff,#1a2453)}
 #list b{font-size:18px}#list small{grid-column:1/-1;color:var(--mut);font-size:14px}#list span{font-variant-numeric:tabular-nums;font-weight:600}
 .pistes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
-#none button{min-height:60px;padding:12px 16px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);text-align:left;line-height:1.3}#none button b{display:block;font-size:18px}#none button span{font-size:15px}
+#none button[data-fav]{min-height:46px;padding:0 16px;margin-bottom:10px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:600}
+#none button[data-i]{min-height:60px;padding:12px 16px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);text-align:left;line-height:1.3}#none button[data-i] b{display:block;font-size:18px}#none button[data-i] span{font-size:15px}
 footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 [hidden]{display:none!important}
 @media(min-width:680px){#top .in{grid-template-columns:minmax(290px,5fr) minmax(0,6fr);align-items:center}}
@@ -98,8 +107,11 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <p id="net" role="status" hidden>Pas de connexion : ce sont les dernières places gardées sur ton appareil.</p>
 <button type="button" id="inst" aria-expanded="false" hidden>Installer l’appli</button>
 <ol id="ios" style="list-style:decimal" hidden><li style="display:list-item">Ouvre cette page dans Safari.</li><li style="display:list-item">Touche le bouton Partager.</li><li style="display:list-item">Choisis « Sur l’écran d’accueil », puis « Ajouter ».</li></ol>
+<div id="favs" hidden><h2>Mes villes favorites</h2><div class="chips" id="favl"></div></div>
 <form id="f">
-<div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
+<div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" class="vid" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
+<div class="combo" hidden><label for="ami1">Mon ami part de</label><input type="text" id="ami1" role="combobox" aria-expanded="false" aria-controls="ami1L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va1" aria-label="Enlever cet ami" hidden>×</button><div id="ami1L" class="sug" role="listbox" aria-label="Villes de départ de cet ami" hidden></div></div><div class="combo" hidden><label for="ami2">Un autre ami part de</label><input type="text" id="ami2" role="combobox" aria-expanded="false" aria-controls="ami2L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va2" aria-label="Enlever cet ami" hidden>×</button><div id="ami2L" class="sug" role="listbox" aria-label="Villes de départ de cet ami" hidden></div></div>
+<div class="w"><button type="button" id="plus"></button></div>
 <fieldset class="w"><legend>Quel week-end ?</legend><p id="mois">Les billets TGV MAX sont visibles un mois à l’avance.</p><div class="chips" id="we"></div></fieldset>
 <label for="d1" class="dt">Aller le<input type="date" id="d1"></label><label for="d2" class="dt">Retour le<input type="date" id="d2"></label>
 <label for="h1"><span id="l1">Partir</span><select id="h1"></select></label><label for="h2"><span id="l2">Revenir</span><select id="h2"></select></label>
@@ -111,13 +123,14 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 </form></div>
 <figure id="plan"><svg id="map" viewBox="0 0 760 725" role="group" aria-label="Carte des destinations possibles"><path d="M173 166L173 169L162 170L163 163L170 164L173 166ZM149 147L147 152L143 150L142 149L147 147L149 147ZM141 -2L138 1L126 4L111 15L98 13L89 4L82 1L66 2L69 -2L73 -4L64 -6L58 -10L48 -10L34 -2L23 -7L21 -10L21 -15L19 -18L16 -20L20 -24L25 -28L35 -31L59 -42L67 -47L70 -51L78 -66L75 -67L73 -71L75 -77L71 -85L72 -90L60 -90L54 -88L49 -85L44 -84L44 -87L46 -90L137 -90L-26 -90L287 -90L272 -90L283 -85L288 -86L295 -90L336 -90L350 -81L353 -75L354 -61L349 -47L348 -39L345 -34L333 -25L329 -26L331 -21L331 -17L327 -14L323 -13L316 -15L306 -9L313 -6L315 -3L313 2L308 4L294 7L290 9L295 8L299 9L301 14L303 15L313 17L330 16L338 17L337 29L336 31L320 39L316 47L307 47L303 50L280 59L260 55L248 55L232 58L228 58L215 53L208 52L202 49L206 55L197 60L180 62L172 61L175 68L172 70L157 67L154 68L153 70L147 69L136 63L125 62L106 68L102 74L97 89L93 95L87 96L68 84L63 87L53 88L42 92L28 101L23 109L18 111L13 106L8 105L2 106L-1 108L-3 107L-3 103L1 98L12 95L22 86L29 77L34 75L36 71L49 58L52 44L63 40L68 29L85 26L96 26L107 28L119 28L123 25L131 14L153 -10L141 -2ZM218 64L214 66L212 70L210 71L207 71L197 65L195 65L197 63L203 61L207 58L215 61L218 64ZM729 285L734 289L733 295L727 310L727 318L733 318L744 321L746 326L758 332L760 332L769 323L772 324L774 329L771 345L773 349L772 353L765 352L761 349L756 350L754 358L757 367L759 374L758 375L754 375L749 367L746 366L734 371L729 371L727 368L724 358L718 357L716 359L716 372L704 391L706 401L705 403L701 404L699 402L698 398L693 392L695 387L686 384L677 375L676 361L673 361L666 368L660 373L659 374L661 381L655 391L645 397L633 394L623 398L613 400L610 399L605 391L596 380L598 373L595 363L587 361L580 362L574 364L570 369L572 374L569 378L563 382L558 381L557 377L564 372L565 365L562 362L567 349L579 339L581 326L591 320L605 303L607 298L603 297L602 294L606 290L610 288L614 288L617 292L620 292L627 290L631 284L637 281L641 282L652 283L660 282L665 280L677 280L682 278L683 276L677 276L675 276L675 274L676 271L683 268L690 273L694 272L695 273L698 276L712 275L729 285ZM183 573L183 576L187 581L199 583L202 585L201 592L198 597L199 598L204 599L207 595L208 598L213 601L225 606L233 606L242 616L255 614L268 624L280 622L282 623L295 624L300 624L302 613L307 613L328 622L335 624L339 630L338 634L340 641L344 641L352 637L363 642L366 647L368 647L376 643L398 648L398 644L400 643L413 639L425 642L426 646L428 648L429 652L422 654L422 661L426 666L426 676L415 688L381 709L370 722L345 728L320 738L304 754L308 756L313 761L311 764L302 769L299 769L287 790L266 820L254 820L280 820L-90 820L-65 820L-90 820L-66 820L-63 816L-62 810L-69 800L-68 797L-58 788L-60 781L-59 766L-60 758L-61 751L-64 741L-62 738L-57 734L-53 727L-47 721L-39 716L-30 705L-31 700L-34 697L-38 695L-45 695L-46 681L-49 676L-53 677L-59 675L-61 676L-69 675L-75 673L-77 675L-78 679L-80 681L-90 683L-90 680L-90 685L-90 548L-90 551L-80 560L-70 563L-63 561L-42 561L-30 560L-23 560L-12 557L-3 561L14 563L24 567L52 573L62 573L82 567L88 569L96 566L100 566L105 570L123 576L128 571L131 570L144 573L157 579L164 579L174 578L183 573ZM-90 676L-90 662L-90 685L-90 680L-90 683L-80 681L-78 679L-77 675L-75 673L-69 675L-61 676L-59 675L-53 677L-49 676L-46 681L-45 695L-38 695L-34 697L-31 700L-30 705L-39 716L-47 721L-53 727L-57 734L-62 738L-64 741L-61 751L-60 758L-59 766L-60 781L-58 788L-68 797L-69 800L-62 810L-63 816L-66 820L-90 820L-65 820L-90 820L-87 820L-90 820L-90 676ZM559 59L547 59L544 58L542 53L547 45L547 43L550 36L551 33L549 31L540 28L534 22L526 24L521 22L516 18L514 10L512 9L508 13L503 14L499 8L493 12L491 12L487 9L481 12L482 16L481 17L463 11L454 13L448 11L443 10L436 4L441 1L450 0L457 2L469 10L476 9L474 7L466 3L463 0L471 -1L469 -5L460 -15L467 -28L473 -32L486 -50L490 -59L497 -89L500 -90L617 -90L613 -90L608 -72L595 -72L593 -71L594 -68L592 -65L595 -60L599 -59L606 -59L609 -55L608 -47L606 -42L594 -34L593 -31L598 -27L596 -24L595 -22L584 -18L579 -18L576 -16L567 -20L556 -14L556 -11L563 -3L563 0L568 8L569 10L567 17L563 26L563 29L566 30L565 32L556 39L553 39L552 40L554 43L559 46L561 49L559 59ZM473 15L471 21L458 27L454 27L447 23L442 22L437 25L435 25L433 22L431 16L443 14L457 17L463 14L468 17L473 15ZM460 -10L466 -3L460 -2L454 -7L450 -5L448 -8L448 -9L452 -10L460 -10ZM628 549L625 551L626 548L628 549ZM565 104L564 110L566 114L569 118L575 123L582 126L582 132L577 140L576 150L571 147L568 147L559 151L550 147L549 144L553 137L546 125L547 118L553 106L558 100L563 101L565 104ZM731 318L727 318L727 310L729 303L733 315L731 318ZM608 397L613 400L623 398L633 394L645 397L655 391L661 381L659 374L660 373L666 368L673 361L676 361L677 375L686 384L695 387L693 392L698 398L699 402L701 404L705 403L706 401L704 391L716 372L716 359L718 357L724 358L727 368L729 371L734 371L746 366L749 367L754 375L756 376L759 374L754 358L756 350L761 349L765 352L772 353L773 349L771 345L774 331L785 333L788 336L792 338L800 338L806 326L812 324L825 322L837 323L847 319L850 316L850 820L850 676L839 666L831 652L824 647L814 642L807 645L805 643L809 640L808 635L797 620L790 616L786 606L776 604L777 588L773 576L767 566L764 542L761 536L754 531L739 525L717 510L713 509L700 503L692 502L682 508L669 522L659 538L656 541L642 546L631 548L630 541L640 526L638 520L625 523L622 522L606 512L602 508L601 505L602 502L600 496L605 485L608 484L609 482L607 474L604 472L598 470L595 468L592 460L590 457L589 454L592 452L600 453L606 447L611 445L614 435L615 434L608 427L601 415L598 412L597 410L598 405L604 401L608 397ZM771 612L773 616L771 618L772 622L768 619L762 620L758 620L757 617L758 615L769 614L771 612ZM734 750L736 755L742 777L740 784L734 793L735 801L737 806L737 817L733 820L675 820L682 820L675 818L675 809L677 807L678 803L678 792L675 787L672 777L664 766L664 758L666 748L670 752L673 753L678 754L683 752L695 746L703 734L709 732L711 729L712 725L715 724L717 728L720 728L725 731L729 738L733 741L730 747L734 750ZM669 739L667 742L665 742L668 735L671 733L672 735L669 739ZM-78 -90L-21 -90L-26 -85L-27 -80L-30 -66L-36 -56L-42 -52L-35 -45L-40 -42L-46 -41L-57 -43L-62 -39L-66 -45L-68 -40L-71 -38L-78 -38L-89 -37L-90 -35L-90 9L-90 -90L-66 -90L-78 -90ZM729 285L712 275L698 276L695 273L694 272L690 273L683 268L676 271L675 274L675 276L682 276L683 277L676 281L665 280L660 282L652 283L641 282L634 280L633 275L633 268L636 259L636 252L635 247L637 241L641 232L648 207L662 190L662 184L655 181L637 178L632 176L629 171L617 174L613 173L609 174L607 169L602 167L600 168L596 171L594 171L587 160L585 154L581 151L576 150L577 140L582 132L582 126L571 121L566 114L564 105L567 96L577 90L575 80L573 78L569 77L568 75L567 74L570 70L559 59L561 49L559 46L554 43L552 40L553 39L556 39L565 32L566 30L563 29L563 26L567 17L569 10L568 8L563 0L563 -3L556 -11L556 -14L567 -20L576 -16L579 -18L584 -18L595 -22L596 -24L598 -27L593 -31L594 -34L606 -42L608 -47L609 -55L606 -59L599 -59L595 -60L592 -65L594 -68L593 -71L595 -72L608 -72L613 -90L617 -90L610 -90L850 -90L850 289L850 272L850 279L834 281L819 288L814 292L810 293L809 292L802 294L799 294L795 289L794 286L787 285L783 284L773 283L769 296L767 300L761 302L761 297L755 294L755 291L750 287L740 282L735 285L729 285ZM473 15L481 17L482 16L481 12L487 9L491 12L493 12L499 8L503 14L508 13L512 9L514 10L516 18L521 22L526 24L534 22L540 28L547 30L551 33L547 45L542 53L544 58L547 59L559 59L570 70L567 74L568 75L569 77L573 78L575 80L577 90L567 96L565 104L563 101L558 100L553 106L547 118L546 125L553 137L549 144L535 146L524 135L517 131L511 128L504 127L503 118L501 115L504 102L502 101L497 105L494 112L489 115L480 116L471 115L469 112L472 105L469 102L471 95L465 90L460 88L450 88L448 91L445 80L443 79L430 76L428 75L426 66L423 61L420 57L407 62L395 51L394 48L395 45L391 35L425 17L431 16L433 22L435 25L437 25L442 22L447 23L454 27L458 27L471 21L473 15ZM729 303L733 295L734 289L729 285L735 285L740 282L750 287L755 291L755 294L761 297L761 302L767 300L769 296L773 283L783 284L787 285L794 286L795 289L799 294L802 294L809 292L810 293L814 292L819 288L834 281L850 279L850 272L850 289L850 182L850 364L850 316L847 319L837 323L825 322L812 324L806 326L800 338L792 338L788 336L785 333L774 331L772 324L769 323L760 332L758 332L752 330L746 326L744 321L731 318L733 315L729 303ZM352 637L344 641L340 641L338 634L339 630L342 627L352 630L354 633L352 637Z" fill="var(--near)"/><path id="fr" d="M727 616L725 626L729 633L730 663L723 677L722 694L716 710L712 715L698 706L694 701L698 693L690 689L692 681L691 677L685 677L685 675L689 669L689 665L684 661L683 657L688 652L685 648L683 647L686 642L690 634L695 629L706 626L710 621L717 623L719 622L720 618L719 606L721 601L724 600L726 603L727 616ZM637 281L631 284L627 290L624 292L617 292L614 288L610 288L606 290L602 294L603 297L606 297L607 299L591 320L581 326L579 339L567 349L562 360L562 362L565 365L564 372L557 377L558 381L559 382L563 382L569 378L572 374L570 369L574 364L580 362L587 361L596 364L597 370L598 373L596 380L605 391L608 397L604 401L598 405L597 410L598 412L601 415L608 427L615 434L611 445L606 447L600 453L592 452L589 454L590 457L592 460L595 468L598 470L604 472L607 474L609 482L608 484L605 485L600 496L602 502L601 505L602 508L606 512L622 522L625 523L638 520L640 526L630 541L631 548L628 549L626 548L625 551L616 556L601 571L593 576L591 584L586 588L583 590L574 592L565 597L560 595L550 595L543 590L530 586L526 578L517 578L514 576L514 571L507 572L503 574L501 574L501 575L497 576L473 568L470 567L468 563L465 560L458 563L452 570L427 588L417 608L416 613L419 631L425 642L413 639L409 640L400 643L398 644L398 648L376 643L368 647L366 647L363 642L352 637L354 633L352 630L342 627L339 630L335 624L328 622L307 613L302 613L300 624L282 623L280 622L268 624L255 614L242 616L233 606L225 606L213 601L208 598L207 595L204 599L199 598L198 597L201 592L202 585L199 583L187 581L183 576L183 573L191 571L198 563L205 531L210 493L213 486L218 484L214 479L210 485L213 451L218 425L230 435L233 440L237 455L243 462L239 456L235 435L232 429L227 424L212 412L212 408L216 408L220 410L217 397L215 370L203 367L184 356L177 344L171 335L169 331L169 328L173 319L170 314L164 311L168 304L172 303L186 307L175 300L156 302L149 300L148 295L153 289L150 286L147 285L136 286L135 284L138 280L136 278L127 280L122 279L118 273L113 274L109 272L104 272L101 269L82 263L74 263L66 265L62 264L59 261L56 254L44 249L47 246L59 243L61 240L56 237L52 236L49 232L52 230L58 231L65 231L63 228L58 226L42 227L40 220L42 214L51 209L74 202L84 203L91 202L99 198L103 195L114 193L125 197L135 210L140 214L152 207L170 207L173 211L178 203L182 208L204 206L198 203L194 196L194 168L182 148L180 140L180 134L193 135L204 132L209 134L209 140L210 147L215 155L224 154L233 157L245 157L262 161L269 159L276 154L290 151L291 149L283 150L276 146L275 143L279 133L300 122L314 118L330 112L338 106L343 98L347 94L345 91L346 60L347 55L350 50L362 43L388 37L391 35L395 45L394 48L395 51L403 59L407 62L420 57L423 61L426 66L428 75L430 76L443 79L445 80L448 91L450 88L460 88L465 90L471 95L469 102L472 105L469 112L471 115L480 116L489 115L494 112L497 105L502 101L504 102L501 115L503 118L504 127L511 128L517 131L524 135L535 146L549 144L550 147L559 151L568 147L571 147L576 150L581 151L585 154L587 160L594 171L596 171L600 168L602 167L607 169L609 174L613 173L617 174L629 171L632 176L637 178L655 181L662 184L662 190L648 207L641 232L637 241L635 247L636 252L636 259L633 268L633 275L634 280L637 281ZM213 399L211 405L204 394L203 388L208 392L213 399Z" fill="var(--land)"/><g id="g"></g></svg>
 <figcaption><button type="button" id="cap" hidden></button><p id="aide">Touche un point pour voir le trajet.</p>
-<ul id="leg"><li><i class="o"></i>Départ</li><li><i class="s"></i>Destination</li><li><i class="p"></i>Autre ville possible</li><li><i class="al"></i>Aller</li><li><i class="re"></i>Retour</li></ul></figcaption></figure>
+<ul id="leg"></ul></figcaption></figure>
 </div></section>
-<section id="pick" class="band" aria-live="polite"><div class="in"><div id="who"></div><div class="trips" id="trips"></div></div><div class="in" id="none" hidden></div></section>
+<section id="pick" class="band" aria-live="polite"><div class="in" id="recu" hidden></div><div class="in"><div id="who"></div><div class="trips" id="trips"></div></div><div class="in" id="none" hidden></div></section>
 <section id="all" class="band"><div class="in"><div class="bar"><h2 id="n"></h2><label for="tri">Trier par<select id="tri"><option value="stay">Temps sur place</option><option value="fast">Trajet le plus court</option><option value="az">Ordre alphabétique</option></select></label></div><div id="list"></div></div></section>
 <footer class="band"><div class="in">
 <p>Source : <a href="https://ressources.data.sncf.com/explore/dataset/tgvmax/">places MAX JEUNE et MAX SENIOR, SNCF Open Data</a>. Le fichier paraît une fois par jour et couvre 30 jours : une place peut partir ou se libérer entre-temps.</p>
 <p>La page compte un changement au maximum par trajet, le même jour, avec au moins 20 min dans la même gare et 1 h entre deux gares parisiennes. Les gares isolées (Roissy, Massy, Haute-Picardie…) ne sont pas proposées comme destinations.</p>
+<p>Avec des amis, la page garde les villes où chacun a un aller-retour à 0 € et où vous passez au moins 3 h ensemble. Les favoris restent sur ton appareil. Les idées sur place sont des suggestions : vérifie les horaires avant d’y aller.</p>
 <p>Météo : modèle GFS de la NOAA, 16 jours au plus et peu fiable au-delà d’une semaine. « Soleil » garde les villes où il est prévu au moins 60 % de l’ensoleillement d’un ciel dégagé, en moyenne sur le séjour. « Bord de mer » et « Montagne » suivent un classement fait à la main, limité aux villes en bord de mer et à celles en montagne ou à son pied.</p>
 <p>Page personnelle et non officielle, sans lien avec la SNCF. Places publiées par SNCF Voyageurs sous licence ODbL, sans garantie : vérifie toujours sur SNCF Connect avant de t’organiser.</p>
 </div></footer>
@@ -134,17 +147,90 @@ const pad = n => String(n).padStart(2, '0');
 function maintenant() { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours(), n.getMinutes()) / 60000; }
 const XY = (lo, la) => [(lo + 5.6) * Math.cos(46.5 * Math.PI / 180) * 70, (51.6 - la) * 70];
 
-let S = { ville: 'Lille', dest: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, tri: 'stay', sel: null };
+// Idées pour les grandes villes : surtout des lieux en plein air, qui ne dépendent pas d’horaires d’ouverture.
+const IDEES = {
+  "Aix-en-Provence": "Se perdre dans le Vieil Aix, de fontaine en fontaine|Voir la Sainte-Victoire depuis le terrain des peintres, là où Cézanne la peignait|Flâner dans les rues du quartier Mazarin",
+  "Angers": "Faire le tour du château et de ses 17 tours|Descendre vers la Maine puis passer dans le quartier de la Doutre|Marcher ou pédaler autour du lac de Maine",
+  "Annecy": "Longer les canaux de la vieille ville jusqu’au palais de l’Île|Marcher au bord du lac, du pont des Amours à la plage d’Albigny|Monter vers le château pour la vue sur les toits",
+  "Avignon": "Admirer le palais des Papes et sa place|Monter au rocher des Doms pour la vue sur le Rhône et le pont|Suivre la rue des Teinturiers et ses roues à aubes",
+  "Bayonne": "Passer du Grand au Petit Bayonne par les quais de la Nive|Entrer dans la cathédrale et son cloître|Goûter le chocolat de la rue Port-Neuf",
+  "Besançon": "Marcher dans la Boucle, la vieille ville entourée par le Doubs|Suivre le quai Vauban et le pont Battant|Grimper sur une colline voisine pour voir la citadelle",
+  "Biarritz": "Aller au rocher de la Vierge par sa passerelle|Regarder les surfeurs depuis la côte des Basques|Marcher de la Grande Plage jusqu’au phare",
+  "Bordeaux": "Voir la place de la Bourse et son miroir d’eau|Flâner dans le quartier Saint-Pierre puis à Saint-Michel|Longer la Garonne jusqu’aux Chartrons",
+  "Brest": "Traverser la Penfeld en téléphérique jusqu’aux Capucins|Descendre la rue de Saint-Malo, l’une des plus anciennes de la ville|Suivre le vallon du Stang-Alar et son jardin botanique",
+  "Bruxelles": "Voir la Grand-Place de jour puis de nuit|Traverser les galeries Royales Saint-Hubert|Chiner dans les Marolles, place du Jeu de Balle",
+  "Cannes": "Marcher sur la Croisette|Monter dans le Suquet, le vieux quartier, pour la vue sur la baie|Prendre le bateau pour les îles de Lérins",
+  "Chambéry": "Trouver la fontaine des Éléphants|Explorer les passages et les allées cachées du centre ancien|Marcher jusqu’aux Charmettes, sur les pas de Rousseau",
+  "Clermont-Ferrand": "Voir la cathédrale noire, en pierre de lave|Passer de la place de Jaude aux rues de la vieille ville|Aller voir les volcans de la chaîne des Puys",
+  "Colmar": "Longer les canaux de la Petite Venise|Repérer la maison Pfister et la maison des Têtes|Goûter une tarte flambée dans le centre ancien",
+  "Dijon": "Suivre le parcours de la Chouette, au sol, dans le centre|Voir le palais des ducs et la place de la Libération|Marcher autour du lac Kir",
+  "Freiburg": "Voir la cathédrale et le marché de sa place|Suivre les Bächle, les petits ruisseaux des rues|Monter au Schlossberg pour la vue sur la Forêt-Noire",
+  "Grenoble": "Monter au fort de la Bastille pour la vue sur les Alpes|Chercher les fresques de street art dans la ville|Flâner place Saint-André et dans le quartier des Antiquaires",
+  "La Rochelle": "Faire le tour du Vieux-Port et de ses tours|Marcher sous les arcades du centre|Suivre la mer jusqu’à la plage des Minimes",
+  "Le Havre": "Voir l’architecture d’Auguste Perret, classée par l’Unesco|Entrer dans l’église Saint-Joseph et sa tour de lumière|Marcher sur la plage jusqu’à Sainte-Adresse",
+  "Le Mans": "Explorer la cité Plantagenêt et ses maisons à pans de bois|Longer la muraille romaine|Voir les vitraux de la cathédrale Saint-Julien",
+  "Lille": "Voir la Grand-Place et la Vieille Bourse|Flâner dans le Vieux-Lille|Faire le tour de la citadelle et de son parc",
+  "Limoges": "Lever les yeux vers la gare des Bénédictins|Marcher dans la rue de la Boucherie|Profiter des jardins de l’Évêché, au-dessus de la Vienne",
+  "Lorient": "Voir l’ancienne base de sous-marins de Keroman|Marcher sur la plage de Larmor-Plage|Longer le port de plaisance en centre-ville",
+  "Luxembourg": "Suivre le chemin de la Corniche au-dessus de la vallée|Descendre dans le quartier du Grund|Voir le palais grand-ducal et la place Guillaume II",
+  "Lyon": "Traverser les traboules du Vieux-Lyon|Monter à Fourvière pour la vue sur la ville|Flâner sur les pentes de la Croix-Rousse",
+  "Marseille": "Partir du Vieux-Port et se perdre dans le Panier|Monter à Notre-Dame de la Garde|Marcher dans les Calanques ou longer la Corniche",
+  "Metz": "Voir les vitraux de la cathédrale Saint-Étienne, dont ceux de Chagall|Rejoindre le Temple Neuf au bord de la Moselle|Passer par la porte des Allemands",
+  "Montpellier": "Se perdre dans les ruelles de l’Écusson|Monter à la promenade du Peyrou pour la vue|Traverser le quartier Antigone jusqu’au Lez",
+  "Mulhouse": "Voir l’hôtel de ville peint, place de la Réunion|Visiter le musée national de l’Automobile|Suivre les fresques murales du centre",
+  "Nancy": "Voir la place Stanislas de jour et de nuit|Se poser au parc de la Pépinière|Chercher les façades Art nouveau du quartier Nancy Thermal ou de Saurupt",
+  "Nantes": "Suivre la ligne verte, tracée au sol dans toute la ville|Voir le château des ducs et ses remparts|Marcher sur l’île de Nantes, au milieu des anciens chantiers navals",
+  "Nice": "Marcher sur la promenade des Anglais|Monter à la colline du Château pour la vue|Goûter une socca dans le Vieux-Nice",
+  "Nîmes": "Voir les arènes romaines et la Maison Carrée|Se promener aux jardins de la Fontaine|Monter vers la tour Magne",
+  "Orléans": "Voir la cathédrale Sainte-Croix et ses deux tours|Marcher dans la rue de Bourgogne et le centre ancien|Longer la Loire sur les quais",
+  "Paris": "Marcher le long de la Seine, de l’île Saint-Louis à la tour Eiffel|Monter à Montmartre par les petites rues|Flâner dans le Marais jusqu’à la place des Vosges",
+  "Pau": "Voir les Pyrénées depuis le boulevard du même nom|Faire le tour du château où est né Henri IV|Descendre dans le quartier du Hédas",
+  "Perpignan": "Passer par le Castillet et la vieille ville|Voir le palais des rois de Majorque|Prendre un bus vers la plage de Canet-en-Roussillon",
+  "Poitiers": "Se poser place Charles-de-Gaulle, au cœur du centre ancien|Se promener au parc de Blossac, au-dessus du Clain|Monter au belvédère des Dunes pour la vue",
+  "Quimper": "Voir la cathédrale Saint-Corentin et sa nef un peu tordue|Flâner rue Kéréon entre les maisons à pans de bois|Longer l’Odet et ses passerelles",
+  "Reims": "Voir la cathédrale et son ange au sourire|Marcher jusqu’à la porte de Mars|Repérer les façades Art déco du centre",
+  "Rennes": "Flâner entre les maisons à pans de bois du centre|Se promener au parc du Thabor|Le samedi matin, aller au marché des Lices",
+  "Rouen": "Passer sous le Gros-Horloge|Voir la cathédrale peinte par Monet|Suivre la rue Eau-de-Robec et ses petits ponts",
+  "Saint-Malo": "Faire le tour des remparts|À marée basse, rejoindre le Grand Bé à pied, après avoir vérifié l’heure des marées|Marcher sur la longue plage du Sillon",
+  "Saint-Étienne": "Voir le site Le Corbusier, à Firminy|Monter au Crêt de Roc pour la vue sur la ville|Faire un tour à la Cité du design",
+  "Strasbourg": "Voir la cathédrale et sa façade rose|Suivre les canaux de la Petite France jusqu’aux Ponts couverts|Se promener au parc de l’Orangerie, souvent avec des cigognes",
+  "Toulon": "Flâner autour du port et dans la vieille ville|Marcher aux plages du Mourillon|Monter sur le mont Faron pour la vue sur la rade",
+  "Toulouse": "Voir la place du Capitole et la basilique Saint-Sernin|S’asseoir au bord de la Garonne, à la Daurade|Longer le canal du Midi",
+  "Tours": "S’installer place Plumereau, dans le vieux Tours|Voir la cathédrale Saint-Gatien|Marcher au bord de la Loire",
+  "Valence": "Voir la maison des Têtes et la vieille ville|Trouver le kiosque des amoureux de Peynet|Se promener au parc Jouvet",
+  "Vannes": "Longer les remparts et leurs jardins|Trouver la maison de Vannes et sa Femme, sculptées dans le bois|Marcher du port jusqu’à la presqu’île de Conleau, au bord du golfe"
+};
+
+let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, tri: 'stay', sel: null };
 let P, info, wes = [], res = [], cur = null, sac = [], rangs = {}, pos = {}, anim = 0, meteo = null, genre = {};
+// Un trajet reçu par lien ne remplace pas les réglages gardés, tant que la personne n'a rien changé.
+let lien = null, nbAmis = 0;
+const SITE = 'https://juliopatato.github.io/TGVMAX/';
+const amis = () => [...new Set([S.ami1, S.ami2])].filter(v => v && v !== S.ville);
+// Les voyageurs d'un résultat : la personne qui cherche, puis ses amis.
+const gens = x => [x, ...(x.amis || [])], depart = (x, i) => i ? x.amis[i - 1].de : S.ville;
 const cle = x => x.ville + '|' + x.aller;
-const garde = () => { try { localStorage.setItem('tgvmax-public', JSON.stringify(S)); } catch {} };
+const garde = () => { if (!lien) try { localStorage.setItem('tgvmax-public', JSON.stringify(S)); } catch {} };
 
 // « plus » remplace des réglages de S (ex. { p3: true }).
 const criteres = (aller, retour, plus) => {
   const f = { ...S, ...plus };
   return { ville: f.ville, aller, retour, allerMoins: f.p0, allerPlus: f.p1, retourPlus: f.p2, retourPlus2: f.p3, h1: f.h1, h2: f.h2, direct: f.di, maintenant: maintenant() };
 };
-const cherche = (aller, retour, plus) => chercher(P, rangs, criteres(aller, retour, plus)).filter(x => {
+// Trajets d'un ami pour les mêmes dates, par destination. Gardés en mémoire : la recherche de pistes les demande souvent.
+const memo = new Map();
+function trajetsAmi(v, aller, retour, plus) {
+  const o = criteres(aller, retour, { ...plus, ville: v }), k = JSON.stringify(o);
+  if (!memo.has(k)) { if (memo.size > 400) memo.clear(); memo.set(k, new Map(chercher(P, rangs, o).map(x => [x.ville, x]))); }
+  return memo.get(k);
+}
+// Avec des amis : seulement les villes où tout le monde peut aller, avec au moins 3 h ensemble.
+const cherche = (aller, retour, plus) => {
+  const l = seul(aller, retour, plus), am = amis(); if (!am.length || !l.length) return l;
+  const m = am.map(v => trajetsAmi(v, aller, retour, plus));
+  return l.filter(x => m.every(q => q.has(x.ville))).map(x => ({ ...x, amis: m.map((q, i) => ({ ...q.get(x.ville), de: am[i] })) })).filter(x => sejour(x) >= 180);
+};
+const seul = (aller, retour, plus) => chercher(P, rangs, criteres(aller, retour, plus)).filter(x => {
   if (S.dest) return x.ville === S.dest;
   const f = { ...S, ...plus };
   return (!f.gr || x.rang === 2) && (!(f.mer || f.mon) || (f.mer && genre[x.ville] === 'mer') || (f.mon && genre[x.ville] === 'montagne')) && (!f.sol || (ciel(x)?.moy ?? -1) >= SOLEIL);
@@ -163,11 +249,19 @@ const motCiel = p => p >= SOLEIL ? 'soleil' : p >= 35 ? 'éclaircies' : 'couvert
 // Tous les résultats pour les dates choisies, avec des critères modifiés au besoin.
 const portee = plus => S.we === 'dates' ? (S.d1 && S.d2 > S.d1 ? cherche(S.d1, S.d2, plus) : []) : (S.we === 'tous' ? wes : [S.we]).flatMap(w => cherche(w, plusJours(w, 2), plus));
 const perso = () => S.d1 && S.d2 && S.d2 > S.d1 ? cherche(S.d1, S.d2) : [];
-const sejour = x => x.retours[x.r].dep - x.allers[x.a].arr, route = x => { const a = x.allers[x.a], r = x.retours[x.r]; return a.arr - a.dep + r.arr - r.dep; };
+// Temps sur place, ou temps ensemble s'il y a des amis.
+const sejour = x => Math.min(...gens(x).map(g => g.retours[g.r].dep)) - Math.max(...gens(x).map(g => g.allers[g.a].arr));
+const route = x => gens(x).reduce((t, g) => { const a = g.allers[g.a], r = g.retours[g.r]; return t + a.arr - a.dep + r.arr - r.dep; }, 0);
 
 function calcule() {
   if (S.dest === S.ville) S.dest = $('dest').value = '';
+  if (S.ami2 === S.ami1 || S.ami2 === S.ville) S.ami2 = '';
+  if (S.ami1 === S.ville) S.ami1 = '';
+  if (!S.ami1) { S.ami1 = S.ami2; S.ami2 = ''; }
   $('vid').hidden = !S.dest;
+  const na = amis().length; nbAmis = Math.max(nbAmis, na);
+  for (const i of [1, 2]) { $('ami' + i).value = S['ami' + i]; $('ami' + i).parentNode.hidden = nbAmis < i; $('va' + i).hidden = nbAmis < i; }
+  $('plus').textContent = nbAmis ? '+ Ajouter un autre ami' : '+ Partir avec un ami d’une autre ville'; $('plus').parentNode.hidden = nbAmis > 1;
   $('gr').closest('label').hidden = $('ty').hidden = !!S.dest;
   const loin = d => !meteo || d > meteo.fin;
   $('mt').textContent = !meteo ? 'Prévisions météo indisponibles : la case Soleil ne peut rien trouver.' : `Soleil : prévisions du ${court(meteo.calcul.slice(0, 10))}, jusqu’au ${jour(meteo.fin)} ${dt(meteo.fin).getDate()} ${MM[dt(meteo.fin).getMonth()].replace(".", "")}.` + (S.mer && S.mon ? ' Mer et montagne cochées : l’une ou l’autre.' : '');
@@ -182,6 +276,7 @@ function calcule() {
   $('t0').textContent = a ? 'Je peux partir ' + jour(plusJours(a, -1)) : 'Je peux partir la veille'; $('t3').textContent = b ? 'Je peux rentrer ' + jour(plusJours(b, 2)) : 'Je peux rentrer deux jours après';
   $('t1').textContent = a ? 'Je peux partir ' + jour(plusJours(a, 1)) : 'Je peux partir le lendemain'; $('t2').textContent = b ? 'Je peux rentrer ' + jour(plusJours(b, 1)) : 'Je peux rentrer le lendemain';
   sac = [];
+  favoris();
 }
 function tire() {
   sac = sac.filter(x => res.includes(x));
@@ -253,14 +348,19 @@ function vide() {
   const w = S.we, a = w === 'dates' ? S.d1 : w === 'tous' ? wes[0] : w, b = w === 'dates' ? S.d2 : a && plusJours(a, 2);
   if (!(a && b && b > a)) return '<h2>Choisis tes dates</h2><p>La date de retour doit être après celle de l’aller.</p>';
   const genres = S.dest ? '' : [S.mer && 'en bord de mer', S.mon && 'à la montagne'].filter(Boolean).join(' ou '), quand = w === 'tous' ? '' : ' ' + plage(a, b);
-  const titre = S.dest ? `Aucun aller-retour à 0 € ${esc(S.ville)} – ${esc(S.dest)}${quand}` : `Aucune ${S.gr ? 'grande ' : ''}ville${genres ? ' ' + genres : ''}${S.sol ? ' au soleil' : ''} à 0 €${quand}`;
+  const titre = amis().length ? (S.dest ? `Pas de rendez-vous possible à ${esc(S.dest)}${quand}` : `Aucune ${S.gr ? 'grande ' : ''}ville${genres ? ' ' + genres : ''}${S.sol ? ' au soleil' : ''} où vous retrouver à 0 €${quand}`) : S.dest ? `Aucun aller-retour à 0 € ${esc(S.ville)} – ${esc(S.dest)}${quand}` : `Aucune ${S.gr ? 'grande ' : ''}ville${genres ? ' ' + genres : ''}${S.sol ? ' au soleil' : ''} à 0 €${quand}`;
   let motif = '';
-  if (S.dest && w !== 'tous') {
+  const am = amis(), chezAmi = S.dest && am.includes(S.dest);
+  if (am.length && w !== 'tous') {
+    const v = [S.ville, ...am], de = (q, i) => i ? new Set(trajetsAmi(q, a, b).keys()) : new Set(chercher(P, rangs, criteres(a, b)).map(x => x.ville));
+    const sans = v.filter((q, i) => { const t = de(q, i); return S.dest ? !t.has(S.dest) : !t.size; });
+    motif = chezAmi ? `${S.dest} est déjà la ville de départ d’un ami. Choisis une autre destination, ou enlève cet ami.` : sans.length ? `Pas d’aller-retour à 0 €${S.dest ? ' vers ' + S.dest : ''} depuis ${sans.join(' et ')}.` : 'Chacun a des trajets, mais pas vers la même ville au même moment, avec tes réglages actuels.';
+  } else  if (S.dest && w !== 'tous') {
     const m = sens(P, criteres(a, b), S.dest);
     motif = m.aller && m.retour ? 'Il y a des places dans les deux sens, mais tes horaires les écartent.' : m.aller ? 'Il y a un aller, mais pas de retour à ces dates.' : m.retour ? 'Il y a un retour, mais pas d’aller à ces dates.' : 'Ni aller ni retour à ces dates.';
   } else if (S.sol && !S.dest && w !== 'tous' && (!meteo || b > meteo.fin)) motif = meteo ? `Les prévisions s’arrêtent au ${jour(meteo.fin)} ${court(meteo.fin)} : la météo de ces dates n’est pas encore connue.` : 'Les prévisions météo n’ont pas pu être chargées.';
   else if (genres || S.sol) motif = 'Avec tes réglages actuels, aucune ville de ce type n’a à la fois un aller et un retour.';
-  plans = pistes(a, b);
+  plans = chezAmi ? [] : pistes(a, b);
   const maj = t => t[0].toUpperCase() + t.slice(1);
   const bout = plans.map((p, i) => `<button type="button" data-i="${i}"><b>${esc(S.dest ? S.dest : nomsVilles(p.l))}</b><span>${maj([p.quand, p.w && plage(p.w, plusJours(p.w, 2)), ...p.t].filter(Boolean).join(', '))}</span></button>`);
   // En dernier recours : garder les dates et lever les filtres de type.
@@ -268,24 +368,28 @@ function vide() {
     const set = { sol: false, mer: false, mon: false, gr: false }, seul = S.sol && (genres || S.gr) && { sol: false };
     for (const x of [seul, set].filter(Boolean)) { const l = portee(x); if (l.length) { plans.push({ set: x }); bout.push(`<button type="button" data-i="${plans.length - 1}"><b>${esc(nomsVilles(l))}</b><span>${x === seul || !(genres || S.gr) ? 'Sans tenir compte de la météo' : 'Tous les types de ville'}, mêmes dates</span></button>`); break; } }
   }
-  return `<h2>${titre}</h2>${motif ? `<p>${motif}</p>` : ''}` + (bout.length ? `<p><b>Ce qui marche, en un clic :</b></p><div class="pistes">${bout.join('')}</div>` : `<p>Rien non plus aux autres dates. Essaie une autre ville de départ, ou actualise les places demain.</p>`);
+  return `<h2>${titre}</h2>${motif ? `<p>${motif}</p>` : ''}${S.dest ? `<p>${F.villes.includes(S.dest) ? esc(S.dest) + ' est dans tes favoris : ses nouveaux week-ends seront signalés en haut de la page.' : 'Ajoute ' + esc(S.dest) + ' à tes favoris : ses nouveaux week-ends seront signalés en haut de la page.'}</p><p>${boutonFav(S.dest)}</p>` : ''}` + (bout.length ? `<p><b>Ce qui marche, en un clic :</b></p><div class="pistes">${bout.join('')}</div>` : `<p>Rien non plus aux autres dates. Essaie une autre ville de départ, ou actualise les places demain.</p>`);
 }
+// Du premier départ au dernier retour.
+const bornes = x => [gens(x).map(g => g.allers[g.a].trains[0].date).sort()[0], gens(x).map(g => g.retours[g.r].trains[0].date).sort().at(-1)];
+const boutonFav = v => `<button type="button" data-fav="${esc(v)}">${F.villes.includes(v) ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}</button>`;
 function dessine() {
   const x = cur;
   $('who').parentNode.hidden = !x; $('none').hidden = !!x;
   $('go').disabled = !S.dest && !res.length; $('go').textContent = S.dest ? 'Plutôt au hasard' : x ? 'Une autre destination' : 'Surprends-moi';
   if (x) {
     const nb = x.allers[x.a].trains.length + x.retours[x.r].trains.length, st = sejour(x);
-    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(x.allers[x.a].trains[0].date, x.retours[x.r].trains[0].date).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div><p>${st < 180 ? '<b class="tight">Ces deux horaires ne laissent pas le temps de visiter.</b>' : `<b>${duree(st)} sur place</b>, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${nb} réservations à 0 €, à faire train par train. MAX JEUNE en autorise 6 à la fois.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a>`;
-    $('trips').innerHTML = trajet('Aller', 'oa', x.allers, x.a) + trajet('Retour', 'or', x.retours, x.r);
+    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(...bornes(x)).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div><p>${st < 180 ? `<b class="tight">${x.amis ? 'Ces horaires ne vous laissent presque pas de temps ensemble.' : 'Ces deux horaires ne laissent pas le temps de visiter.'}</b>` : x.amis ? `<b>${duree(st)} ensemble sur place.</b>` : `<b>${duree(st)} sur place</b>, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${x.amis ? 'Réservations à 0 €, train par train : ' + gens(x).map((g, i) => `${g.allers[g.a].trains.length + g.retours[g.r].trains.length} depuis ${esc(depart(x, i))}`).join(', ') + '.' : nb + ' réservations à 0 €, à faire train par train.'} MAX JEUNE en autorise 6 à la fois${x.amis ? ' par personne' : ''}.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}${IDEES[x.ville] ? `<div class="idees"><b>À faire sur place</b><ul>${IDEES[x.ville].split('|').map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a><div class="actes"><button type="button" id="part" aria-expanded="false">Partager ce week-end</button>${boutonFav(x.ville)}</div><div id="envoi" hidden></div>`;
+    const deux = (g, i) => trajet('Aller', 'oa' + i, g.allers, g.a) + trajet('Retour', 'or' + i, g.retours, g.r);
+    $('trips').innerHTML = x.amis ? gens(x).map((g, i) => `<div class="grp g${i}"><h3>Depuis ${esc(depart(x, i))}</h3><div class="trips">${deux(g, i)}</div></div>`).join('') : deux(x, 0);
   } else $('none').innerHTML = vide();
   const tri = { az: (a, b) => a.ville.localeCompare(b.ville, 'fr'), fast: (a, b) => route(a) - route(b), stay: (a, b) => sejour(b) - sejour(a) }[S.tri];
   const l = [...res].sort(tri);
-  $('n').textContent = l.length ? (S.dest ? S.dest + ', ' + l.length + ' week-ends possibles' : S.we === 'tous' ? l.length + ' week-ends possibles' : l.length + (l.length > 1 ? ' villes possibles' : ' ville possible')) : '';
+  $('n').textContent = l.length ? (S.dest ? S.dest + ', ' + l.length + ' week-ends possibles' : S.we === 'tous' ? l.length + (l.length > 1 ? ' week-ends possibles' : ' week-end possible') : l.length + (l.length > 1 ? ' villes' : ' ville') + (amis().length ? ' où vous retrouver' : l.length > 1 ? ' possibles' : ' possible')) : '';
   $('all').hidden = !l.length || (S.dest && l.length < 2);
   $('list').innerHTML = l.map(y => {
     const a = y.allers[y.a], r = y.retours[y.r], q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`, v = [...new Set([a, r].flatMap(t => t.trains.length > 1 ? [t.trains[0].v2] : []))];
-    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${y === x}"><b>${esc(y.ville)}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + '<br>' : ''}${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
+    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${y === x}"><b>${esc(y.ville)}${F.villes.includes(y.ville) ? ' ★' : ''}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + '<br>' : ''}${y.amis ? gens(y).map((g, i) => `${esc(depart(y, i))} : ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('<br>') : `${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}`}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
   }).join('');
   carte(x);
 }
@@ -315,32 +419,34 @@ function carte(x) {
   let r = '';
   const uniq = new Map(); for (const y of res) if (!uniq.has(y.ville)) uniq.set(y.ville, y);
   for (const v of uniq.keys()) if (v !== x?.ville) reserve(v, 5);
-  reserve(S.ville, 9);
+  const departs = [S.ville, ...(x?.amis ? x.amis.map(g => g.de) : amis())], viaQui = new Map();
+  for (const v of departs) reserve(v, 9);
   if (x) {
     reserve(x.ville, 11);
-    const trains = [[x.allers[x.a], 0], [x.retours[x.r], 1]].flatMap(([t, retour]) => t.trains.map(y => [y, retour]));
-    for (const [y] of trains) for (const v of [y.v1, y.v2]) if (v !== x.ville && v !== S.ville && !vu.has(v)) { vu.add(v); reserve(v, 7); }
+    const trains = gens(x).flatMap((g, i) => [[g.allers[g.a], 0], [g.retours[g.r], 1]].flatMap(([t, retour]) => t.trains.map(y => [y, retour, i])));
+    for (const [y, , i] of trains) for (const v of [y.v1, y.v2]) if (v !== x.ville && !departs.includes(v) && !vu.has(v)) { vu.add(v); viaQui.set(v, i); reserve(v, 7); }
     place(x.ville, 'sel');
     for (const v of vu) place(v, 'via');
     // Aller et retour se courbent chacun de leur côté, pour rester distincts.
-    for (const [y, retour] of trains) {
-      const a = pt(y.v1), b = pt(y.v2); if (!a || !b) continue;
-      r += `<path class="rt" d="M${a.map(n => n.toFixed())}Q${((a[0] + b[0]) / 2 + (b[1] - a[1]) * .14).toFixed()} ${((a[1] + b[1]) / 2 - (b[0] - a[0]) * .14).toFixed()} ${b.map(n => n.toFixed())}"${retour ? ` stroke-dasharray="${(.1 * u).toFixed(2)} ${(8 * u).toFixed(2)}"` : ''}/>`;
+    for (const [y, retour, i] of trains) {
+      const a = pt(y.v1), b = pt(y.v2), k = .14 + .09 * i; if (!a || !b) continue;
+      r += `<path class="rt r${i}" d="M${a.map(n => n.toFixed())}Q${((a[0] + b[0]) / 2 + (b[1] - a[1]) * k).toFixed()} ${((a[1] + b[1]) / 2 - (b[0] - a[0]) * k).toFixed()} ${b.map(n => n.toFixed())}"${retour ? ` stroke-dasharray="${(.1 * u).toFixed(2)} ${(8 * u).toFixed(2)}"` : ''}/>`;
     }
   }
-  place(S.ville, 'o');
+  for (const v of departs) place(v, 'o');
   const rond = (p, n, reste) => `<circle cx="${p[0].toFixed()}" cy="${p[1].toFixed()}" r="${(n * u).toFixed(1)}" ${reste}/>`;
   for (const y of [...uniq.values()].sort((a, b) => b.rang - a.rang)) {
     const p = pt(y.ville); if (!p) continue; const on = x && y.ville === x.ville;
     dots.push(`<g class="d" data-k="${esc(cle(on ? x : y))}" data-x="${p[0]}" data-y="${p[1]}"><title>${esc(y.ville)}</title>${rond(p, on ? 10 : y.rang === 2 ? 6.5 : 4.5, `fill="${on ? 'var(--pop)' : 'var(--dot)'}" stroke="var(--land)" stroke-width="${(1.5 * u).toFixed(1)}"`)}</g>`);
     if (!on && y.rang === 2 && !vu.has(y.ville)) place(y.ville, '');
   }
-  const o = pt(S.ville), via = [...vu].map(v => pt(v)).filter(Boolean).map(p => rond(p, 5, `fill="var(--land)" stroke="var(--pop)" stroke-width="${(3 * u).toFixed(1)}" pointer-events="none"`)).join('');
-  $('g').innerHTML = r + dots.join('') + via + (o ? rond(o, 8, `fill="var(--sun)" stroke="#101a45" stroke-width="${(3 * u).toFixed(1)}"`) : '') + lab.join('');
+  const via = [...vu].filter(v => pt(v)).map(v => rond(pt(v), 5, `fill="var(--land)" stroke="var(--${['pop', 'a1', 'a2'][viaQui.get(v)]})" stroke-width="${(3 * u).toFixed(1)}" pointer-events="none"`)).join('');
+  $('g').innerHTML = r + dots.join('') + via + departs.filter(v => pt(v)).map(v => rond(pt(v), 8, `fill="var(--sun)" stroke="#101a45" stroke-width="${(3 * u).toFixed(1)}"`)).join('') + lab.join('');
+  $('leg').innerHTML = [['o', 'Départ'], ['s', 'Destination'], ['p', 'Autre ville possible'], ...(x?.amis ? departs.map((v, i) => ['t' + i, 'Depuis ' + esc(v)]) : []), ['al', 'Aller'], ['re', 'Retour']].map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join('');
   $('cap').hidden = !x; $('aide').hidden = !res.length;
-  if (x) $('cap').innerHTML = `<b>${esc(x.ville)}</b>, ${duree(sejour(x))} sur place<span>Voir les horaires</span>`;
+  if (x) $('cap').innerHTML = `<b>${esc(x.ville)}</b>, ${duree(sejour(x))} ${x.amis ? 'ensemble' : 'sur place'}<span>Voir les horaires</span>`;
 }
-function change() { clearTimeout(anim); const k = S.sel; calcule(); choisir(res.find(x => cle(x) === k) || (res.length ? tire() : null)); }
+function change() { clearTimeout(anim); const k = S.sel; calcule(); choisir(res.find(x => cle(x) === k) || (res.length ? tire() : null)); if (lien) montreLien(); }
 function surprise() {
   clearTimeout(anim);
   if (S.dest) { S.dest = $('dest').value = ''; change(); }
@@ -350,13 +456,87 @@ function surprise() {
   const montre = () => { choisir(fin); if (innerWidth < 680) $('go').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); };
   (function pas() { if (!n--) return montre(); carte(res[Math.floor(Math.random() * res.length)]); anim = setTimeout(pas, 60 + (9 - n) * 14); })();
 }
-function champs() { for (const i of ['ville', 'dest', 'd1', 'd2', 'h1', 'h2', 'tri']) $(i).value = S[i]; for (const i of ['p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'di']) $(i).checked = S[i]; }
+function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'tri']) $(i).value = S[i]; for (const i of ['p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'di']) $(i).checked = S[i]; }
+
+// Villes favorites, gardées sur l'appareil. « vus » retient les jours possibles à la dernière visite, tous réglages ouverts :
+// un week-end n'est « nouveau » que si de nouvelles places sont parues, pas parce qu'un réglage a changé.
+let F = { villes: [], vus: {} };
+try { Object.assign(F, JSON.parse(localStorage.getItem('tgvmax-favoris') || '{}')); } catch {}
+const gardeF = () => { try { localStorage.setItem('tgvmax-favoris', JSON.stringify(F)); } catch {} };
+const couples = x => x.allers.flatMap(a => x.retours.map(r => a.trains[0].date + '>' + r.trains[0].date));
+function favoris() {
+  const l = F.villes.filter(v => v !== S.ville && rangs[v]);
+  $('favs').hidden = !l.length; if (!l.length) return;
+  const par = plus => wes.map(w => new Map(chercher(P, rangs, criteres(w, plusJours(w, 2), plus)).map(x => [x.ville, x])));
+  const k = v => S.ville + '|' + v;
+  if (l.some(v => F.vus[k(v)]?.maj !== info.maj)) {
+    const tout = par({ p0: true, p1: true, p2: true, p3: true, h1: '00:00', h2: '00:00', di: false });
+    for (const v of l) {
+      const e = F.vus[k(v)]; if (e?.maj === info.maj) continue;
+      const la = [...new Set(tout.flatMap(m => m.has(v) ? couples(m.get(v)) : []))];
+      F.vus[k(v)] = { maj: info.maj, avant: e ? e.la : la, la };
+    }
+    gardeF();
+  }
+  const moi = par();
+  $('favl').innerHTML = l.map(v => {
+    const w = wes.filter((_, i) => moi[i].has(v)), avant = new Set(F.vus[k(v)].avant), neuf = w.filter(d => !couples(moi[wes.indexOf(d)].get(v)).some(c => avant.has(c)));
+    return { v, w, neuf };
+  }).sort((a, b) => b.neuf.length - a.neuf.length || b.w.length - a.w.length || a.v.localeCompare(b.v, 'fr'))
+    .map(({ v, w, neuf }) => `<button type="button" data-v="${esc(v)}" data-w="${neuf.length === 1 ? neuf[0] : 'tous'}"${neuf.length ? ' class="neuf"' : ''}>★ ${esc(v)}<small>${neuf.length ? 'Nouveau : ' + (neuf.length > 1 ? neuf.length + ' week-ends' : plage(neuf[0], plusJours(neuf[0], 2))) : w.length ? w.length + ' week-end' + (w.length > 1 ? 's' : '') : 'rien pour l’instant'}</small></button>`).join('');
+}
+function basculeFav(v) {
+  if (F.villes.includes(v)) { F.villes = F.villes.filter(q => q !== v); for (const k in F.vus) if (k.endsWith('|' + v)) delete F.vus[k]; } else F.villes.push(v);
+  gardeF(); favoris(); dessine(); document.querySelector('#pick [data-fav]')?.focus({ preventScroll: true });
+}
+
+// Lien vers le site public, qui rouvre le même week-end avec les mêmes trains.
+function adresse(x) {
+  const g = gens(x), p = new URLSearchParams({ de: S.ville, a: x.ville, du: x.aller, au: x.retour }), jours = (f, d) => g.some(q => f(q).trains[0].date === d);
+  const al = q => q.allers[q.a], re = q => q.retours[q.r];
+  const j = [jours(al, plusJours(x.aller, -1)), jours(al, plusJours(x.aller, 1)), jours(re, plusJours(x.retour, 1)), jours(re, plusJours(x.retour, 2))].map(Number).join('');
+  if (j !== '0000') p.set('j', j);
+  if (x.amis) p.set('amis', x.amis.map(q => q.de).join('~'));
+  p.set('t', g.map(q => al(q).dep + '-' + re(q).dep).join('~'));
+  return SITE + '#' + p;
+}
+function message(x) {
+  const q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`;
+  return `Week-end à ${x.ville} à 0 € avec TGV MAX, ${plage(...bornes(x))}\n` + gens(x).map((g, i) => `Depuis ${depart(x, i)} : aller ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('\n');
+}
+async function partage() {
+  const x = cur, url = adresse(x), text = message(x), z = $('envoi');
+  if (!z.hidden) { z.hidden = true; $('part').setAttribute('aria-expanded', 'false'); return; }
+  if (navigator.share) try { await navigator.share({ title: 'Week-end à ' + x.ville, text, url }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+  z.innerHTML = `<label for="url">Lien à envoyer<input type="text" id="url" readonly value="${esc(url)}"></label><div class="actes"><button type="button" id="copie">Copier le lien</button><a href="https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a></div><p id="dit" role="status"></p>`;
+  z.hidden = false; $('part').setAttribute('aria-expanded', 'true');
+}
+async function copie() {
+  const c = $('url'); c.focus(); c.select(); let ok = false;
+  try { await navigator.clipboard.writeText(c.value); ok = true; } catch { try { ok = document.execCommand('copy'); } catch {} }
+  $('dit').textContent = ok ? 'Lien copié.' : 'Le lien est sélectionné : copie-le avec ton clavier ou un appui long.';
+}
+// Lit un trajet reçu. Rend null si l'adresse n'en contient pas.
+function lisLien(noms) {
+  const p = new URLSearchParams(location.hash.slice(1)), de = p.get('de'), a = p.get('a'), du = p.get('du'), au = p.get('au'), date = /^20\d\d-\d\d-\d\d$/;
+  if (!noms.includes(de) || !noms.includes(a) || !date.test(du) || !date.test(au) || au <= du) return null;
+  const j = /^[01]{4}$/.test(p.get('j') || '') ? p.get('j') : '0000', am = (p.get('amis') || '').split('~').filter(v => noms.includes(v));
+  return { de, a, du, au, j, am, t: (p.get('t') || '').split('~').map(x => x.split('-').map(Number)) };
+}
+// Reprend les trains exacts du lien, ou dit ce qui a changé.
+function montreLien() {
+  const x = cur && cur.ville === lien.a ? cur : null; let pareil = !!x;
+  if (x) { gens(x).forEach((g, i) => { const [d, f] = lien.t[i] || [], a = g.allers.findIndex(q => q.dep === d), r = g.retours.findIndex(q => q.dep === f); if (a < 0 || r < 0) pareil = false; else { g.a = a; g.r = r; } }); dessine(); }
+  $('recu').innerHTML = `<b>On t’a envoyé un week-end à ${esc(lien.a)}, ${plage(...(pareil ? bornes(x) : [lien.du, lien.au]))}</b>` + (pareil ? 'Tous les trains ont encore des places à 0 €. Il faut l’abonnement MAX JEUNE pour les réserver.' : x ? 'Un des trains n’a plus de place à 0 €. Voici un autre horaire possible.' : 'Il n’y a plus de places à 0 € pour ce trajet.');
+  $('recu').hidden = false; $('pick').scrollIntoView({ behavior: 'auto' });
+}
+function quitteLien() { if (!lien) return; lien = null; $('recu').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch {} }
 
 // Champs Ville de départ et Destination : liste des grosses villes de France au départ, toutes les gares du fichier dès qu'on tape.
 const GROSSES = ['Paris', 'Marseille', 'Lyon', 'Toulouse', 'Nice', 'Nantes', 'Montpellier', 'Strasbourg', 'Bordeaux', 'Lille', 'Rennes', 'Reims', 'Toulon', 'Saint-Étienne', 'Le Havre', 'Grenoble', 'Dijon', 'Angers', 'Nîmes', 'Clermont-Ferrand'];
 const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\bst(e?) /g, 'saint$1 ');
 function combo(id, noms) {
-  const ch = $(id), li = $(id + 'L'), dest = id === 'dest';
+  const ch = $(id), li = $(id + 'L'), dest = id !== 'ville', ami = id.startsWith('ami');
   const base = noms.map(v => ({ v, k: [v, ...Object.values(info.gares).filter(g => g[1] === v).map(g => g[0])].map(simple) }));
   let opts = [], act = -1;
   const trouve = t => {
@@ -369,7 +549,7 @@ function combo(id, noms) {
     const t = tout ? '' : ch.value.trim();
     opts = t ? trouve(t).slice(0, 12).map(o => o[1]) : [...(dest ? [''] : []), ...GROSSES.filter(v => noms.includes(v) && !(dest && v === S.ville))];
     act = t && opts.length ? 0 : -1;
-    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : 'Au hasard'}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
+    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : ami ? 'Personne' : 'Au hasard'}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? ami ? 'C’est aussi ta ville de départ : pas besoin de l’ajouter.' : 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
     li.hidden = false; li.scrollTop = 0; ch.setAttribute('aria-expanded', 'true'); marque();
   };
   const prend = v => { ferme(); ch.value = v; if (v !== S[id]) { S[id] = v; change(); } };
@@ -385,7 +565,7 @@ function combo(id, noms) {
   li.addEventListener('click', e => { const o = e.target.closest('[data-n]'); if (o) { prend(opts[+o.dataset.n]); ch.blur(); } });
   // En quittant le champ : une saisie sans ambiguïté est prise, sinon l'ancien choix revient.
   ch.addEventListener('blur', () => { if (li.hidden) return; const t = ch.value.trim(), l = t ? trouve(t) : []; prend(!t ? (dest ? '' : S[id]) : l.length && (l[0][0] === 0 || l.length === 1) ? l[0][1] : S[id]); });
-  if (dest) $('vid').addEventListener('click', () => prend(''));
+  if (dest) $({ dest: 'vid', ami1: 'va1', ami2: 'va2' }[id]).addEventListener('click', () => { if (ami) nbAmis = Math.max(0, amis().length - (S[id] ? 1 : 0)); if (S[id]) prend(''); else { ferme(); ch.value = ''; change(); } });
 }
 
 async function demarre(d) {
@@ -403,11 +583,18 @@ async function demarre(d) {
   const noms = Object.keys(rangs).filter(v => rangs[v]).sort((a, b) => a.localeCompare(b, 'fr'));
   if (!noms.includes(S.ville)) S.ville = 'Lille';
   if (!noms.includes(S.dest)) S.dest = '';
-  combo('ville', noms); combo('dest', noms);
+  combo('ville', noms); combo('dest', noms); combo('ami1', noms); combo('ami2', noms);
+  for (const i of ['ami1', 'ami2']) if (!noms.includes(S[i])) S[i] = '';
   for (const i of ['h1', 'h2']) $(i).innerHTML = '<option value="00:00">à toute heure</option>' + Array.from({ length: 17 }, (_, k) => `<option value="${pad(k + 6)}:00">après ${k + 6} h</option>`).join('');
   const n = new Date(), auj = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`, deb = auj > info.debut ? auj : info.debut;
   for (let x = plusJours(deb, -1); plusJours(x, 2) <= info.fin; x = plusJours(x, 1)) if (dt(x).getDay() === 5) wes.push(x);
   for (const i of ['d1', 'd2']) { $(i).min = deb; $(i).max = info.fin; if (S[i] && (S[i] < deb || S[i] > info.fin)) S[i] = ''; }
+  lien = lisLien(noms);
+  if (lien) {
+    const f = [...lien.j].map(c => c === '1');
+    Object.assign(S, { ville: lien.de, dest: lien.a, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p3: f[3], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du });
+    if (wes.includes(lien.du) && lien.au === plusJours(lien.du, 2)) S.we = lien.du; else { S.we = 'dates'; S.d1 = lien.du >= deb ? lien.du : ''; S.d2 = lien.du >= deb && lien.au <= info.fin ? lien.au : ''; }
+  }
   if (S.we && S.we !== 'tous' && S.we !== 'dates' && !wes.includes(S.we)) S.we = null;
   const m = new Date(info.maj), vieux = Date.now() - m > 30 * 36e5;
   $('maj').className = vieux ? 'old' : '';
@@ -416,11 +603,16 @@ async function demarre(d) {
   $('mois').textContent = `Les billets TGV MAX sont visibles un mois à l’avance. Aujourd’hui, tu peux chercher jusqu’au ${jour(info.fin)} ${dt(info.fin).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.`;
   cadrer();
   champs(); change();
+  for (const e of ['change', 'click']) $('f').addEventListener(e, quitteLien, true);
+  addEventListener('hashchange', () => { if (lisLien(noms)) location.reload(); });
+  $('plus').addEventListener('click', () => { nbAmis = Math.min(2, amis().length + 1); calcule(); choisir(res.find(x => cle(x) === S.sel) || cur); $('ami' + nbAmis).focus(); });
+  $('favl').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; quitteLien(); S.dest = b.dataset.v; S.we = b.dataset.w; champs(); change(); $('pick').scrollIntoView({ behavior: 'auto' }); });
+  $('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fav) basculeFav(b.dataset.fav); else if (b.id === 'part') partage(); else if (b.id === 'copie') copie(); });
   $('f').addEventListener('submit', e => { e.preventDefault(); surprise(); });
   $('f').addEventListener('change', e => { const t = e.target; if (!(t.id in S) || t.type === 'text') return; S[t.id] = t.type === 'checkbox' ? t.checked : t.value; change(); });
   $('we').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.we = b.dataset.v; if (S.we === 'dates' && !S.d1 && wes[0]) { S.d1 = wes[0]; S.d2 = plusJours(wes[0], 2); champs(); } change(); document.querySelector(`#we [data-v="${S.we}"]`).focus(); });
   $('tri').addEventListener('change', e => { S.tri = e.target.value; garde(); dessine(); });
-  $('trips').addEventListener('change', e => { cur[e.target.id === 'oa' ? 'a' : 'r'] = +e.target.value; const i = e.target.id; dessine(); $(i).focus(); });
+  $('trips').addEventListener('change', e => { gens(cur)[+e.target.id[2]][e.target.id[1]] = +e.target.value; const i = e.target.id; dessine(); $(i).focus(); });
   $('none').addEventListener('click', e => {
     const b = e.target.closest('[data-i]'), p = b && plans[+b.dataset.i]; if (!p) return;
     Object.assign(S, p.set); if (p.w) S.we = p.w;
