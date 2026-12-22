@@ -23,7 +23,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.pages2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,7 +41,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub met parfois quelques secondes à voir le fichier qu'il vient de recevoir : on attend, puis on réessaie une fois.
+      - run: sleep 10
       - id: pages
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 45
+      - id: pages2
+        if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
   # GitHub coupe les tâches planifiées d'un dépôt public resté 60 jours sans activité.
