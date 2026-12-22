@@ -24,7 +24,7 @@ h1{font-size:clamp(38px,5vw,52px)}h2{font-size:34px}
 #top{background:var(--sea);color:var(--on)}
 #top .in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 36px}
 h1 small{font:600 17px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--soft);white-space:nowrap}
-#inst{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0 0 14px;padding:0 14px;border:0;border-radius:22px;background:var(--sun);color:#101a45;font-weight:700}#inst svg{width:18px;height:18px}#tuto{margin:0 0 18px;padding:14px 16px;border-radius:8px;background:#fff;color:#101a45}#tuto h2{font-size:26px}#tuto ol{list-style:decimal;margin:8px 0 0;padding-left:22px}#tuto li{display:list-item;margin:6px 0}#tuto p{margin:10px 0 0;font-size:15px}#tuto button{min-height:44px;margin:12px 8px 0 0;padding:0 14px;border:2px solid #101a45;border-radius:6px;background:none;font-weight:600}#tuto :focus-visible{outline-color:var(--pop)}#nono{margin:2px 0 0;font-size:15px;color:var(--soft)}#net{margin:8px 0 0;color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
+#inst{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0 0 14px;padding:0 14px;border:0;border-radius:22px;background:var(--sun);color:#101a45;font-weight:700}#inst svg{width:18px;height:18px}#tuto{margin:0 0 18px;padding:14px 16px;border-radius:8px;background:#fff;color:#101a45}#tuto h2{font-size:26px}#tuto ol{list-style:decimal;margin:8px 0 0;padding-left:22px}#tuto li{display:list-item;margin:6px 0}#tuto p{margin:10px 0 0;font-size:15px}#tuto button{min-height:44px;margin:12px 8px 0 0;padding:0 14px;border:2px solid #101a45;border-radius:6px;background:none;font-weight:600}#tuto :focus-visible{outline-color:var(--pop)}#bas{margin-top:18px}#bas #inst{margin:0}#bas #tuto{margin:12px 0 0;border:1.5px solid var(--mut)}#nono{margin:2px 0 0;font-size:15px;color:var(--soft)}#net{margin:8px 0 0;color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
 #maj{margin:8px 0 0;color:var(--soft)}#maj.old{color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:18px}
 label,legend{font-weight:600;font-size:15px}.w{grid-column:1/-1}
@@ -103,7 +103,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 .bar label,.bar select,.book{width:100%}.book{justify-content:center;min-height:52px}ol li{grid-template-columns:62px 18px minmax(0,1fr)}}
 </style></head><body>
 <section id="top" class="band"><div class="in">
-<div><button type="button" id="inst" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Installer l’appli</button><div id="tuto" role="region" aria-label="Installer l’appli" hidden></div><h1>Où partir en TGV MAX ? <small>by JulioPatato</small></h1><p id="maj">Chargement des places à 0 €…</p>
+<div><button type="button" id="inst" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>Installer l’appli</span></button><div id="tuto" role="region" aria-label="Installer l’appli" hidden></div><h1>Où partir en TGV MAX ? <small>by JulioPatato</small></h1><p id="maj">Chargement des places à 0 €…</p>
 <p id="net" role="status" hidden>Pas de connexion : ce sont les dernières places gardées sur ton appareil.</p>
 <p id="nono">Site non officiel, sans lien avec la SNCF.</p>
 <div id="favs" hidden><h2>Mes villes favorites</h2><div class="chips" id="favl"></div></div>
@@ -132,6 +132,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <p>À plusieurs, la page garde les villes où chacun a un aller-retour à 0 € et où vous passez au moins 3 h ensemble. Les favoris restent sur ton appareil. Les idées sur place sont des suggestions : vérifie les horaires avant d’y aller.</p>
 <p>Météo : modèle GFS de la NOAA, 16 jours au plus et peu fiable au-delà d’une semaine. « Soleil » garde les villes où il est prévu au moins 60 % de l’ensoleillement d’un ciel dégagé, en moyenne sur le séjour. « Bord de mer » et « Montagne » suivent un classement fait à la main, limité aux villes en bord de mer et à celles en montagne ou à son pied.</p>
 <p>Page personnelle et non officielle, sans lien avec la SNCF. Places publiées par SNCF Voyageurs sous licence ODbL, sans garantie : vérifie toujours sur SNCF Connect avant de t’organiser.</p>
+<div id="bas"></div>
 </div></footer>
 <script src="trajets.js"></script>
 <script type="module">
@@ -647,17 +648,26 @@ function etapesInstall() {
   return ['Touche le menu ⋮ du navigateur.', `Choisis ${ajoute} ou ${g('Installer')}.`, 'Confirme.'];
 }
 let invite = null;
-$('inst').hidden = installee || !mobile;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; $('inst').hidden = installee; });
+// Une fois l'appli installée, le bouton descend en bas de page, pour pouvoir la réinstaller. Safari ne prévient pas de
+// l'installation : le tuto a donc un bouton « C'est fait ». Dans l'appli elle-même, il n'y a pas de bouton.
+let deja = false; try { deja = localStorage.getItem('tgvmax-installee') === '1'; } catch {}
+function range() {
+  $('inst').hidden = installee || !(mobile || invite);
+  if (deja && $('inst').parentNode.id !== 'bas') { $('bas').append($('inst'), $('tuto')); $('inst').querySelector('span').textContent = 'Réinstaller l’appli'; }
+}
+function estInstallee() { deja = true; try { localStorage.setItem('tgvmax-installee', '1'); } catch {} montreTuto(false); range(); }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; range(); });
 const montreTuto = oui => { $('tuto').hidden = !oui; $('inst').setAttribute('aria-expanded', oui); };
-addEventListener('appinstalled', () => { $('inst').hidden = true; montreTuto(false); });
+addEventListener('appinstalled', estInstallee);
+if (installee) estInstallee(); else range();
 $('inst').addEventListener('click', async () => {
-  if (invite) { const i = invite; invite = null; i.prompt(); if ((await i.userChoice).outcome === 'accepted') $('inst').hidden = true; return; }
+  if (invite) { const i = invite; invite = null; i.prompt(); if ((await i.userChoice).outcome === 'accepted') estInstallee(); return; }
   if (!$('tuto').hidden) return montreTuto(false);
-  $('tuto').innerHTML = `<h2>Installer l’appli TGV MAX!</h2><ol>${etapesInstall().map(t => `<li>${t}</li>`).join('')}</ol>${dansAppli ? '<button type="button" data-copie>Copier l’adresse</button>' : ''}<button type="button" data-ferme>Fermer</button><p role="status"></p>`;
+  $('tuto').innerHTML = `<h2>Installer l’appli TGV MAX!</h2><ol>${etapesInstall().map(t => `<li>${t}</li>`).join('')}</ol>${dansAppli ? '<button type="button" data-copie>Copier l’adresse</button>' : '<button type="button" data-fait>C’est fait</button>'}<button type="button" data-ferme>Fermer</button><p role="status"></p>`;
   montreTuto(true);
 });
 $('tuto').addEventListener('click', async e => {
+  if (e.target.closest('[data-fait]')) estInstallee();
   if (e.target.closest('[data-ferme]')) { montreTuto(false); $('inst').focus(); }
   if (e.target.closest('[data-copie]')) { let ok = true; try { await navigator.clipboard.writeText(SITE); } catch { ok = false; } $('tuto').querySelector('p').textContent = ok ? 'Adresse copiée.' : 'Copie cette adresse : ' + SITE; }
 });
