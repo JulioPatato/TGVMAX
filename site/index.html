@@ -8,6 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="manifest" href="appli.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple.png">
+<meta name="apple-mobile-web-app-title" content="Week-ends MAX">
+<meta name="theme-color" content="#2447c9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101f5e" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="polices/polices.css">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#2447c9,#101f5e);--sea2:light-dark(#1b38a8,#0b1747);--land:light-dark(#fff,#2f479f);--near:light-dark(#5571dc,#1a2d78);--on:#fff;--soft:light-dark(#dfe6ff,#c3cffb);--bg:light-dark(#fff,#0c1230);--ink:light-dark(#101a45,#eef1ff);--mut:light-dark(#4d5780,#b3bce4);--line:light-dark(#d3daf3,#2a3568);--pop:light-dark(#e63c1f,#ff6a4d);--sun:#ffd43a;--dot:light-dark(#2447c9,#c3cffb);--maplab:light-dark(#101a45,#fff)}
@@ -20,6 +24,7 @@ h1{font-size:clamp(38px,5vw,52px)}h2{font-size:34px}
 #top{background:var(--sea);color:var(--on)}
 #top .in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 36px}
 h1 small{font:600 17px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+#inst{min-height:44px;margin-top:12px;padding:0 16px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;font-weight:600}#ios{margin:10px 0 0;padding:10px 14px 10px 32px;border-radius:6px;background:var(--sea2)}#net{margin:8px 0 0;color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
 #maj{margin:8px 0 0;color:var(--soft)}#maj.old{color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:18px}
 label,legend{font-weight:600;font-size:15px}.w{grid-column:1/-1}
@@ -90,6 +95,9 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 </style></head><body>
 <section id="top" class="band"><div class="in">
 <div><h1>Où partir en TGV MAX ? <small>by JulioPatato</small></h1><p id="maj">Chargement des places à 0 €…</p>
+<p id="net" role="status" hidden>Pas de connexion : ce sont les dernières places gardées sur ton appareil.</p>
+<button type="button" id="inst" aria-expanded="false" hidden>Installer l’appli</button>
+<ol id="ios" style="list-style:decimal" hidden><li style="display:list-item">Ouvre cette page dans Safari.</li><li style="display:list-item">Touche le bouton Partager.</li><li style="display:list-item">Choisis « Sur l’écran d’accueil », puis « Ajouter ».</li></ol>
 <form id="f">
 <div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
 <fieldset class="w"><legend>Quel week-end ?</legend><div class="chips" id="we"></div></fieldset>
@@ -429,4 +437,29 @@ async function demarre(d) {
   $('list').addEventListener('click', e => { const x = parCle(e); if (x) { clearTimeout(anim); choisir(x); $('pick').scrollIntoView({ behavior: 'auto' }); } });
 }
 demarre();
+
+// Appli : installation, copie hors connexion et places toujours fraîches.
+navigator.serviceWorker?.register('sw.js').catch(() => {});
+const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let invite = null;
+$('inst').hidden = installee || !iphone;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; $('inst').hidden = false; });
+addEventListener('appinstalled', () => { $('inst').hidden = $('ios').hidden = true; });
+$('inst').addEventListener('click', async () => {
+  if (invite) { invite.prompt(); await invite.userChoice; invite = null; $('inst').hidden = true; }
+  else { $('ios').hidden = !$('ios').hidden; $('inst').setAttribute('aria-expanded', !$('ios').hidden); }
+});
+// Une appli reste ouverte longtemps : à chaque retour dessus, elle recharge si de nouvelles places sont parues.
+async function fraiche() {
+  if (document.visibilityState !== 'visible') return;
+  try {
+    const r = await fetch('infos.json'), copie = r.headers.has('X-Copie');
+    $('net').hidden = !copie;
+    if (!copie && r.ok && (!info || (await r.json()).maj > info.maj)) location.reload();
+  } catch { $('net').hidden = !info; }
+}
+for (const e of ['online', 'offline']) addEventListener(e, fraiche);
+document.addEventListener('visibilitychange', fraiche);
+addEventListener('load', () => setTimeout(fraiche, 1500));
 </script></body></html>

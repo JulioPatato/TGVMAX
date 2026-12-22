@@ -4,6 +4,8 @@ Un site qui propose des week-ends en train à 0 € avec l'abonnement MAX JEUNE 
 
 Le site se met à jour tout seul chaque matin (`.github/workflows/site.yml`) : places de la SNCF, puis météo.
 
+Il s'installe aussi comme une appli, depuis le bouton « Installer l'appli » (`site/appli.webmanifest`, `site/sw.js`). Hors connexion, il montre les dernières places gardées.
+
 ## Mise en route
 Dans **Settings → Pages**, choisir **GitHub Actions** comme source, puis lancer « Mettre le site à jour » dans l'onglet **Actions**.
 

@@ -1,0 +1,17 @@
+{
+  "id": "/TGVMAX/",
+  "name": "Où partir en TGV MAX ?",
+  "short_name": "Week-ends MAX",
+  "description": "Des week-ends en train à 0 € avec TGV MAX JEUNE, au hasard ou vers la ville de ton choix.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2447c9",
+  "theme_color": "#2447c9",
+  "icons": [
+    { "src": "icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/512-pleine.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
