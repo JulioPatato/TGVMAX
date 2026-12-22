@@ -1,4 +1,6 @@
-# Où partir en TGV MAX ?
+# Patato Max
+
+**Où partir en TGV MAX ?**
 
 Un site qui propose des week-ends en train à 0 € avec l'abonnement MAX JEUNE : destination au hasard ou choisie, aller et retour assortis, changements de gare, météo sur place.
 

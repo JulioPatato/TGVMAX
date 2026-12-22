@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Week-ends TGV MAX</title>
+<title>Patato Max, week-ends à 0 € avec TGV MAX</title>
 <meta name="description" content="Où partir en train à 0 € avec TGV MAX JEUNE ? Choisis ta ville et ton week-end, ou laisse le hasard proposer une destination avec l’aller, le retour et les changements.">
-<meta property="og:title" content="Où partir en TGV MAX ?">
+<meta property="og:title" content="Patato Max : où partir en TGV MAX ?">
 <meta property="og:description" content="Où partir en train à 0 € avec TGV MAX JEUNE ? Choisis ta ville et ton week-end, ou laisse le hasard proposer une destination avec l’aller, le retour et les changements.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="appli.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple.png">
-<meta name="apple-mobile-web-app-title" content="TGV MAX!">
+<meta name="apple-mobile-web-app-title" content="Patato Max">
 <meta name="theme-color" content="#2447c9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101f5e" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="polices/polices.css">
 <style>
@@ -24,6 +24,7 @@ h1{font-size:clamp(38px,5vw,52px)}h2{font-size:34px}
 #top{background:var(--sea);color:var(--on)}
 #top .in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 36px}
 h1 small{font:600 17px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+#sous{margin:6px 0 0;font:700 clamp(24px,2.6vw,30px)/1.1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
 #inst{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0 0 14px;padding:0 14px;border:0;border-radius:22px;background:var(--sun);color:#101a45;font-weight:700}#inst svg{width:18px;height:18px}#tuto{margin:0 0 18px;padding:14px 16px;border-radius:8px;background:#fff;color:#101a45}#tuto h2{font-size:26px}#tuto ol{list-style:decimal;margin:8px 0 0;padding-left:22px}#tuto li{display:list-item;margin:6px 0}#tuto p{margin:10px 0 0;font-size:15px}#tuto button{min-height:44px;margin:12px 8px 0 0;padding:0 14px;border:2px solid #101a45;border-radius:6px;background:none;font-weight:600}#tuto :focus-visible{outline-color:var(--pop)}#bas{margin-top:18px}#bas #inst{margin:0}#bas #tuto{margin:12px 0 0;border:1.5px solid var(--mut)}#nono{margin:2px 0 0;font-size:15px;color:var(--soft)}#net{margin:8px 0 0;color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
 #maj{margin:8px 0 0;color:var(--soft)}#maj.old{color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:18px}
@@ -59,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .idees{margin-top:16px}.idees ul{margin:4px 0 0;padding-left:20px;color:inherit}.idees li{margin:3px 0}
 .grp{grid-column:1/-1}.grp>h3{font-size:26px;margin-bottom:10px;padding-left:12px;border-left:8px solid var(--pop)}.grp.g1>h3{border-color:var(--a1)}.grp.g2>h3{border-color:var(--a2)}
 #recu{margin-bottom:20px;padding:14px 16px;border-radius:8px;background:var(--sun);color:#101a45}#recu b{display:block;font-size:18px}
-#mois{margin:2px 0 8px;font-size:15px;color:var(--soft)}#plan{margin:0}#aide{margin:10px 0 0;color:var(--soft)}
+#sema{margin-top:8px}#quand{background:var(--bg);color:var(--ink);border:1.5px solid var(--mut);color-scheme:inherit}#mois{margin:2px 0 8px;font-size:15px;color:var(--soft)}#plan{margin:0}#aide{margin:10px 0 0;color:var(--soft)}
 #cap{display:block;width:100%;min-height:52px;margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#101a45;text-align:left;line-height:1.3}#cap b{font-size:18px}#cap span{display:block;font-weight:600;color:#2447c9;text-decoration:underline}
 #leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}#leg li{display:flex;align-items:center;gap:7px}
 #leg i{flex:none;width:14px;height:14px;border-radius:50%}#leg .o{background:var(--sun);border:3px solid #101a45}#leg .s{background:var(--pop)}#leg .p{width:18px;height:18px;background:var(--dot);border:4px solid var(--land)}
@@ -103,7 +104,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 .bar label,.bar select,.book{width:100%}.book{justify-content:center;min-height:52px}ol li{grid-template-columns:62px 18px minmax(0,1fr)}}
 </style></head><body>
 <section id="top" class="band"><div class="in">
-<div><button type="button" id="inst" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>Installer l’appli</span></button><div id="tuto" role="region" aria-label="Installer l’appli" hidden></div><h1>Où partir en TGV MAX ? <small>by JulioPatato</small></h1><p id="maj">Chargement des places à 0 €…</p>
+<div><button type="button" id="inst" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>Installer l’appli</span></button><div id="tuto" role="region" aria-label="Installer l’appli" hidden></div><h1>Patato Max <small>by JulioPatato</small></h1><p id="sous">Où partir en TGV MAX ?</p><p id="maj">Chargement des places à 0 €…</p>
 <p id="net" role="status" hidden>Pas de connexion : ce sont les dernières places gardées sur ton appareil.</p>
 <p id="nono">Site non officiel, sans lien avec la SNCF.</p>
 <div id="favs" hidden><h2>Mes villes favorites</h2><div class="chips" id="favl"></div></div>
@@ -111,7 +112,8 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" class="vid" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
 <div class="combo" hidden><label for="ami1">Ville de la 2e personne</label><input type="text" id="ami1" role="combobox" aria-expanded="false" aria-controls="ami1L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va1" aria-label="Enlever cette personne" hidden>×</button><div id="ami1L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div><div class="combo" hidden><label for="ami2">Ville de la 3e personne</label><input type="text" id="ami2" role="combobox" aria-expanded="false" aria-controls="ami2L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va2" aria-label="Enlever cette personne" hidden>×</button><div id="ami2L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div>
 <div class="w"><button type="button" id="plus"></button></div>
-<fieldset class="w"><legend>Quel week-end ?</legend><p id="mois">Les billets TGV MAX sont visibles un mois à l’avance.</p><div class="chips" id="we"></div></fieldset>
+<fieldset class="w"><legend>Quel week-end ?</legend><p id="mois">Les billets TGV MAX sont visibles un mois à l’avance.</p><div class="chips" id="we"></div>
+<div id="sema" hidden><label class="ck" for="sem"><input type="checkbox" id="sem">Toute la semaine, pas seulement le week-end</label><label for="nu" id="nuits">Durée du séjour<select id="nu"><option value="0">De 1 à 4 nuits</option><option value="1">1 nuit</option><option value="2">2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option></select></label></div></fieldset>
 <label for="d1" class="dt">Aller le<input type="date" id="d1"></label><label for="d2" class="dt">Retour le<input type="date" id="d2"></label>
 <label for="h1"><span id="l1">Partir</span><select id="h1"></select></label><label for="h2"><span id="l2">Revenir</span><select id="h2"></select></label>
 <label class="ck" for="p1"><input type="checkbox" id="p1"><span id="t1"></span></label><label class="ck" for="p2"><input type="checkbox" id="p2"><span id="t2"></span></label>
@@ -125,7 +127,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <ul id="leg"></ul></figcaption></figure>
 </div></section>
 <section id="pick" class="band" aria-live="polite"><div class="in" id="recu" hidden></div><div class="in"><div id="who"></div><div class="trips" id="trips"></div></div><div class="in" id="none" hidden></div></section>
-<section id="all" class="band"><div class="in"><div class="bar"><h2 id="n"></h2><label for="tri">Trier par<select id="tri"><option value="stay">Temps sur place</option><option value="fast">Trajet le plus court</option><option value="az">Ordre alphabétique</option></select></label></div><div id="list"></div></div></section>
+<section id="all" class="band"><div class="in"><div class="bar"><h2 id="n"></h2><label for="tri">Trier par<select id="tri"><option value="stay">Temps sur place</option><option value="fast">Trajet le plus court</option><option value="date">Date de départ</option><option value="az">Ordre alphabétique</option></select></label></div><div id="list"></div></div></section>
 <footer class="band"><div class="in">
 <p>Source : <a href="https://ressources.data.sncf.com/explore/dataset/tgvmax/">places MAX JEUNE et MAX SENIOR, SNCF Open Data</a>. Le fichier paraît une fois par jour et couvre 30 jours : une place peut partir ou se libérer entre-temps.</p>
 <p>La page compte un changement au maximum par trajet, le même jour, avec au moins 20 min dans la même gare et 1 h entre deux gares parisiennes. Les gares isolées (Roissy, Massy, Haute-Picardie…) ne sont pas proposées comme destinations.</p>
@@ -201,7 +203,7 @@ const IDEES = {
   "Vannes": "Longer les remparts et leurs jardins|Trouver la maison de Vannes et sa Femme, sculptées dans le bois|Marcher du port jusqu’à la presqu’île de Conleau, au bord du golfe"
 };
 
-let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, tri: 'stay', sel: null };
+let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, sem: false, nu: '0', tri: 'stay', sel: null };
 let P, info, wes = [], res = [], cur = null, sac = [], rangs = {}, pos = {}, anim = 0, meteo = null, genre = {};
 // Un trajet reçu par lien ne remplace pas les réglages gardés, tant que la personne n'a rien changé.
 let lien = null, nbAmis = 0;
@@ -209,7 +211,7 @@ const SITE = 'https://juliopatato.github.io/TGVMAX/';
 const amis = () => [...new Set([S.ami1, S.ami2])].filter(v => v && v !== S.ville);
 // Les voyageurs d'un résultat : la personne qui cherche, puis celles qui l’accompagnent.
 const gens = x => [x, ...(x.amis || [])], depart = (x, i) => i ? x.amis[i - 1].de : S.ville;
-const cle = x => x.ville + '|' + x.aller;
+const cle = x => x.ville + '|' + x.aller + '|' + x.retour;
 const garde = () => { if (!lien) try { localStorage.setItem('tgvmax-public', JSON.stringify(S)); } catch {} };
 
 // « plus » remplace des réglages de S (ex. { p3: true }).
@@ -246,8 +248,17 @@ function ciel(x) {
   return l.every(q => q[1]) ? { jours: l, moy: l.reduce((t, q) => t + q[1][0], 0) / l.length } : null;
 }
 const motCiel = p => p >= SOLEIL ? 'soleil' : p >= 35 ? 'éclaircies' : 'couvert';
+// « Peu importe » : tous les week-ends ou, avec la case « Toute la semaine », chaque jour de départ et chaque durée choisie.
+const semaine = () => S.we === 'tous' && S.sem;
+function toutes(plus) {
+  const f = { ...S, ...plus }, l = []; if (!f.sem) return wes.flatMap(w => cherche(w, plusJours(w, 2), plus));
+  const net = { ...plus, p0: false, p1: false, p2: false, p3: false }, nuits = f.nu === '0' ? [1, 2, 3, 4] : [+f.nu];
+  for (let d = $('d1').min; d < info.fin; d = plusJours(d, 1)) for (const n of nuits) { const e = plusJours(d, n); if (e <= info.fin) l.push(...cherche(d, e, net)); }
+  return l;
+}
+const nbVilles = l => new Set(l.map(x => x.ville)).size;
 // Tous les résultats pour les dates choisies, avec des critères modifiés au besoin.
-const portee = plus => S.we === 'dates' ? (S.d1 && S.d2 > S.d1 ? cherche(S.d1, S.d2, plus) : []) : (S.we === 'tous' ? wes : [S.we]).flatMap(w => cherche(w, plusJours(w, 2), plus));
+const portee = plus => S.we === 'dates' ? (S.d1 && S.d2 > S.d1 ? cherche(S.d1, S.d2, plus) : []) : S.we === 'tous' ? toutes(plus) : cherche(S.we, plusJours(S.we, 2), plus);
 const perso = () => S.d1 && S.d2 && S.d2 > S.d1 ? cherche(S.d1, S.d2) : [];
 // Temps sur place, ou temps ensemble si on part à plusieurs.
 const sejour = x => Math.min(...gens(x).map(g => g.retours[g.r].dep)) - Math.max(...gens(x).map(g => g.allers[g.a].arr));
@@ -266,11 +277,14 @@ function calcule() {
   const loin = d => !meteo || d > meteo.fin;
   $('mt').textContent = !meteo ? 'Prévisions météo indisponibles : la case Soleil ne peut rien trouver.' : `Soleil : prévisions du ${court(meteo.calcul.slice(0, 10))}, jusqu’au ${jour(meteo.fin)} ${dt(meteo.fin).getDate()} ${MM[dt(meteo.fin).getMonth()].replace(".", "")}.` + (S.mer && S.mon ? ' Mer et montagne cochées : l’une ou l’autre.' : '');
   const par = wes.map(w => cherche(w, plusJours(w, 2)));
+  const tout = S.sem ? toutes() : par.flat();
   if (S.we === null) { let m = 0; par.forEach((l, i) => { if (l.length > par[m].length) m = i; }); S.we = wes[m] || 'dates'; }
-  $('we').innerHTML = [...wes.map((w, i) => [w, plage(w, plusJours(w, 2)).slice(3), par[i].length]), ['tous', 'Peu importe', par.flat().length], ['dates', 'Autres dates', null]]
-    .map(([v, t, n]) => `<button type="button" data-v="${v}" aria-pressed="${v === S.we}">${t}<small>${n === null ? 'à choisir' : S.dest ? (v === 'tous' && n ? n + ' week-end' + (n > 1 ? 's' : '') : n ? 'possible' : 'pas de trajet') : S.sol && !n && v !== 'tous' && loin(plusJours(v, 2)) ? 'météo pas encore connue' : n ? n + (v === 'tous' ? ' idée' : ' ville') + (n > 1 ? 's' : '') : 'aucune ville'}</small></button>`).join('');
-  res = S.we === 'dates' ? perso() : S.we === 'tous' ? par.flat() : par[wes.indexOf(S.we)];
-  const a = S.we === 'dates' ? S.d1 : S.we === 'tous' ? wes[0] : S.we, b = S.we === 'dates' ? S.d2 : a && plusJours(a, 2);
+  $('we').innerHTML = [...wes.map((w, i) => [w, plage(w, plusJours(w, 2)).slice(3), par[i].length]), ['tous', 'Peu importe', S.sem && !S.dest ? nbVilles(tout) : tout.length], ['dates', 'Autres dates', null]]
+    .map(([v, t, n]) => `<button type="button" data-v="${v}" aria-pressed="${v === S.we}">${t}<small>${n === null ? 'à choisir' : S.dest ? (v === 'tous' && n ? n + (S.sem ? ' date' : ' week-end') + (n > 1 ? 's' : '') : n ? 'possible' : 'pas de trajet') : S.sol && !n && v !== 'tous' && loin(plusJours(v, 2)) ? 'météo pas encore connue' : n ? n + (v === 'tous' && !S.sem ? ' idée' : ' ville') + (n > 1 ? 's' : '') : 'aucune ville'}</small></button>`).join('');
+  res = S.we === 'dates' ? perso() : S.we === 'tous' ? tout : par[wes.indexOf(S.we)];
+  const a = S.we === 'dates' ? S.d1 : semaine() ? '' : S.we === 'tous' ? wes[0] : S.we, b = S.we === 'dates' ? S.d2 : a && plusJours(a, 2);
+  $('sema').hidden = S.we !== 'tous'; $('nuits').hidden = !S.sem;
+  for (const i of ['p0', 'p1', 'p2', 'p3']) $(i).closest('label').hidden = semaine();
   document.querySelectorAll('.dt').forEach(e => e.hidden = S.we !== 'dates');
   $('l1').textContent = a ? 'Partir ' + jour(a) : 'Partir'; $('l2').textContent = b ? 'Revenir ' + jour(b) : 'Revenir';
   $('t0').textContent = a ? 'Je peux partir ' + jour(plusJours(a, -1)) : 'Je peux partir la veille'; $('t3').textContent = b ? 'Je peux rentrer ' + jour(plusJours(b, 2)) : 'Je peux rentrer deux jours après';
@@ -279,8 +293,16 @@ function calcule() {
   favoris();
 }
 function tire() {
-  sac = sac.filter(x => res.includes(x));
-  if (!sac.length) sac = res.filter(x => x !== cur || res.length === 1);
+  const dans = new Set(res), sem = semaine() && !S.dest; sac = sac.filter(x => dans.has(x));
+  if (!sac.length) sac = res.filter(x => sem ? x.ville !== cur?.ville : x !== cur); if (!sac.length) sac = [...res];
+  // Toute la semaine, une ville revient à beaucoup de dates : on tire d'abord la ville, puis la date.
+  if (sem) {
+    const un = new Map(); for (const x of sac) un.set(x.ville, [...(un.get(x.ville) || []), x]);
+    let t = Math.random() * [...un.values()].reduce((s, l) => s + (l[0].rang === 2 ? 3 : 1), 0), choix;
+    for (const l of un.values()) { choix = l; if ((t -= l[0].rang === 2 ? 3 : 1) <= 0) break; }
+    sac = sac.filter(x => x.ville !== choix[0].ville);
+    return choix[Math.floor(Math.random() * choix.length)];
+  }
   // Les grandes villes sortent trois fois plus souvent.
   let t = Math.random() * sac.reduce((s, x) => s + (x.rang === 2 ? 3 : 1), 0), i = 0;
   while (i < sac.length - 1 && (t -= sac[i].rang === 2 ? 3 : 1) > 0) i++;
@@ -363,6 +385,11 @@ function vide() {
   plans = chezAmi ? [] : pistes(a, b);
   const maj = t => t[0].toUpperCase() + t.slice(1);
   const bout = plans.map((p, i) => `<button type="button" data-i="${i}"><b>${esc(S.dest ? S.dest : nomsVilles(p.l))}</b><span>${maj([p.quand, p.w && plage(p.w, plusJours(p.w, 2)), ...p.t].filter(Boolean).join(', '))}</span></button>`);
+  // « Peu importe » : proposer toute la semaine, ou toutes les durées.
+  if (w === 'tous' && !chezAmi) {
+    const set = !S.sem ? { sem: true, nu: '0' } : S.nu !== '0' ? { nu: '0' } : null, l = set ? toutes(set) : [];
+    if (l.length) { plans.push({ set }); bout.unshift(`<button type="button" data-i="${plans.length - 1}"><b>${esc(S.dest ? S.dest : nomsVilles(l))}</b><span>${S.sem ? 'De 1 à 4 nuits, toute la semaine' : 'Toute la semaine, pas seulement le week-end'}</span></button>`); }
+  }
   // En dernier recours : garder les dates et lever les filtres de type.
   if (!S.dest && (S.sol || genres || S.gr)) {
     const set = { sol: false, mer: false, mon: false, gr: false }, seul = S.sol && (genres || S.gr) && { sol: false };
@@ -373,23 +400,30 @@ function vide() {
 // Du premier départ au dernier retour.
 const bornes = x => [gens(x).map(g => g.allers[g.a].trains[0].date).sort()[0], gens(x).map(g => g.retours[g.r].trains[0].date).sort().at(-1)];
 const boutonFav = v => `<button type="button" data-fav="${esc(v)}">${F.villes.includes(v) ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}</button>`;
+function autresDates(x) {
+  const l = S.we === 'tous' ? res.filter(y => y.ville === x.ville).sort((a, b) => a.aller < b.aller ? -1 : a.aller > b.aller ? 1 : a.retour < b.retour ? -1 : 1) : [];
+  const j = d => `${jour(d).slice(0, 3)}. ${court(d)}`, n = y => Math.round((dt(y.retour) - dt(y.aller)) / 864e5);
+  return l.length < 2 ? '' : `<label for="quand" style="display:block;margin-top:10px">${l.length} dates possibles<select id="quand">${l.map(y => `<option value="${esc(cle(y))}"${y === x ? ' selected' : ''}>${j(y.aller)} au ${j(y.retour)}${S.sem ? `, ${n(y)} nuit${n(y) > 1 ? 's' : ''}` : ''}</option>`).join('')}</select></label>`;
+}
 function dessine() {
   const x = cur;
   $('who').parentNode.hidden = !x; $('none').hidden = !!x;
   $('go').disabled = !S.dest && !res.length; $('go').textContent = S.dest ? 'Plutôt au hasard' : x ? 'Une autre destination' : 'Surprends-moi';
   if (x) {
     const nb = x.allers[x.a].trains.length + x.retours[x.r].trains.length, st = sejour(x);
-    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(...bornes(x)).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div><p>${st < 180 ? `<b class="tight">${x.amis ? 'Ces horaires ne vous laissent presque pas de temps ensemble.' : 'Ces deux horaires ne laissent pas le temps de visiter.'}</b>` : x.amis ? `<b>${duree(st)} ensemble sur place.</b>` : `<b>${duree(st)} sur place</b>, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${x.amis ? 'Réservations à 0 €, train par train : ' + gens(x).map((g, i) => `${g.allers[g.a].trains.length + g.retours[g.r].trains.length} depuis ${esc(depart(x, i))}`).join(', ') + '.' : nb + ' réservations à 0 €, à faire train par train.'} MAX JEUNE en autorise 6 à la fois${x.amis ? ' par personne' : ''}.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}${IDEES[x.ville] ? `<div class="idees"><b>À faire sur place</b><ul>${IDEES[x.ville].split('|').map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a><div class="actes"><button type="button" id="part" aria-expanded="false">Partager ce week-end</button>${boutonFav(x.ville)}</div><div id="envoi" hidden></div>`;
+    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(...bornes(x)).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div>${autresDates(x)}<p>${st < 180 ? `<b class="tight">${x.amis ? 'Ces horaires ne vous laissent presque pas de temps ensemble.' : 'Ces deux horaires ne laissent pas le temps de visiter.'}</b>` : x.amis ? `<b>${duree(st)} ensemble sur place.</b>` : `<b>${duree(st)} sur place</b>, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${x.amis ? 'Réservations à 0 €, train par train : ' + gens(x).map((g, i) => `${g.allers[g.a].trains.length + g.retours[g.r].trains.length} depuis ${esc(depart(x, i))}`).join(', ') + '.' : nb + ' réservations à 0 €, à faire train par train.'} MAX JEUNE en autorise 6 à la fois${x.amis ? ' par personne' : ''}.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}${IDEES[x.ville] ? `<div class="idees"><b>À faire sur place</b><ul>${IDEES[x.ville].split('|').map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a><div class="actes"><button type="button" id="part" aria-expanded="false">Partager ce trajet</button>${boutonFav(x.ville)}</div><div id="envoi" hidden></div>`;
     const deux = (g, i) => trajet('Aller', 'oa' + i, g.allers, g.a) + trajet('Retour', 'or' + i, g.retours, g.r);
     $('trips').innerHTML = x.amis ? gens(x).map((g, i) => `<div class="grp g${i}"><h3>Depuis ${esc(depart(x, i))}</h3><div class="trips">${deux(g, i)}</div></div>`).join('') : deux(x, 0);
   } else $('none').innerHTML = vide();
-  const tri = { az: (a, b) => a.ville.localeCompare(b.ville, 'fr'), fast: (a, b) => route(a) - route(b), stay: (a, b) => sejour(b) - sejour(a) }[S.tri];
-  const l = [...res].sort(tri);
-  $('n').textContent = l.length ? (S.dest ? S.dest + ', ' + l.length + ' week-ends possibles' : S.we === 'tous' ? l.length + (l.length > 1 ? ' week-ends possibles' : ' week-end possible') : l.length + (l.length > 1 ? ' villes' : ' ville') + (amis().length ? ' où vous retrouver' : l.length > 1 ? ' possibles' : ' possible')) : '';
+  const tri = { date: (a, b) => a.aller < b.aller ? -1 : a.aller > b.aller ? 1 : sejour(b) - sejour(a), az: (a, b) => a.ville.localeCompare(b.ville, 'fr'), fast: (a, b) => route(a) - route(b), stay: (a, b) => sejour(b) - sejour(a) }[S.tri];
+  // Toute la semaine : une seule ligne par ville, avec sa meilleure date selon le tri.
+  const une = semaine() && !S.dest, nd = new Map(); if (une) for (const y of res) nd.set(y.ville, (nd.get(y.ville) || 0) + 1);
+  const vues = new Set(), l = [...res].sort(tri).filter(y => !une || (!vues.has(y.ville) && vues.add(y.ville)));
+  $('n').textContent = l.length ? (S.dest ? S.dest + ', ' + l.length + (semaine() ? ' dates possibles' : ' week-ends possibles') : S.we === 'tous' && !S.sem ? l.length + (l.length > 1 ? ' week-ends possibles' : ' week-end possible') : l.length + (l.length > 1 ? ' villes' : ' ville') + (amis().length ? ' où vous retrouver' : l.length > 1 ? ' possibles' : ' possible')) : '';
   $('all').hidden = !l.length || (S.dest && l.length < 2);
   $('list').innerHTML = l.map(y => {
     const a = y.allers[y.a], r = y.retours[y.r], q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`, v = [...new Set([a, r].flatMap(t => t.trains.length > 1 ? [t.trains[0].v2] : []))];
-    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${y === x}"><b>${esc(y.ville)}${F.villes.includes(y.ville) ? ' ★' : ''}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + '<br>' : ''}${y.amis ? gens(y).map((g, i) => `${esc(depart(y, i))} : ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('<br>') : `${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}`}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
+    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${une ? y.ville === x?.ville : y === x}"><b>${esc(y.ville)}${F.villes.includes(y.ville) ? ' ★' : ''}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + (nd.get(y.ville) > 1 ? ` ou ${nd.get(y.ville) - 1} autre${nd.get(y.ville) > 2 ? 's' : ''} date${nd.get(y.ville) > 2 ? 's' : ''}` : '') + '<br>' : ''}${y.amis ? gens(y).map((g, i) => `${esc(depart(y, i))} : ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('<br>') : `${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}`}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
   }).join('');
   carte(x);
 }
@@ -444,7 +478,7 @@ function carte(x) {
   $('g').innerHTML = r + dots.join('') + via + departs.filter(v => pt(v)).map(v => rond(pt(v), 8, `fill="var(--sun)" stroke="#101a45" stroke-width="${(3 * u).toFixed(1)}"`)).join('') + lab.join('');
   $('leg').innerHTML = [['o', 'Départ'], ['s', 'Destination'], ['p', 'Autre ville possible'], ...(x?.amis ? departs.map((v, i) => ['t' + i, 'Depuis ' + esc(v)]) : []), ['al', 'Aller'], ['re', 'Retour']].map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join('');
   $('cap').hidden = !x; $('aide').hidden = !res.length;
-  if (x) $('cap').innerHTML = `<b>${esc(x.ville)}</b>, ${duree(sejour(x))} ${x.amis ? 'ensemble' : 'sur place'}<span>Voir les horaires</span>`;
+  if (x) $('cap').innerHTML = `<b>${esc(x.ville)}</b>, ${duree(sejour(x))} ${x.amis ? 'ensemble' : 'sur place'}${S.we === 'tous' ? ', ' + plage(...bornes(x)) : ''}<span>Voir les horaires</span>`;
 }
 function change() { clearTimeout(anim); const k = S.sel; calcule(); choisir(res.find(x => cle(x) === k) || (res.length ? tire() : null)); if (lien) montreLien(); }
 function surprise() {
@@ -456,7 +490,7 @@ function surprise() {
   const montre = () => { choisir(fin); if (innerWidth < 680) $('go').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); };
   (function pas() { if (!n--) return montre(); carte(res[Math.floor(Math.random() * res.length)]); anim = setTimeout(pas, 60 + (9 - n) * 14); })();
 }
-function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'tri']) $(i).value = S[i]; for (const i of ['p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'di']) $(i).checked = S[i]; }
+function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'nu', 'tri']) $(i).value = S[i]; for (const i of ['p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'sem', 'di']) $(i).checked = S[i]; }
 
 // Villes favorites, gardées sur l'appareil. « vus » retient les jours possibles à la dernière visite, tous réglages ouverts :
 // un week-end n'est « nouveau » que si de nouvelles places sont parues, pas parce qu'un réglage a changé.
@@ -502,12 +536,12 @@ function adresse(x) {
 }
 function message(x) {
   const q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`;
-  return `Week-end à ${x.ville} à 0 € avec TGV MAX, ${plage(...bornes(x))}\n` + gens(x).map((g, i) => `Depuis ${depart(x, i)} : aller ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('\n');
+  return `${x.ville} à 0 € avec TGV MAX, ${plage(...bornes(x))}, trouvé avec Patato Max\n` + gens(x).map((g, i) => `Depuis ${depart(x, i)} : aller ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('\n');
 }
 async function partage() {
   const x = cur, url = adresse(x), text = message(x), z = $('envoi');
   if (!z.hidden) { z.hidden = true; $('part').setAttribute('aria-expanded', 'false'); return; }
-  if (navigator.share) try { await navigator.share({ title: 'Week-end à ' + x.ville, text, url }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+  if (navigator.share) try { await navigator.share({ title: x.ville + ' à 0 €', text, url }); return; } catch (e) { if (e?.name === 'AbortError') return; }
   z.innerHTML = `<label for="url">Lien à envoyer<input type="text" id="url" readonly value="${esc(url)}"></label><div class="actes"><button type="button" id="copie">Copier le lien</button><a href="https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a></div><p id="dit" role="status"></p>`;
   z.hidden = false; $('part').setAttribute('aria-expanded', 'true');
 }
@@ -527,7 +561,7 @@ function lisLien(noms) {
 function montreLien() {
   const x = cur && cur.ville === lien.a ? cur : null; let pareil = !!x;
   if (x) { gens(x).forEach((g, i) => { const [d, f] = lien.t[i] || [], a = g.allers.findIndex(q => q.dep === d), r = g.retours.findIndex(q => q.dep === f); if (a < 0 || r < 0) pareil = false; else { g.a = a; g.r = r; } }); dessine(); }
-  $('recu').innerHTML = `<b>On t’a envoyé un week-end à ${esc(lien.a)}, ${plage(...(pareil ? bornes(x) : [lien.du, lien.au]))}</b>` + (pareil ? 'Tous les trains ont encore des places à 0 €. Il faut l’abonnement MAX JEUNE pour les réserver.' : x ? 'Un des trains n’a plus de place à 0 €. Voici un autre horaire possible.' : 'Il n’y a plus de places à 0 € pour ce trajet.');
+  $('recu').innerHTML = `<b>On t’a envoyé un trajet vers ${esc(lien.a)}, ${plage(...(pareil ? bornes(x) : [lien.du, lien.au]))}</b>` + (pareil ? 'Tous les trains ont encore des places à 0 €. Il faut l’abonnement MAX JEUNE pour les réserver.' : x ? 'Un des trains n’a plus de place à 0 €. Voici un autre horaire possible.' : 'Il n’y a plus de places à 0 € pour ce trajet.');
   $('recu').hidden = false; $('pick').scrollIntoView({ behavior: 'auto' });
 }
 function quitteLien() { if (!lien) return; lien = null; $('recu').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch {} }
@@ -592,7 +626,7 @@ async function demarre(d) {
   lien = lisLien(noms);
   if (lien) {
     const f = [...lien.j].map(c => c === '1');
-    Object.assign(S, { ville: lien.de, dest: lien.a, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p3: f[3], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du });
+    Object.assign(S, { ville: lien.de, dest: lien.a, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p3: f[3], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du + '|' + lien.au });
     if (wes.includes(lien.du) && lien.au === plusJours(lien.du, 2)) S.we = lien.du; else { S.we = 'dates'; S.d1 = lien.du >= deb ? lien.du : ''; S.d2 = lien.du >= deb && lien.au <= info.fin ? lien.au : ''; }
   }
   if (S.we && S.we !== 'tous' && S.we !== 'dates' && !wes.includes(S.we)) S.we = null;
@@ -612,6 +646,7 @@ async function demarre(d) {
   $('f').addEventListener('change', e => { const t = e.target; if (!(t.id in S) || t.type === 'text') return; S[t.id] = t.type === 'checkbox' ? t.checked : t.value; change(); });
   $('we').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.we = b.dataset.v; if (S.we === 'dates' && !S.d1 && wes[0]) { S.d1 = wes[0]; S.d2 = plusJours(wes[0], 2); champs(); } change(); document.querySelector(`#we [data-v="${S.we}"]`).focus(); });
   $('tri').addEventListener('change', e => { S.tri = e.target.value; garde(); dessine(); });
+  $('who').addEventListener('change', e => { if (e.target.id !== 'quand') return; const x = res.find(y => cle(y) === e.target.value); if (x) { choisir(x); $('quand').focus(); } });
   $('trips').addEventListener('change', e => { gens(cur)[+e.target.id[2]][e.target.id[1]] = +e.target.value; const i = e.target.id; dessine(); $(i).focus(); });
   $('none').addEventListener('click', e => {
     const b = e.target.closest('[data-i]'), p = b && plans[+b.dataset.i]; if (!p) return;
@@ -663,7 +698,7 @@ if (installee) estInstallee(); else range();
 $('inst').addEventListener('click', async () => {
   if (invite) { const i = invite; invite = null; i.prompt(); if ((await i.userChoice).outcome === 'accepted') estInstallee(); return; }
   if (!$('tuto').hidden) return montreTuto(false);
-  $('tuto').innerHTML = `<h2>Installer l’appli TGV MAX!</h2><ol>${etapesInstall().map(t => `<li>${t}</li>`).join('')}</ol>${dansAppli ? '<button type="button" data-copie>Copier l’adresse</button>' : '<button type="button" data-fait>C’est fait</button>'}<button type="button" data-ferme>Fermer</button><p role="status"></p>`;
+  $('tuto').innerHTML = `<h2>Installer l’appli Patato Max</h2><ol>${etapesInstall().map(t => `<li>${t}</li>`).join('')}</ol>${dansAppli ? '<button type="button" data-copie>Copier l’adresse</button>' : '<button type="button" data-fait>C’est fait</button>'}<button type="button" data-ferme>Fermer</button><p role="status"></p>`;
   montreTuto(true);
 });
 $('tuto').addEventListener('click', async e => {
