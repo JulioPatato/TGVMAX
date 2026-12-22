@@ -109,7 +109,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <div id="favs" hidden><h2>Mes villes favorites</h2><div class="chips" id="favl"></div></div>
 <form id="f">
 <div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" class="vid" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
-<div class="combo" hidden><label for="ami1">Mon ami part de</label><input type="text" id="ami1" role="combobox" aria-expanded="false" aria-controls="ami1L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va1" aria-label="Enlever cet ami" hidden>×</button><div id="ami1L" class="sug" role="listbox" aria-label="Villes de départ de cet ami" hidden></div></div><div class="combo" hidden><label for="ami2">Un autre ami part de</label><input type="text" id="ami2" role="combobox" aria-expanded="false" aria-controls="ami2L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va2" aria-label="Enlever cet ami" hidden>×</button><div id="ami2L" class="sug" role="listbox" aria-label="Villes de départ de cet ami" hidden></div></div>
+<div class="combo" hidden><label for="ami1">Ville de la 2e personne</label><input type="text" id="ami1" role="combobox" aria-expanded="false" aria-controls="ami1L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va1" aria-label="Enlever cette personne" hidden>×</button><div id="ami1L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div><div class="combo" hidden><label for="ami2">Ville de la 3e personne</label><input type="text" id="ami2" role="combobox" aria-expanded="false" aria-controls="ami2L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va2" aria-label="Enlever cette personne" hidden>×</button><div id="ami2L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div>
 <div class="w"><button type="button" id="plus"></button></div>
 <fieldset class="w"><legend>Quel week-end ?</legend><p id="mois">Les billets TGV MAX sont visibles un mois à l’avance.</p><div class="chips" id="we"></div></fieldset>
 <label for="d1" class="dt">Aller le<input type="date" id="d1"></label><label for="d2" class="dt">Retour le<input type="date" id="d2"></label>
@@ -129,7 +129,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <footer class="band"><div class="in">
 <p>Source : <a href="https://ressources.data.sncf.com/explore/dataset/tgvmax/">places MAX JEUNE et MAX SENIOR, SNCF Open Data</a>. Le fichier paraît une fois par jour et couvre 30 jours : une place peut partir ou se libérer entre-temps.</p>
 <p>La page compte un changement au maximum par trajet, le même jour, avec au moins 20 min dans la même gare et 1 h entre deux gares parisiennes. Les gares isolées (Roissy, Massy, Haute-Picardie…) ne sont pas proposées comme destinations.</p>
-<p>Avec des amis, la page garde les villes où chacun a un aller-retour à 0 € et où vous passez au moins 3 h ensemble. Les favoris restent sur ton appareil. Les idées sur place sont des suggestions : vérifie les horaires avant d’y aller.</p>
+<p>À plusieurs, la page garde les villes où chacun a un aller-retour à 0 € et où vous passez au moins 3 h ensemble. Les favoris restent sur ton appareil. Les idées sur place sont des suggestions : vérifie les horaires avant d’y aller.</p>
 <p>Météo : modèle GFS de la NOAA, 16 jours au plus et peu fiable au-delà d’une semaine. « Soleil » garde les villes où il est prévu au moins 60 % de l’ensoleillement d’un ciel dégagé, en moyenne sur le séjour. « Bord de mer » et « Montagne » suivent un classement fait à la main, limité aux villes en bord de mer et à celles en montagne ou à son pied.</p>
 <p>Page personnelle et non officielle, sans lien avec la SNCF. Places publiées par SNCF Voyageurs sous licence ODbL, sans garantie : vérifie toujours sur SNCF Connect avant de t’organiser.</p>
 </div></footer>
@@ -206,7 +206,7 @@ let P, info, wes = [], res = [], cur = null, sac = [], rangs = {}, pos = {}, ani
 let lien = null, nbAmis = 0;
 const SITE = 'https://juliopatato.github.io/TGVMAX/';
 const amis = () => [...new Set([S.ami1, S.ami2])].filter(v => v && v !== S.ville);
-// Les voyageurs d'un résultat : la personne qui cherche, puis ses amis.
+// Les voyageurs d'un résultat : la personne qui cherche, puis celles qui l’accompagnent.
 const gens = x => [x, ...(x.amis || [])], depart = (x, i) => i ? x.amis[i - 1].de : S.ville;
 const cle = x => x.ville + '|' + x.aller;
 const garde = () => { if (!lien) try { localStorage.setItem('tgvmax-public', JSON.stringify(S)); } catch {} };
@@ -216,14 +216,14 @@ const criteres = (aller, retour, plus) => {
   const f = { ...S, ...plus };
   return { ville: f.ville, aller, retour, allerMoins: f.p0, allerPlus: f.p1, retourPlus: f.p2, retourPlus2: f.p3, h1: f.h1, h2: f.h2, direct: f.di, maintenant: maintenant() };
 };
-// Trajets d'un ami pour les mêmes dates, par destination. Gardés en mémoire : la recherche de pistes les demande souvent.
+// Trajets d'une autre personne pour les mêmes dates, par destination. Gardés en mémoire : la recherche de pistes les demande souvent.
 const memo = new Map();
 function trajetsAmi(v, aller, retour, plus) {
   const o = criteres(aller, retour, { ...plus, ville: v }), k = JSON.stringify(o);
   if (!memo.has(k)) { if (memo.size > 400) memo.clear(); memo.set(k, new Map(chercher(P, rangs, o).map(x => [x.ville, x]))); }
   return memo.get(k);
 }
-// Avec des amis : seulement les villes où tout le monde peut aller, avec au moins 3 h ensemble.
+// À plusieurs : seulement les villes où tout le monde peut aller, avec au moins 3 h ensemble.
 const cherche = (aller, retour, plus) => {
   const l = seul(aller, retour, plus), am = amis(); if (!am.length || !l.length) return l;
   const m = am.map(v => trajetsAmi(v, aller, retour, plus));
@@ -248,7 +248,7 @@ const motCiel = p => p >= SOLEIL ? 'soleil' : p >= 35 ? 'éclaircies' : 'couvert
 // Tous les résultats pour les dates choisies, avec des critères modifiés au besoin.
 const portee = plus => S.we === 'dates' ? (S.d1 && S.d2 > S.d1 ? cherche(S.d1, S.d2, plus) : []) : (S.we === 'tous' ? wes : [S.we]).flatMap(w => cherche(w, plusJours(w, 2), plus));
 const perso = () => S.d1 && S.d2 && S.d2 > S.d1 ? cherche(S.d1, S.d2) : [];
-// Temps sur place, ou temps ensemble s'il y a des amis.
+// Temps sur place, ou temps ensemble si on part à plusieurs.
 const sejour = x => Math.min(...gens(x).map(g => g.retours[g.r].dep)) - Math.max(...gens(x).map(g => g.allers[g.a].arr));
 const route = x => gens(x).reduce((t, g) => { const a = g.allers[g.a], r = g.retours[g.r]; return t + a.arr - a.dep + r.arr - r.dep; }, 0);
 
@@ -260,7 +260,7 @@ function calcule() {
   $('vid').hidden = !S.dest;
   const na = amis().length; nbAmis = Math.max(nbAmis, na);
   for (const i of [1, 2]) { $('ami' + i).value = S['ami' + i]; $('ami' + i).parentNode.hidden = nbAmis < i; $('va' + i).hidden = nbAmis < i; }
-  $('plus').textContent = nbAmis ? '+ Ajouter un autre ami' : '+ Partir avec un ami d’une autre ville'; $('plus').parentNode.hidden = nbAmis > 1;
+  $('plus').textContent = nbAmis ? '+ Ajouter une autre personne' : '+ Partir avec une personne d’une autre ville'; $('plus').parentNode.hidden = nbAmis > 1;
   $('gr').closest('label').hidden = $('ty').hidden = !!S.dest;
   const loin = d => !meteo || d > meteo.fin;
   $('mt').textContent = !meteo ? 'Prévisions météo indisponibles : la case Soleil ne peut rien trouver.' : `Soleil : prévisions du ${court(meteo.calcul.slice(0, 10))}, jusqu’au ${jour(meteo.fin)} ${dt(meteo.fin).getDate()} ${MM[dt(meteo.fin).getMonth()].replace(".", "")}.` + (S.mer && S.mon ? ' Mer et montagne cochées : l’une ou l’autre.' : '');
@@ -353,7 +353,7 @@ function vide() {
   if (am.length && w !== 'tous') {
     const v = [S.ville, ...am], de = (q, i) => i ? new Set(trajetsAmi(q, a, b).keys()) : new Set(chercher(P, rangs, criteres(a, b)).map(x => x.ville));
     const sans = v.filter((q, i) => { const t = de(q, i); return S.dest ? !t.has(S.dest) : !t.size; });
-    motif = chezAmi ? `${S.dest} est déjà la ville de départ d’un ami. Choisis une autre destination, ou enlève cet ami.` : sans.length ? `Pas d’aller-retour à 0 €${S.dest ? ' vers ' + S.dest : ''} depuis ${sans.join(' et ')}.` : 'Chacun a des trajets, mais pas vers la même ville au même moment, avec tes réglages actuels.';
+    motif = chezAmi ? `${S.dest} est déjà la ville de départ d’une des personnes. Choisis une autre destination, ou enlève cette personne.` : sans.length ? `Pas d’aller-retour à 0 €${S.dest ? ' vers ' + S.dest : ''} depuis ${sans.join(' et ')}.` : 'Chacun a des trajets, mais pas vers la même ville au même moment, avec tes réglages actuels.';
   } else  if (S.dest && w !== 'tous') {
     const m = sens(P, criteres(a, b), S.dest);
     motif = m.aller && m.retour ? 'Il y a des places dans les deux sens, mais tes horaires les écartent.' : m.aller ? 'Il y a un aller, mais pas de retour à ces dates.' : m.retour ? 'Il y a un retour, mais pas d’aller à ces dates.' : 'Ni aller ni retour à ces dates.';
@@ -548,7 +548,7 @@ function combo(id, noms) {
     const t = tout ? '' : ch.value.trim();
     opts = t ? trouve(t).slice(0, 12).map(o => o[1]) : [...(dest ? [''] : []), ...GROSSES.filter(v => noms.includes(v) && !(dest && v === S.ville))];
     act = t && opts.length ? 0 : -1;
-    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : ami ? 'Personne' : 'Au hasard'}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? ami ? 'C’est aussi ta ville de départ : pas besoin de l’ajouter.' : 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
+    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : ami ? 'Aucune' : 'Au hasard'}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? ami ? 'C’est aussi ta ville de départ : pas besoin de l’ajouter.' : 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
     li.hidden = false; li.scrollTop = 0; ch.setAttribute('aria-expanded', 'true'); marque();
   };
   const prend = v => { ferme(); ch.value = v; if (v !== S[id]) { S[id] = v; change(); } };
