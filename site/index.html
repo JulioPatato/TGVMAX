@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week-ends TGV MAX</title>
+<meta name="description" content="Où partir en train à 0 € avec TGV MAX JEUNE ? Choisis ta ville et ton week-end, ou laisse le hasard proposer une destination avec l’aller, le retour et les changements.">
+<meta property="og:title" content="Où partir en TGV MAX ?">
+<meta property="og:description" content="Où partir en train à 0 € avec TGV MAX JEUNE ? Choisis ta ville et ton week-end, ou laisse le hasard proposer une destination avec l’aller, le retour et les changements.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#2447c9,#101f5e);--sea2:light-dark(#1b38a8,#0b1747);--land:light-dark(#fff,#2f479f);--near:light-dark(#5571dc,#1a2d78);--on:#fff;--soft:light-dark(#dfe6ff,#c3cffb);--bg:light-dark(#fff,#0c1230);--ink:light-dark(#101a45,#eef1ff);--mut:light-dark(#4d5780,#b3bce4);--line:light-dark(#d3daf3,#2a3568);--pop:light-dark(#e63c1f,#ff6a4d);--sun:#ffd43a;--dot:light-dark(#2447c9,#c3cffb);--maplab:light-dark(#101a45,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}
+h1{font-size:clamp(38px,5vw,52px)}h2{font-size:34px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+#top{background:var(--sea);color:var(--on)}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 36px}
+h1 small{font:600 17px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+#maj{margin:8px 0 0;color:var(--soft)}#maj.old{color:#101a45;background:var(--sun);padding:8px 12px;border-radius:6px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:18px}
+label,legend{font-weight:600;font-size:15px}.w{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0}
+select,input[type=date],input[type=text]{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font:600 16px "Sofia Sans",sans-serif;color:#101a45;background:#fff;border:0;border-radius:6px;color-scheme:light}
+input::placeholder{color:#4d5780;font-weight:400;opacity:1}
+.combo{position:relative}.combo label{display:block}#dest{padding-right:44px;text-overflow:ellipsis}
+#vid{position:absolute;right:0;bottom:0;width:44px;height:46px;border:0;background:none;color:#101a45;font-size:24px;line-height:1}
+.sug{position:absolute;z-index:5;top:100%;left:0;width:max(100%,250px);max-height:310px;overflow-y:auto;margin-top:4px;padding:4px;border-radius:6px;background:#fff;color:#101a45;box-shadow:0 8px 28px #0006}
+#destL{left:auto;right:0}
+.sug div{padding:9px 10px;border-radius:4px;cursor:pointer;min-height:44px;display:flex;align-items:center}.sug [aria-selected=true]{background:#dfe6ff}.sug p{margin:0;padding:10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chips button{min-height:46px;padding:4px 12px;border:0;border-radius:6px;background:var(--sea2);color:#fff;text-align:left;line-height:1.2;font-weight:600}
+.chips small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.chips button[aria-pressed=true]{background:#fff;color:#101a45}.chips button[aria-pressed=true] small{color:#4d5780}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;line-height:1.25}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--sun);margin:0}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0 10px}#mt{margin:2px 0 0;font-size:15px;color:var(--soft)}
+#go{width:100%;min-height:62px;border:0;border-radius:8px;background:var(--sun);color:#101a45;font:800 30px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+#go:hover{background:#ffe07a}#go:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}#top :focus-visible{outline-color:#fff}
+#map{display:block;width:100%;height:auto;max-height:720px;overflow:hidden}
+#map .d{cursor:pointer}#map text{font:700 19px "Sofia Sans",sans-serif;fill:var(--maplab);paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+#map text.sel{font:800 40px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;fill:var(--pop)}
+#map .rt{fill:none;stroke:var(--pop);stroke-width:5;stroke-linecap:round}
+#pick .in{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr)}
+#pick .big{font-size:clamp(56px,10vw,104px);color:var(--pop);line-height:.9;overflow-wrap:anywhere}
+#pick p{margin:8px 0 0}
+.trip{border-top:3px solid var(--ink);padding-top:12px}
+.trip select{background:var(--bg);color:var(--ink);border:1.5px solid var(--mut);color-scheme:inherit}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.head span{color:var(--mut)}
+ol{list-style:none;margin:14px 0 0;padding:0}
+ol li{display:grid;grid-template-columns:58px 18px minmax(0,1fr);gap:0 8px}
+ol time{font-weight:700;font-variant-numeric:tabular-nums}
+ol i{justify-self:center;width:4px;background:var(--pop);position:relative}
+ol i::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--pop)}
+ol .end i,ol .chg i{background:none}ol .go div{padding-bottom:14px}
+ol .chg{margin:4px 0 8px}ol .chg i::before{display:none}ol .chg i{background:repeating-linear-gradient(var(--mut) 0 4px,transparent 4px 8px)}
+ol small{display:block;color:var(--mut);font-size:14px}.chg div{font-weight:600;padding:4px 0}.tight{color:var(--pop)}
+.trips{display:grid;gap:24px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.book{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+#who dl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 0}#who dt{font-weight:600}#who dd{margin:0;color:var(--mut);font-size:15px}
+#all{border-top:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.bar select{background:var(--bg);color:var(--ink);border:1.5px solid var(--mut);color-scheme:inherit;min-width:200px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 32px;margin-top:14px}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px}
+#list button:hover,#list [aria-current=true]{background:light-dark(#eef2ff,#1a2453)}
+#list b{font-size:18px}#list small{grid-column:1/-1;color:var(--mut);font-size:14px}#list span{font-variant-numeric:tabular-nums;font-weight:600}
+.pistes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+#none button{min-height:60px;padding:12px 16px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);text-align:left;line-height:1.3}#none button b{display:block;font-size:18px}#none button span{font-size:15px}
+footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
+[hidden]{display:none!important}
+@media(min-width:680px){#top .in{grid-template-columns:minmax(290px,5fr) minmax(0,6fr);align-items:center}}
+@media(min-width:1000px){#pick .in{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+@media(max-width:420px){form{gap:12px 10px}}
+</style></head><body>
+<section id="top" class="band"><div class="in">
+<div><h1>Où partir en TGV MAX ? <small>by JulioPatato</small></h1><p id="maj">Chargement des places à 0 €…</p>
+<form id="f">
+<div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
+<fieldset class="w"><legend>Quel week-end ?</legend><div class="chips" id="we"></div></fieldset>
+<label for="d1" class="dt">Aller le<input type="date" id="d1"></label><label for="d2" class="dt">Retour le<input type="date" id="d2"></label>
+<label for="h1"><span id="l1">Partir</span><select id="h1"></select></label><label for="h2"><span id="l2">Revenir</span><select id="h2"></select></label>
+<label class="ck" for="p1"><input type="checkbox" id="p1"><span id="t1"></span></label><label class="ck" for="p2"><input type="checkbox" id="p2"><span id="t2"></span></label>
+<label class="ck" for="p0"><input type="checkbox" id="p0"><span id="t0"></span></label><label class="ck" for="p3"><input type="checkbox" id="p3"><span id="t3"></span></label>
+<label class="ck" for="gr"><input type="checkbox" id="gr">Grandes villes seulement</label><label class="ck" for="di"><input type="checkbox" id="di">Trains directs seulement</label>
+<fieldset class="w" id="ty"><legend>Type de destination</legend><div class="trio"><label class="ck" for="mer"><input type="checkbox" id="mer">Bord de mer</label><label class="ck" for="mon"><input type="checkbox" id="mon">Montagne</label><label class="ck" for="sol"><input type="checkbox" id="sol">Soleil</label></div><p id="mt" role="status"></p></fieldset>
+<div class="w"><button id="go" type="submit" disabled>Surprends-moi</button></div>
+</form></div>
+<svg id="map" viewBox="0 0 760 725" role="group" aria-label="Carte des destinations possibles"><path d="M173 166L173 169L162 170L163 163L170 164L173 166ZM149 147L147 152L143 150L142 149L147 147L149 147ZM141 -2L138 1L126 4L111 15L98 13L89 4L82 1L66 2L69 -2L73 -4L64 -6L58 -10L48 -10L34 -2L23 -7L21 -10L21 -15L19 -18L16 -20L20 -24L25 -28L35 -31L59 -42L67 -47L70 -51L78 -66L75 -67L73 -71L75 -77L71 -85L72 -90L60 -90L54 -88L49 -85L44 -84L44 -87L46 -90L137 -90L-26 -90L287 -90L272 -90L283 -85L288 -86L295 -90L336 -90L350 -81L353 -75L354 -61L349 -47L348 -39L345 -34L333 -25L329 -26L331 -21L331 -17L327 -14L323 -13L316 -15L306 -9L313 -6L315 -3L313 2L308 4L294 7L290 9L295 8L299 9L301 14L303 15L313 17L330 16L338 17L337 29L336 31L320 39L316 47L307 47L303 50L280 59L260 55L248 55L232 58L228 58L215 53L208 52L202 49L206 55L197 60L180 62L172 61L175 68L172 70L157 67L154 68L153 70L147 69L136 63L125 62L106 68L102 74L97 89L93 95L87 96L68 84L63 87L53 88L42 92L28 101L23 109L18 111L13 106L8 105L2 106L-1 108L-3 107L-3 103L1 98L12 95L22 86L29 77L34 75L36 71L49 58L52 44L63 40L68 29L85 26L96 26L107 28L119 28L123 25L131 14L153 -10L141 -2ZM218 64L214 66L212 70L210 71L207 71L197 65L195 65L197 63L203 61L207 58L215 61L218 64ZM729 285L734 289L733 295L727 310L727 318L733 318L744 321L746 326L758 332L760 332L769 323L772 324L774 329L771 345L773 349L772 353L765 352L761 349L756 350L754 358L757 367L759 374L758 375L754 375L749 367L746 366L734 371L729 371L727 368L724 358L718 357L716 359L716 372L704 391L706 401L705 403L701 404L699 402L698 398L693 392L695 387L686 384L677 375L676 361L673 361L666 368L660 373L659 374L661 381L655 391L645 397L633 394L623 398L613 400L610 399L605 391L596 380L598 373L595 363L587 361L580 362L574 364L570 369L572 374L569 378L563 382L558 381L557 377L564 372L565 365L562 362L567 349L579 339L581 326L591 320L605 303L607 298L603 297L602 294L606 290L610 288L614 288L617 292L620 292L627 290L631 284L637 281L641 282L652 283L660 282L665 280L677 280L682 278L683 276L677 276L675 276L675 274L676 271L683 268L690 273L694 272L695 273L698 276L712 275L729 285ZM183 573L183 576L187 581L199 583L202 585L201 592L198 597L199 598L204 599L207 595L208 598L213 601L225 606L233 606L242 616L255 614L268 624L280 622L282 623L295 624L300 624L302 613L307 613L328 622L335 624L339 630L338 634L340 641L344 641L352 637L363 642L366 647L368 647L376 643L398 648L398 644L400 643L413 639L425 642L426 646L428 648L429 652L422 654L422 661L426 666L426 676L415 688L381 709L370 722L345 728L320 738L304 754L308 756L313 761L311 764L302 769L299 769L287 790L266 820L254 820L280 820L-90 820L-65 820L-90 820L-66 820L-63 816L-62 810L-69 800L-68 797L-58 788L-60 781L-59 766L-60 758L-61 751L-64 741L-62 738L-57 734L-53 727L-47 721L-39 716L-30 705L-31 700L-34 697L-38 695L-45 695L-46 681L-49 676L-53 677L-59 675L-61 676L-69 675L-75 673L-77 675L-78 679L-80 681L-90 683L-90 680L-90 685L-90 548L-90 551L-80 560L-70 563L-63 561L-42 561L-30 560L-23 560L-12 557L-3 561L14 563L24 567L52 573L62 573L82 567L88 569L96 566L100 566L105 570L123 576L128 571L131 570L144 573L157 579L164 579L174 578L183 573ZM-90 676L-90 662L-90 685L-90 680L-90 683L-80 681L-78 679L-77 675L-75 673L-69 675L-61 676L-59 675L-53 677L-49 676L-46 681L-45 695L-38 695L-34 697L-31 700L-30 705L-39 716L-47 721L-53 727L-57 734L-62 738L-64 741L-61 751L-60 758L-59 766L-60 781L-58 788L-68 797L-69 800L-62 810L-63 816L-66 820L-90 820L-65 820L-90 820L-87 820L-90 820L-90 676ZM559 59L547 59L544 58L542 53L547 45L547 43L550 36L551 33L549 31L540 28L534 22L526 24L521 22L516 18L514 10L512 9L508 13L503 14L499 8L493 12L491 12L487 9L481 12L482 16L481 17L463 11L454 13L448 11L443 10L436 4L441 1L450 0L457 2L469 10L476 9L474 7L466 3L463 0L471 -1L469 -5L460 -15L467 -28L473 -32L486 -50L490 -59L497 -89L500 -90L617 -90L613 -90L608 -72L595 -72L593 -71L594 -68L592 -65L595 -60L599 -59L606 -59L609 -55L608 -47L606 -42L594 -34L593 -31L598 -27L596 -24L595 -22L584 -18L579 -18L576 -16L567 -20L556 -14L556 -11L563 -3L563 0L568 8L569 10L567 17L563 26L563 29L566 30L565 32L556 39L553 39L552 40L554 43L559 46L561 49L559 59ZM473 15L471 21L458 27L454 27L447 23L442 22L437 25L435 25L433 22L431 16L443 14L457 17L463 14L468 17L473 15ZM460 -10L466 -3L460 -2L454 -7L450 -5L448 -8L448 -9L452 -10L460 -10ZM628 549L625 551L626 548L628 549ZM565 104L564 110L566 114L569 118L575 123L582 126L582 132L577 140L576 150L571 147L568 147L559 151L550 147L549 144L553 137L546 125L547 118L553 106L558 100L563 101L565 104ZM731 318L727 318L727 310L729 303L733 315L731 318ZM608 397L613 400L623 398L633 394L645 397L655 391L661 381L659 374L660 373L666 368L673 361L676 361L677 375L686 384L695 387L693 392L698 398L699 402L701 404L705 403L706 401L704 391L716 372L716 359L718 357L724 358L727 368L729 371L734 371L746 366L749 367L754 375L756 376L759 374L754 358L756 350L761 349L765 352L772 353L773 349L771 345L774 331L785 333L788 336L792 338L800 338L806 326L812 324L825 322L837 323L847 319L850 316L850 820L850 676L839 666L831 652L824 647L814 642L807 645L805 643L809 640L808 635L797 620L790 616L786 606L776 604L777 588L773 576L767 566L764 542L761 536L754 531L739 525L717 510L713 509L700 503L692 502L682 508L669 522L659 538L656 541L642 546L631 548L630 541L640 526L638 520L625 523L622 522L606 512L602 508L601 505L602 502L600 496L605 485L608 484L609 482L607 474L604 472L598 470L595 468L592 460L590 457L589 454L592 452L600 453L606 447L611 445L614 435L615 434L608 427L601 415L598 412L597 410L598 405L604 401L608 397ZM771 612L773 616L771 618L772 622L768 619L762 620L758 620L757 617L758 615L769 614L771 612ZM734 750L736 755L742 777L740 784L734 793L735 801L737 806L737 817L733 820L675 820L682 820L675 818L675 809L677 807L678 803L678 792L675 787L672 777L664 766L664 758L666 748L670 752L673 753L678 754L683 752L695 746L703 734L709 732L711 729L712 725L715 724L717 728L720 728L725 731L729 738L733 741L730 747L734 750ZM669 739L667 742L665 742L668 735L671 733L672 735L669 739ZM-78 -90L-21 -90L-26 -85L-27 -80L-30 -66L-36 -56L-42 -52L-35 -45L-40 -42L-46 -41L-57 -43L-62 -39L-66 -45L-68 -40L-71 -38L-78 -38L-89 -37L-90 -35L-90 9L-90 -90L-66 -90L-78 -90ZM729 285L712 275L698 276L695 273L694 272L690 273L683 268L676 271L675 274L675 276L682 276L683 277L676 281L665 280L660 282L652 283L641 282L634 280L633 275L633 268L636 259L636 252L635 247L637 241L641 232L648 207L662 190L662 184L655 181L637 178L632 176L629 171L617 174L613 173L609 174L607 169L602 167L600 168L596 171L594 171L587 160L585 154L581 151L576 150L577 140L582 132L582 126L571 121L566 114L564 105L567 96L577 90L575 80L573 78L569 77L568 75L567 74L570 70L559 59L561 49L559 46L554 43L552 40L553 39L556 39L565 32L566 30L563 29L563 26L567 17L569 10L568 8L563 0L563 -3L556 -11L556 -14L567 -20L576 -16L579 -18L584 -18L595 -22L596 -24L598 -27L593 -31L594 -34L606 -42L608 -47L609 -55L606 -59L599 -59L595 -60L592 -65L594 -68L593 -71L595 -72L608 -72L613 -90L617 -90L610 -90L850 -90L850 289L850 272L850 279L834 281L819 288L814 292L810 293L809 292L802 294L799 294L795 289L794 286L787 285L783 284L773 283L769 296L767 300L761 302L761 297L755 294L755 291L750 287L740 282L735 285L729 285ZM473 15L481 17L482 16L481 12L487 9L491 12L493 12L499 8L503 14L508 13L512 9L514 10L516 18L521 22L526 24L534 22L540 28L547 30L551 33L547 45L542 53L544 58L547 59L559 59L570 70L567 74L568 75L569 77L573 78L575 80L577 90L567 96L565 104L563 101L558 100L553 106L547 118L546 125L553 137L549 144L535 146L524 135L517 131L511 128L504 127L503 118L501 115L504 102L502 101L497 105L494 112L489 115L480 116L471 115L469 112L472 105L469 102L471 95L465 90L460 88L450 88L448 91L445 80L443 79L430 76L428 75L426 66L423 61L420 57L407 62L395 51L394 48L395 45L391 35L425 17L431 16L433 22L435 25L437 25L442 22L447 23L454 27L458 27L471 21L473 15ZM729 303L733 295L734 289L729 285L735 285L740 282L750 287L755 291L755 294L761 297L761 302L767 300L769 296L773 283L783 284L787 285L794 286L795 289L799 294L802 294L809 292L810 293L814 292L819 288L834 281L850 279L850 272L850 289L850 182L850 364L850 316L847 319L837 323L825 322L812 324L806 326L800 338L792 338L788 336L785 333L774 331L772 324L769 323L760 332L758 332L752 330L746 326L744 321L731 318L733 315L729 303ZM352 637L344 641L340 641L338 634L339 630L342 627L352 630L354 633L352 637Z" fill="var(--near)"/><path d="M727 616L725 626L729 633L730 663L723 677L722 694L716 710L712 715L698 706L694 701L698 693L690 689L692 681L691 677L685 677L685 675L689 669L689 665L684 661L683 657L688 652L685 648L683 647L686 642L690 634L695 629L706 626L710 621L717 623L719 622L720 618L719 606L721 601L724 600L726 603L727 616ZM637 281L631 284L627 290L624 292L617 292L614 288L610 288L606 290L602 294L603 297L606 297L607 299L591 320L581 326L579 339L567 349L562 360L562 362L565 365L564 372L557 377L558 381L559 382L563 382L569 378L572 374L570 369L574 364L580 362L587 361L596 364L597 370L598 373L596 380L605 391L608 397L604 401L598 405L597 410L598 412L601 415L608 427L615 434L611 445L606 447L600 453L592 452L589 454L590 457L592 460L595 468L598 470L604 472L607 474L609 482L608 484L605 485L600 496L602 502L601 505L602 508L606 512L622 522L625 523L638 520L640 526L630 541L631 548L628 549L626 548L625 551L616 556L601 571L593 576L591 584L586 588L583 590L574 592L565 597L560 595L550 595L543 590L530 586L526 578L517 578L514 576L514 571L507 572L503 574L501 574L501 575L497 576L473 568L470 567L468 563L465 560L458 563L452 570L427 588L417 608L416 613L419 631L425 642L413 639L409 640L400 643L398 644L398 648L376 643L368 647L366 647L363 642L352 637L354 633L352 630L342 627L339 630L335 624L328 622L307 613L302 613L300 624L282 623L280 622L268 624L255 614L242 616L233 606L225 606L213 601L208 598L207 595L204 599L199 598L198 597L201 592L202 585L199 583L187 581L183 576L183 573L191 571L198 563L205 531L210 493L213 486L218 484L214 479L210 485L213 451L218 425L230 435L233 440L237 455L243 462L239 456L235 435L232 429L227 424L212 412L212 408L216 408L220 410L217 397L215 370L203 367L184 356L177 344L171 335L169 331L169 328L173 319L170 314L164 311L168 304L172 303L186 307L175 300L156 302L149 300L148 295L153 289L150 286L147 285L136 286L135 284L138 280L136 278L127 280L122 279L118 273L113 274L109 272L104 272L101 269L82 263L74 263L66 265L62 264L59 261L56 254L44 249L47 246L59 243L61 240L56 237L52 236L49 232L52 230L58 231L65 231L63 228L58 226L42 227L40 220L42 214L51 209L74 202L84 203L91 202L99 198L103 195L114 193L125 197L135 210L140 214L152 207L170 207L173 211L178 203L182 208L204 206L198 203L194 196L194 168L182 148L180 140L180 134L193 135L204 132L209 134L209 140L210 147L215 155L224 154L233 157L245 157L262 161L269 159L276 154L290 151L291 149L283 150L276 146L275 143L279 133L300 122L314 118L330 112L338 106L343 98L347 94L345 91L346 60L347 55L350 50L362 43L388 37L391 35L395 45L394 48L395 51L403 59L407 62L420 57L423 61L426 66L428 75L430 76L443 79L445 80L448 91L450 88L460 88L465 90L471 95L469 102L472 105L469 112L471 115L480 116L489 115L494 112L497 105L502 101L504 102L501 115L503 118L504 127L511 128L517 131L524 135L535 146L549 144L550 147L559 151L568 147L571 147L576 150L581 151L585 154L587 160L594 171L596 171L600 168L602 167L607 169L609 174L613 173L617 174L629 171L632 176L637 178L655 181L662 184L662 190L648 207L641 232L637 241L635 247L636 252L636 259L633 268L633 275L634 280L637 281ZM213 399L211 405L204 394L203 388L208 392L213 399Z" fill="var(--land)"/><g id="g"></g></svg>
+</div></section>
+<section id="pick" class="band" aria-live="polite"><div class="in"><div id="who"></div><div class="trips" id="trips"></div></div><div class="in" id="none" hidden></div></section>
+<section id="all" class="band"><div class="in"><div class="bar"><h2 id="n"></h2><label for="tri">Trier par<select id="tri"><option value="stay">Temps sur place</option><option value="fast">Trajet le plus court</option><option value="az">Ordre alphabétique</option></select></label></div><div id="list"></div></div></section>
+<footer class="band"><div class="in">
+<p>Source : <a href="https://ressources.data.sncf.com/explore/dataset/tgvmax/">places MAX JEUNE et MAX SENIOR, SNCF Open Data</a>. Le fichier paraît une fois par jour et couvre 30 jours : une place peut partir ou se libérer entre-temps.</p>
+<p>La page compte un changement au maximum par trajet, le même jour, avec au moins 20 min dans la même gare et 1 h entre deux gares parisiennes. Les gares isolées (Roissy, Massy, Haute-Picardie…) ne sont pas proposées comme destinations.</p>
+<p>Météo : modèle GFS de la NOAA, 16 jours au plus et peu fiable au-delà d’une semaine. « Soleil » garde les villes où il est prévu au moins 60 % de l’ensoleillement d’un ciel dégagé, en moyenne sur le séjour. « Bord de mer » et « Montagne » suivent un classement fait à la main, limité aux villes en bord de mer et à celles en montagne ou à son pied.</p>
+<p>Page personnelle et non officielle, sans lien avec la SNCF. Places publiées par SNCF Voyageurs sous licence ODbL, sans garantie : vérifie toujours sur SNCF Connect avant de t’organiser.</p>
+</div></footer>
+<script src="trajets.js"></script>
+<script type="module">
+const $ = i => document.getElementById(i), { charger, chercher, sens, plusJours } = Trajets;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const JJ = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], MM = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const dt = d => new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)), jour = d => JJ[dt(d).getDay()];
+const court = d => { const n = dt(d).getDate(); return (n === 1 ? '1er' : n) + ' ' + MM[dt(d).getMonth()]; };
+const plage = (a, b) => 'du ' + (a.slice(0, 7) === b.slice(0, 7) ? (dt(a).getDate() === 1 ? '1er' : dt(a).getDate()) : court(a)) + ' au ' + court(b);
+const duree = m => m < 60 ? m + ' min' : m >= 1440 ? Math.floor(m / 1440) + ' j ' + Math.round(m % 1440 / 60) + ' h' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+const pad = n => String(n).padStart(2, '0');
+function maintenant() { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours(), n.getMinutes()) / 60000; }
+const XY = (lo, la) => [(lo + 5.6) * Math.cos(46.5 * Math.PI / 180) * 70, (51.6 - la) * 70];
+
+let S = { ville: 'Lille', dest: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, tri: 'stay', sel: null };
+let P, info, wes = [], res = [], cur = null, sac = [], rangs = {}, pos = {}, anim = 0, meteo = null, genre = {};
+const cle = x => x.ville + '|' + x.aller;
+const garde = () => { try { localStorage.setItem('tgvmax-public', JSON.stringify(S)); } catch {} };
+
+// « plus » remplace des réglages de S (ex. { p3: true }).
+const criteres = (aller, retour, plus) => {
+  const f = { ...S, ...plus };
+  return { ville: f.ville, aller, retour, allerMoins: f.p0, allerPlus: f.p1, retourPlus: f.p2, retourPlus2: f.p3, h1: f.h1, h2: f.h2, direct: f.di, maintenant: maintenant() };
+};
+const cherche = (aller, retour, plus) => chercher(P, rangs, criteres(aller, retour, plus)).filter(x => {
+  if (S.dest) return x.ville === S.dest;
+  const f = { ...S, ...plus };
+  return (!f.gr || x.rang === 2) && (!(f.mer || f.mon) || (f.mer && genre[x.ville] === 'mer') || (f.mon && genre[x.ville] === 'montagne')) && (!f.sol || (ciel(x)?.moy ?? -1) >= SOLEIL);
+});
+// Météo sur place : jours du séjour, sans une arrivée après 16 h ni un départ avant 11 h. null si un jour n'a pas de prévision.
+const SOLEIL = 60;
+function ciel(x) {
+  const a = x.allers[x.a].trains.at(-1), r = x.retours[x.r].trains[0], jours = [];
+  const arr = new Date(x.allers[x.a].arr * 60000).toISOString().slice(0, 10);
+  for (let d = arr; d <= r.date; d = plusJours(d, 1)) if (!(d === arr && a.h2 >= '16:00') && !(d === r.date && r.h1 < '11:00')) jours.push(d);
+  if (!jours.length) jours.push(r.date);
+  const m = meteo?.villes[x.ville], l = jours.map(d => [d, m?.[d]]);
+  return l.every(q => q[1]) ? { jours: l, moy: l.reduce((t, q) => t + q[1][0], 0) / l.length } : null;
+}
+const motCiel = p => p >= SOLEIL ? 'soleil' : p >= 35 ? 'éclaircies' : 'couvert';
+// Tous les résultats pour les dates choisies, avec des critères modifiés au besoin.
+const portee = plus => S.we === 'dates' ? (S.d1 && S.d2 > S.d1 ? cherche(S.d1, S.d2, plus) : []) : (S.we === 'tous' ? wes : [S.we]).flatMap(w => cherche(w, plusJours(w, 2), plus));
+const perso = () => S.d1 && S.d2 && S.d2 > S.d1 ? cherche(S.d1, S.d2) : [];
+const sejour = x => x.retours[x.r].dep - x.allers[x.a].arr, route = x => { const a = x.allers[x.a], r = x.retours[x.r]; return a.arr - a.dep + r.arr - r.dep; };
+
+function calcule() {
+  if (S.dest === S.ville) S.dest = $('dest').value = '';
+  $('vid').hidden = !S.dest;
+  $('gr').closest('label').hidden = $('ty').hidden = !!S.dest;
+  const loin = d => !meteo || d > meteo.fin;
+  $('mt').textContent = !meteo ? 'Prévisions météo indisponibles : la case Soleil ne peut rien trouver.' : `Soleil : prévisions du ${court(meteo.calcul.slice(0, 10))}, jusqu’au ${jour(meteo.fin)} ${dt(meteo.fin).getDate()} ${MM[dt(meteo.fin).getMonth()].replace(".", "")}.` + (S.mer && S.mon ? ' Mer et montagne cochées : l’une ou l’autre.' : '');
+  const par = wes.map(w => cherche(w, plusJours(w, 2)));
+  if (S.we === null) { let m = 0; par.forEach((l, i) => { if (l.length > par[m].length) m = i; }); S.we = wes[m] || 'dates'; }
+  $('we').innerHTML = [...wes.map((w, i) => [w, plage(w, plusJours(w, 2)).slice(3), par[i].length]), ['tous', 'Peu importe', par.flat().length], ['dates', 'Autres dates', null]]
+    .map(([v, t, n]) => `<button type="button" data-v="${v}" aria-pressed="${v === S.we}">${t}<small>${n === null ? 'à choisir' : S.dest ? (v === 'tous' && n ? n + ' week-end' + (n > 1 ? 's' : '') : n ? 'possible' : 'pas de trajet') : S.sol && !n && v !== 'tous' && loin(plusJours(v, 2)) ? 'météo pas encore connue' : n ? n + (v === 'tous' ? ' idée' : ' ville') + (n > 1 ? 's' : '') : 'aucune ville'}</small></button>`).join('');
+  res = S.we === 'dates' ? perso() : S.we === 'tous' ? par.flat() : par[wes.indexOf(S.we)];
+  const a = S.we === 'dates' ? S.d1 : S.we === 'tous' ? wes[0] : S.we, b = S.we === 'dates' ? S.d2 : a && plusJours(a, 2);
+  document.querySelectorAll('.dt').forEach(e => e.hidden = S.we !== 'dates');
+  $('l1').textContent = a ? 'Partir ' + jour(a) : 'Partir'; $('l2').textContent = b ? 'Revenir ' + jour(b) : 'Revenir';
+  $('t0').textContent = a ? 'Ou partir ' + jour(plusJours(a, -1)) : 'Ou partir la veille'; $('t3').textContent = b ? 'Ou rentrer ' + jour(plusJours(b, 2)) : 'Ou rentrer deux jours après';
+  $('t1').textContent = a ? 'Ou partir ' + jour(plusJours(a, 1)) : 'Ou partir le lendemain'; $('t2').textContent = b ? 'Ou rentrer ' + jour(plusJours(b, 1)) : 'Ou rentrer le lendemain';
+  sac = [];
+}
+function tire() {
+  sac = sac.filter(x => res.includes(x));
+  if (!sac.length) sac = res.filter(x => x !== cur || res.length === 1);
+  // Les grandes villes sortent trois fois plus souvent.
+  let t = Math.random() * sac.reduce((s, x) => s + (x.rang === 2 ? 3 : 1), 0), i = 0;
+  while (i < sac.length - 1 && (t -= sac[i].rang === 2 ? 3 : 1) > 0) i++;
+  return sac.splice(i, 1)[0];
+}
+function choisir(x) { cur = x || null; S.sel = cur && cle(cur); garde(); dessine(); }
+
+function etapes(t) {
+  const G = c => esc(info.gares[c][0]), z = t.trains;
+  return '<ol>' + z.map((x, i) => {
+    let h = `<li class="go"><time>${x.h1}</time><i></i><div>${G(x.de)}<small>Train ${esc(x.train)}, ${duree(x.arr - x.dep)}</small></div></li><li class="end"><time>${x.h2}</time><i></i><div>${G(x.vers)}</div></li>`;
+    const y = z[i + 1];
+    if (y) {
+      const g = y.dep - x.arr, autre = x.vers !== y.de;
+      h += `<li class="chg"><span></span><i></i><div>${x.train === y.train ? 'Tu restes dans le même train' : (autre ? 'Changement de gare, ' : 'Correspondance dans la même gare, ') + duree(g)}${autre ? `<small>${G(x.vers)} vers ${G(y.de)}</small>` : ''}${autre && g < 75 ? '<small class="tight">Peu de marge</small>' : ''}</div></li>`;
+    }
+    return h;
+  }).join('') + '</ol>';
+}
+function trajet(titre, id, l, i) {
+  const t = l[i], opt = x => `${jour(x.trains[0].date).slice(0, 3)}. ${x.trains[0].h1} → ${x.trains.at(-1).h2}, ${x.trains.length > 1 ? 'via ' + x.trains[0].v2 : 'direct'}`;
+  return `<div class="trip"><div class="head"><h3 style="font-size:28px">${titre} ${jour(t.trains[0].date)} ${court(t.trains[0].date)}</h3><span>${duree(t.arr - t.dep)}</span></div>
+  <label for="${id}" style="display:block;margin-top:10px">${l.length > 1 ? l.length + ' horaires possibles' : 'Seul horaire possible'}<select id="${id}">${l.map((x, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc(opt(x))}</option>`).join('')}</select></label>${etapes(t)}</div>`;
+}
+
+let plans = [];
+const nomsVilles = l => { const v = [...new Set([...l].sort((a, b) => b.rang - a.rang || sejour(b) - sejour(a)).map(x => x.ville))]; return v.slice(0, 4).join(', ') + (v.length > 4 ? ` et ${v.length - 4} autre${v.length > 5 ? 's' : ''}` : ''); };
+// Cherche le plus petit changement de réglages (un, deux, puis trois) qui donne des villes, d'abord à ces dates, puis aux autres week-ends.
+function pistes(a, b) {
+  const J = n => jour(plusJours(n < 0 || n === 1.5 ? a : b, n === 1.5 ? 1 : n)), regl = [
+    !S.p1 && ['partir aussi ' + J(1.5), { p1: true }], !S.p2 && ['rentrer aussi ' + J(1), { p2: true }], !S.p3 && ['rentrer aussi ' + J(2), { p3: true }], !S.p0 && ['partir aussi ' + J(-1), { p0: true }],
+    S.di && ['accepter un changement', { di: false }], (S.h1 !== '00:00' || S.h2 !== '00:00') && ['accepter toutes les heures', { h1: '00:00', h2: '00:00' }],
+
+  ].filter(Boolean);
+  const combis = [[[]], [], [], []];
+  regl.forEach((x, i) => { combis[1].push([x]); regl.slice(i + 1).forEach((y, j) => { combis[2].push([x, y]); regl.slice(i + j + 2).forEach(z => combis[3].push([x, y, z])); }); });
+  const essaie = (w, de) => {
+    for (const c of combis.slice(de)) {
+      const t = c.map(k => { const set = Object.assign({}, ...k.map(q => q[1])); return { w, set, t: k.map(q => q[0]), l: cherche(w || a, w ? plusJours(w, 2) : b, set) }; }).filter(p => p.l.length).sort((p, q) => q.l.length - p.l.length);
+      if (t.length) return t;
+    }
+    return [];
+  };
+  const ici = S.we === 'tous' ? [] : essaie(null, 1), ailleurs = wes.filter(w => w !== S.we).map(w => essaie(w, S.we === 'tous' ? 1 : 0)).filter(t => t.length);
+  // Si tout oblige à changer les réglages : dates libres, hors week-end aussi, de 1 à 4 nuits.
+  const libres = [];
+  if (!ailleurs.some(t => !t[0].t.length)) {
+    const net = { p0: false, p1: false, p2: false, p3: false };
+    for (let d = $('d1').min; d < info.fin; d = plusJours(d, 1)) for (let n = 1; n < 5; n++) {
+      const f = plusJours(d, n), l = f <= info.fin ? cherche(d, f, net) : [];
+      if (l.length) libres.push({ set: { ...net, we: 'dates', d1: d, d2: f }, t: [], l, quand: `${jour(d)} ${court(d)} au ${jour(f)} ${court(f)}` });
+    }
+    const nv = p => new Set(p.l.map(x => x.ville)).size;
+    libres.sort((p, q) => nv(q) - nv(p) || (q.d1 < p.d1 ? 1 : -1));
+    // Deux propositions qui ne se chevauchent pas.
+    const un = libres[0], deux = un && libres.find(p => p.set.d2 <= un.set.d1 || p.set.d1 >= un.set.d2);
+    libres.splice(0, libres.length, ...[un, deux].filter(Boolean));
+  }
+  // Une seule piste par autre week-end, les plus simples d'abord.
+  
+  const autres = ailleurs.map(t => t[0]).sort((p, q) => p.t.length - q.t.length || q.l.length - p.l.length);
+  return [...autres.filter(p => !p.t.length), ...ici.slice(0, 2), ...libres, ...autres.filter(p => p.t.length)].slice(0, 5);
+}
+function vide() {
+  const w = S.we, a = w === 'dates' ? S.d1 : w === 'tous' ? wes[0] : w, b = w === 'dates' ? S.d2 : a && plusJours(a, 2);
+  if (!(a && b && b > a)) return '<h2>Choisis tes dates</h2><p>La date de retour doit être après celle de l’aller.</p>';
+  const genres = S.dest ? '' : [S.mer && 'en bord de mer', S.mon && 'à la montagne'].filter(Boolean).join(' ou '), quand = w === 'tous' ? '' : ' ' + plage(a, b);
+  const titre = S.dest ? `Aucun aller-retour à 0 € ${esc(S.ville)} – ${esc(S.dest)}${quand}` : `Aucune ${S.gr ? 'grande ' : ''}ville${genres ? ' ' + genres : ''}${S.sol ? ' au soleil' : ''} à 0 €${quand}`;
+  let motif = '';
+  if (S.dest && w !== 'tous') {
+    const m = sens(P, criteres(a, b), S.dest);
+    motif = m.aller && m.retour ? 'Il y a des places dans les deux sens, mais tes horaires les écartent.' : m.aller ? 'Il y a un aller, mais pas de retour à ces dates.' : m.retour ? 'Il y a un retour, mais pas d’aller à ces dates.' : 'Ni aller ni retour à ces dates.';
+  } else if (S.sol && !S.dest && w !== 'tous' && (!meteo || b > meteo.fin)) motif = meteo ? `Les prévisions s’arrêtent au ${jour(meteo.fin)} ${court(meteo.fin)} : la météo de ces dates n’est pas encore connue.` : 'Les prévisions météo n’ont pas pu être chargées.';
+  else if (genres || S.sol) motif = 'Avec tes réglages actuels, aucune ville de ce type n’a à la fois un aller et un retour.';
+  plans = pistes(a, b);
+  const maj = t => t[0].toUpperCase() + t.slice(1);
+  const bout = plans.map((p, i) => `<button type="button" data-i="${i}"><b>${esc(S.dest ? S.dest : nomsVilles(p.l))}</b><span>${maj([p.quand, p.w && plage(p.w, plusJours(p.w, 2)), ...p.t].filter(Boolean).join(', '))}</span></button>`);
+  // En dernier recours : garder les dates et lever les filtres de type.
+  if (!S.dest && (S.sol || genres || S.gr)) {
+    const set = { sol: false, mer: false, mon: false, gr: false }, seul = S.sol && (genres || S.gr) && { sol: false };
+    for (const x of [seul, set].filter(Boolean)) { const l = portee(x); if (l.length) { plans.push({ set: x }); bout.push(`<button type="button" data-i="${plans.length - 1}"><b>${esc(nomsVilles(l))}</b><span>${x === seul || !(genres || S.gr) ? 'Sans tenir compte de la météo' : 'Tous les types de ville'}, mêmes dates</span></button>`); break; } }
+  }
+  return `<h2>${titre}</h2>${motif ? `<p>${motif}</p>` : ''}` + (bout.length ? `<p><b>Ce qui marche, en un clic :</b></p><div class="pistes">${bout.join('')}</div>` : `<p>Rien non plus aux autres dates. Essaie une autre ville de départ, ou actualise les places demain.</p>`);
+}
+function dessine() {
+  const x = cur;
+  $('who').parentNode.hidden = !x; $('none').hidden = !!x;
+  $('go').disabled = !S.dest && !res.length; $('go').textContent = S.dest ? 'Plutôt au hasard' : x ? 'Une autre destination' : 'Surprends-moi';
+  if (x) {
+    const nb = x.allers[x.a].trains.length + x.retours[x.r].trains.length, st = sejour(x);
+    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(x.allers[x.a].trains[0].date, x.retours[x.r].trains[0].date).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div><p>${st < 180 ? '<b class="tight">Ces deux horaires ne laissent pas le temps de visiter.</b>' : `<b>${duree(st)} sur place</b>, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${nb} réservations à 0 €, à faire train par train. MAX JEUNE en autorise 6 à la fois.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a>`;
+    $('trips').innerHTML = trajet('Aller', 'oa', x.allers, x.a) + trajet('Retour', 'or', x.retours, x.r);
+  } else $('none').innerHTML = vide();
+  const tri = { az: (a, b) => a.ville.localeCompare(b.ville, 'fr'), fast: (a, b) => route(a) - route(b), stay: (a, b) => sejour(b) - sejour(a) }[S.tri];
+  const l = [...res].sort(tri);
+  $('n').textContent = l.length ? (S.dest ? S.dest + ', ' + l.length + ' week-ends possibles' : S.we === 'tous' ? l.length + ' week-ends possibles' : l.length + (l.length > 1 ? ' villes possibles' : ' ville possible')) : '';
+  $('all').hidden = !l.length || (S.dest && l.length < 2);
+  $('list').innerHTML = l.map(y => {
+    const a = y.allers[y.a], r = y.retours[y.r], q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`, v = [...new Set([a, r].flatMap(t => t.trains.length > 1 ? [t.trains[0].v2] : []))];
+    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${y === x}"><b>${esc(y.ville)}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + '<br>' : ''}${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
+  }).join('');
+  carte(x);
+}
+function carte(x) {
+  const pt = v => pos[v], vu = new Set(), dots = [], lab = [], pris = [];
+  const place = (v, c, f, w) => { const p = pt(v); if (!p) return; const L = v.length * w, r = [p[0] + 12, p[1] - f * .7, L, f]; if (r[0] + L > 755) r[0] = p[0] - 12 - L;
+    if (!c && pris.some(q => r[0] < q[0] + q[2] && q[0] < r[0] + L && r[1] < q[1] + q[3] && q[1] < r[1] + f)) return; pris.push(r);
+    lab.push(`<text class="${c}" x="${r[0].toFixed()}" y="${(p[1] + f * .32).toFixed()}">${esc(v)}</text>`); };
+  let r = '';
+  if (x) {
+    place(x.ville, 'sel', 40, 16);
+    for (const [t, s] of [[x.allers[x.a], 1], [x.retours[x.r], -1]]) for (const y of t.trains) {
+      const a = pt(y.v1), b = pt(y.v2); if (!a || !b) continue;
+      const k = .1 * s * (s > 0 ? 1 : -1); r += `<path class="rt" d="M${a.map(n => n.toFixed())}Q${((a[0] + b[0]) / 2 + (b[1] - a[1]) * k * s).toFixed()} ${((a[1] + b[1]) / 2 - (b[0] - a[0]) * k * s).toFixed()} ${b.map(n => n.toFixed())}"${s < 0 ? ' stroke-dasharray="2 10"' : ''}/>`;
+      for (const v of [y.v1, y.v2]) if (v !== x.ville && v !== S.ville && !vu.has(v)) { vu.add(v); place(v, 'via', 19, 10); }
+    }
+  }
+  place(S.ville, 'o', 19, 10);
+  const uniq = new Map(); for (const y of res) if (!uniq.has(y.ville)) uniq.set(y.ville, y);
+  for (const y of [...uniq.values()].sort((a, b) => b.rang - a.rang)) {
+    const p = pt(y.ville); if (!p) continue; const on = x && y.ville === x.ville;
+    dots.push(`<g class="d" data-k="${esc(cle(on ? x : y))}"><title>${esc(y.ville)}</title><circle cx="${p[0].toFixed()}" cy="${p[1].toFixed()}" r="16" fill="transparent"/><circle cx="${p[0].toFixed()}" cy="${p[1].toFixed()}" r="${on ? 11 : y.rang === 2 ? 7 : 5}" fill="${on ? 'var(--pop)' : 'var(--dot)'}"/></g>`);
+    if (!on && y.rang === 2) place(y.ville, '', 19, 10);
+  }
+  const o = pt(S.ville);
+  $('g').innerHTML = r + dots.join('') + (o ? `<circle cx="${o[0].toFixed()}" cy="${o[1].toFixed()}" r="9" fill="var(--sun)" stroke="#101a45" stroke-width="3"/>` : '') + lab.join('');
+}
+function change() { clearTimeout(anim); const k = S.sel; calcule(); choisir(res.find(x => cle(x) === k) || (res.length ? tire() : null)); }
+function surprise() {
+  clearTimeout(anim);
+  if (S.dest) { S.dest = $('dest').value = ''; change(); }
+  if (!res.length) return;
+  const fin = tire(), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let n = calme || res.length < 3 ? 0 : 9;
+  const montre = () => { choisir(fin); if (innerWidth < 680) $('pick').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); };
+  (function pas() { if (!n--) return montre(); carte(res[Math.floor(Math.random() * res.length)]); anim = setTimeout(pas, 60 + (9 - n) * 14); })();
+}
+function champs() { for (const i of ['ville', 'dest', 'd1', 'd2', 'h1', 'h2', 'tri']) $(i).value = S[i]; for (const i of ['p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'di']) $(i).checked = S[i]; }
+
+// Champs Ville de départ et Destination : liste des grosses villes de France au départ, toutes les gares du fichier dès qu'on tape.
+const GROSSES = ['Paris', 'Marseille', 'Lyon', 'Toulouse', 'Nice', 'Nantes', 'Montpellier', 'Strasbourg', 'Bordeaux', 'Lille', 'Rennes', 'Reims', 'Toulon', 'Saint-Étienne', 'Le Havre', 'Grenoble', 'Dijon', 'Angers', 'Nîmes', 'Clermont-Ferrand'];
+const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\bst(e?) /g, 'saint$1 ');
+function combo(id, noms) {
+  const ch = $(id), li = $(id + 'L'), dest = id === 'dest';
+  const base = noms.map(v => ({ v, k: [v, ...Object.values(info.gares).filter(g => g[1] === v).map(g => g[0])].map(simple) }));
+  let opts = [], act = -1;
+  const trouve = t => {
+    const q = simple(t), note = o => Math.min(...o.k.map(k => k === q ? 0 : k.startsWith(q) ? 1 : (' ' + k).includes(' ' + q) ? 2 : q.length > 2 && k.includes(q) ? 3 : 9));
+    return base.filter(o => !dest || o.v !== S.ville).map(o => [note(o), o.v]).filter(o => o[0] < 9).sort((a, b) => a[0] - b[0] || rangs[b[1]] - rangs[a[1]] || a[1].localeCompare(b[1], 'fr'));
+  };
+  const ferme = () => { li.hidden = true; act = -1; ch.setAttribute('aria-expanded', 'false'); ch.removeAttribute('aria-activedescendant'); };
+  const marque = () => { [...li.querySelectorAll('[data-n]')].forEach((e, i) => e.setAttribute('aria-selected', i === act)); const e = act >= 0 && li.children[act]; if (e && opts.length) { ch.setAttribute('aria-activedescendant', e.id); e.scrollIntoView({ block: 'nearest' }); } };
+  const ouvre = tout => {
+    const t = tout ? '' : ch.value.trim();
+    opts = t ? trouve(t).slice(0, 12).map(o => o[1]) : [...(dest ? [''] : []), ...GROSSES.filter(v => noms.includes(v) && !(dest && v === S.ville))];
+    act = t && opts.length ? 0 : -1;
+    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : 'Au hasard'}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
+    li.hidden = false; li.scrollTop = 0; ch.setAttribute('aria-expanded', 'true'); marque();
+  };
+  const prend = v => { ferme(); ch.value = v; if (v !== S[id]) { S[id] = v; change(); } };
+  ch.addEventListener('focus', () => { ch.select(); ouvre(true); });
+  ch.addEventListener('click', () => { if (li.hidden) ouvre(true); });
+  ch.addEventListener('input', () => ouvre(false));
+  ch.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (li.hidden) ouvre(true); else if (opts.length) { act = (act + (e.key === 'ArrowDown' ? 1 : act < 0 ? 0 : -1) + opts.length) % opts.length; marque(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!li.hidden && act >= 0) prend(opts[act]); else if (dest && !ch.value.trim()) prend(''); }
+    else if (e.key === 'Escape') { ch.value = S[id]; ferme(); }
+  });
+  li.addEventListener('mousedown', e => e.preventDefault());
+  li.addEventListener('click', e => { const o = e.target.closest('[data-n]'); if (o) { prend(opts[+o.dataset.n]); ch.blur(); } });
+  // En quittant le champ : une saisie sans ambiguïté est prise, sinon l'ancien choix revient.
+  ch.addEventListener('blur', () => { if (li.hidden) return; const t = ch.value.trim(), l = t ? trouve(t) : []; prend(!t ? (dest ? '' : S[id]) : l.length && (l[0][0] === 0 || l.length === 1) ? l[0][1] : S[id]); });
+  if (dest) $('vid').addEventListener('click', () => prend(''));
+}
+
+async function demarre(d) {
+  try { Object.assign(S, JSON.parse(localStorage.getItem('tgvmax-public') || '{}')); } catch {}
+  Object.assign(S, d || {});
+  try {
+    const lit = async u => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
+    const [i, c] = await Promise.all([lit('infos.json').then(r => r.json()), lit('places.csv').then(r => r.text())]);
+    info = i; P = charger(c, i.gares);
+    try { meteo = await (await lit('meteo.json')).json(); } catch {}
+  } catch (e) { $('maj').className = 'old'; $('maj').textContent = 'Les places n’ont pas pu être chargées. Recharge la page.'; return; }
+  const acc = {};
+  for (const [, v, la, lo, r, g] of Object.values(info.gares)) { if (g) genre[v] = g; rangs[v] = Math.max(rangs[v] || 0, r); if (la !== null) (acc[v] ||= []).push(XY(lo, la)); }
+  for (const v in acc) pos[v] = [0, 1].map(k => acc[v].reduce((s, p) => s + p[k], 0) / acc[v].length);
+  const noms = Object.keys(rangs).filter(v => rangs[v]).sort((a, b) => a.localeCompare(b, 'fr'));
+  if (!noms.includes(S.ville)) S.ville = 'Lille';
+  if (!noms.includes(S.dest)) S.dest = '';
+  combo('ville', noms); combo('dest', noms);
+  for (const i of ['h1', 'h2']) $(i).innerHTML = '<option value="00:00">à toute heure</option>' + Array.from({ length: 17 }, (_, k) => `<option value="${pad(k + 6)}:00">après ${k + 6} h</option>`).join('');
+  const n = new Date(), auj = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`, deb = auj > info.debut ? auj : info.debut;
+  for (let x = plusJours(deb, -1); plusJours(x, 2) <= info.fin; x = plusJours(x, 1)) if (dt(x).getDay() === 5) wes.push(x);
+  for (const i of ['d1', 'd2']) { $(i).min = deb; $(i).max = info.fin; if (S[i] && (S[i] < deb || S[i] > info.fin)) S[i] = ''; }
+  if (S.we && S.we !== 'tous' && S.we !== 'dates' && !wes.includes(S.we)) S.we = null;
+  const m = new Date(info.maj), vieux = Date.now() - m > 30 * 36e5;
+  $('maj').className = vieux ? 'old' : '';
+  const quand = m.toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Paris' });
+  $('maj').textContent = vieux ? `Attention, ces places datent du ${quand}. Elles ne sont plus à jour.` : `Places TGV MAX à 0 € - dernière mise à jour : ${quand}`;
+  champs(); change();
+  $('f').addEventListener('submit', e => { e.preventDefault(); surprise(); });
+  $('f').addEventListener('change', e => { const t = e.target; if (!(t.id in S) || t.type === 'text') return; S[t.id] = t.type === 'checkbox' ? t.checked : t.value; change(); });
+  $('we').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.we = b.dataset.v; if (S.we === 'dates' && !S.d1 && wes[0]) { S.d1 = wes[0]; S.d2 = plusJours(wes[0], 2); champs(); } change(); document.querySelector(`#we [data-v="${S.we}"]`).focus(); });
+  $('tri').addEventListener('change', e => { S.tri = e.target.value; garde(); dessine(); });
+  $('trips').addEventListener('change', e => { cur[e.target.id === 'oa' ? 'a' : 'r'] = +e.target.value; const i = e.target.id; dessine(); $(i).focus(); });
+  $('none').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'), p = b && plans[+b.dataset.i]; if (!p) return;
+    Object.assign(S, p.set); if (p.w) S.we = p.w;
+    champs(); change(); $('pick').scrollIntoView({ behavior: 'auto' });
+  });
+  const parCle = e => { const b = e.target.closest('[data-k]'); return b && res.find(x => cle(x) === b.dataset.k); };
+  $('g').addEventListener('click', e => { const x = parCle(e); if (x) { clearTimeout(anim); choisir(x); } });
+  $('list').addEventListener('click', e => { const x = parCle(e); if (x) { clearTimeout(anim); choisir(x); $('pick').scrollIntoView({ behavior: 'auto' }); } });
+}
+demarre();
+</script></body></html>

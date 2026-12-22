@@ -1,0 +1,63 @@
+name: Mettre le site à jour
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # La SNCF publie vers 6 h 20 (heure de Paris). Deux passages, au cas où le premier serait trop tôt ou en retard.
+    - cron: '47 5 * * *'
+    - cron: '23 9 * * *'
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Places du jour
+        run: python outils/actualiser.py site
+      - name: Météo
+        # Sans météo, le site marche quand même : seule la case Soleil ne trouve rien.
+        continue-on-error: true
+        run: |
+          pip install -q -r outils/requirements.txt
+          python outils/meteo.py site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  # GitHub coupe les tâches planifiées d'un dépôt public resté 60 jours sans activité.
+  # Une date notée chaque lundi garde une trace des mises à jour et évite cette coupure.
+  noter-la-date:
+    needs: publier
+    if: github.event.schedule == '47 5 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ "$(date +%u)" = 1 ] || exit 0
+          date -u +%F > derniere-maj.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add derniere-maj.txt
+          git diff --cached --quiet || { git commit -m 'Noter la dernière mise à jour'; git push; }

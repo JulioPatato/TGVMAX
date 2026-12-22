@@ -1,0 +1,4 @@
+site/places.csv
+site/infos.json
+site/meteo.json
+__pycache__/
