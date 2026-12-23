@@ -21,7 +21,7 @@ python3 -m http.server -d site
 ## Sources
 - Places : [SNCF Voyageurs, MAX JEUNE et MAX SENIOR](https://ressources.data.sncf.com/explore/dataset/tgvmax/), licence ODbL.
 - Météo : modèle GFS de la NOAA, domaine public.
-- Gares : [trainline-eu/stations](https://github.com/trainline-eu/stations), licence ODbL.
+- Gares et villes (`outils/gares.csv`, `site/villes.json`) : [trainline-eu/stations](https://github.com/trainline-eu/stations), licence ODbL.
 - Contours de la carte : Natural Earth, domaine public.
 
 Site personnel et non officiel, sans lien avec la SNCF.

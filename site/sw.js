@@ -2,7 +2,7 @@
 // Le réseau passe toujours en premier, pour afficher les places les plus récentes.
 // La copie gardée ne sert que si le réseau échoue ou ne répond pas en 12 secondes.
 const COPIE = 'tgvmax-1';
-const FICHIERS = ['./', 'trajets.js', 'places.csv', 'infos.json', 'meteo.json', 'icone.svg', 'polices/polices.css', 'polices/sofia-sans.woff2', 'polices/sofia-sans-extra-condensed.woff2'];
+const FICHIERS = ['./', 'trajets.js', 'places.csv', 'infos.json', 'meteo.json', 'villes.json', 'icone.svg', 'polices/polices.css', 'polices/sofia-sans.woff2', 'polices/sofia-sans-extra-condensed.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(COPIE).then(c => Promise.allSettled(FICHIERS.map(f => c.add(new Request(f, { cache: 'no-cache' }))))).then(() => self.skipWaiting()));

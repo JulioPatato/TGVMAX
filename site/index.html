@@ -60,7 +60,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .idees{margin-top:16px}.idees ul{margin:4px 0 0;padding-left:20px;color:inherit}.idees li{margin:3px 0}
 .grp{grid-column:1/-1}.grp>h3{font-size:26px;margin-bottom:10px;padding-left:12px;border-left:8px solid var(--pop)}.grp.g1>h3{border-color:var(--a1)}.grp.g2>h3{border-color:var(--a2)}
 #recu{margin-bottom:20px;padding:14px 16px;border-radius:8px;background:var(--sun);color:#101a45}#recu b{display:block;font-size:18px}
-#sema{margin-top:8px}#quand{background:var(--bg);color:var(--ink);border:1.5px solid var(--mut);color-scheme:inherit}#mois{margin:2px 0 8px;font-size:15px;color:var(--soft)}#plan{margin:0}#aide{margin:10px 0 0;color:var(--soft)}
+#sema{margin-top:8px}#quand{background:var(--bg);color:var(--ink);border:1.5px solid var(--mut);color-scheme:inherit}.ck small{color:var(--soft);font-size:15px}.sug small{margin-left:auto;padding-left:10px;font-size:14px;color:#4d5780;text-align:right}
+#map .loc{fill:none;stroke:var(--maplab);stroke-width:calc(3px*var(--u,1));stroke-dasharray:calc(5px*var(--u,1)) calc(4px*var(--u,1))}#leg .lo{width:26px;height:0;border-radius:0;border-top:3px dashed #fff}
+.fin{padding:12px 14px;border-radius:8px;background:light-dark(#eef2ff,#1a2453)}
+#mois{margin:2px 0 8px;font-size:15px;color:var(--soft)}#plan{margin:0}#aide{margin:10px 0 0;color:var(--soft)}
 #cap{display:block;width:100%;min-height:52px;margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#101a45;text-align:left;line-height:1.3}#cap b{font-size:18px}#cap span{display:block;font-weight:600;color:#2447c9;text-decoration:underline}
 #leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}#leg li{display:flex;align-items:center;gap:7px}
 #leg i{flex:none;width:14px;height:14px;border-radius:50%}#leg .o{background:var(--sun);border:3px solid #101a45}#leg .s{background:var(--pop)}#leg .p{width:18px;height:18px;background:var(--dot);border:4px solid var(--land)}
@@ -111,6 +114,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <form id="f">
 <div class="combo"><label for="ville">Ville de départ</label><input type="text" id="ville" role="combobox" aria-expanded="false" aria-controls="villeL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><div id="villeL" class="sug" role="listbox" aria-label="Villes de départ" hidden></div></div><div class="combo"><label for="dest">Destination</label><input type="text" id="dest" role="combobox" aria-expanded="false" aria-controls="destL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Au hasard"><button type="button" class="vid" id="vid" aria-label="Effacer la destination" hidden>×</button><div id="destL" class="sug" role="listbox" aria-label="Destinations" hidden></div></div>
 <div class="combo" hidden><label for="ami1">Ville de la 2e personne</label><input type="text" id="ami1" role="combobox" aria-expanded="false" aria-controls="ami1L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va1" aria-label="Enlever cette personne" hidden>×</button><div id="ami1L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div><div class="combo" hidden><label for="ami2">Ville de la 3e personne</label><input type="text" id="ami2" role="combobox" aria-expanded="false" aria-controls="ami2L" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tape une ville"><button type="button" class="vid" id="va2" aria-label="Enlever cette personne" hidden>×</button><div id="ami2L" class="sug" role="listbox" aria-label="Villes de départ de cette personne" hidden></div></div>
+<label class="ck w" for="pr" hidden><input type="checkbox" id="pr"><span>Gares à proximité aussi<small> (moins de 60 km de ta destination)</small></span></label>
 <div class="w"><button type="button" id="plus"></button></div>
 <fieldset class="w"><legend>Quel week-end ?</legend><p id="mois">Les billets TGV MAX sont visibles un mois à l’avance.</p><div class="chips" id="we"></div>
 <div id="sema" hidden><label class="ck" for="sem"><input type="checkbox" id="sem">Toute la semaine, pas seulement le week-end</label><label for="nu" id="nuits">Durée du séjour<select id="nu"><option value="0">De 1 à 7 nuits</option><option value="1">1 nuit</option><option value="2">2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option><option value="plus">+ de 7 nuits</option></select></label></div></fieldset>
@@ -131,6 +135,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <footer class="band"><div class="in">
 <p>Source : <a href="https://ressources.data.sncf.com/explore/dataset/tgvmax/">places MAX JEUNE et MAX SENIOR, SNCF Open Data</a>. Le fichier paraît une fois par jour et couvre 30 jours : une place peut partir ou se libérer entre-temps.</p>
 <p>La page compte un changement au maximum par trajet, le même jour, avec au moins 20 min dans la même gare et 1 h entre deux gares parisiennes. Les gares isolées (Roissy, Massy, Haute-Picardie…) ne sont pas proposées comme destinations.</p>
+<p>« Gares à proximité aussi » cherche dans un rayon de 60 km à vol d’oiseau autour de ta destination. Le trajet entre cette gare et ta ville est à organiser et à payer à part.</p>
 <p>À plusieurs, la page garde les villes où chacun a un aller-retour à 0 € et où vous passez au moins 3 h ensemble. Les favoris restent sur ton appareil. Les idées sur place sont des suggestions : vérifie les horaires avant d’y aller.</p>
 <p>Météo : modèle GFS de la NOAA, 16 jours au plus et peu fiable au-delà d’une semaine. « Soleil » garde les villes où il est prévu au moins 60 % de l’ensoleillement d’un ciel dégagé, en moyenne sur le séjour. « Bord de mer » et « Montagne » suivent un classement fait à la main, limité aux villes en bord de mer et à celles en montagne ou à son pied.</p>
 <p>Page personnelle et non officielle, sans lien avec la SNCF. Places publiées par SNCF Voyageurs sous licence ODbL, sans garantie : vérifie toujours sur SNCF Connect avant de t’organiser.</p>
@@ -203,7 +208,7 @@ const IDEES = {
   "Vannes": "Longer les remparts et leurs jardins|Trouver la maison de Vannes et sa Femme, sculptées dans le bois|Marcher du port jusqu’à la presqu’île de Conleau, au bord du golfe"
 };
 
-let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, sem: false, nu: '0', tri: 'stay', sel: null };
+let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', pr: false, p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, sem: false, nu: '0', tri: 'stay', sel: null };
 let P, info, wes = [], res = [], cur = null, sac = [], rangs = {}, pos = {}, anim = 0, meteo = null, genre = {};
 // Un trajet reçu par lien ne remplace pas les réglages gardés, tant que la personne n'a rien changé.
 let lien = null, nbAmis = 0;
@@ -219,10 +224,21 @@ const criteres = (aller, retour, plus) => {
   const f = { ...S, ...plus };
   return { ville: f.ville, aller, retour, allerMoins: f.p0, allerPlus: f.p1, retourPlus: f.p2, retourPlus2: f.p3, h1: f.h1, h2: f.h2, direct: f.di, maintenant: maintenant() };
 };
+// Gares à moins de 60 km de la destination, à vol d'oiseau. « dehors » : les villes sans place TGV MAX en ce moment.
+let auto = false;
+const RAYON = 60, geo = {}, dehors = new Map(), pres = new Map();
+const km = (a, b) => { const p = Math.PI / 180, h = Math.sin((b[0] - a[0]) * p / 2) ** 2 + Math.cos(a[0] * p) * Math.cos(b[0] * p) * Math.sin((b[1] - a[1]) * p / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+function proches(v) {
+  if (!pres.has(v)) pres.set(v, new Map([[v, 0], ...Object.keys(rangs).filter(q => rangs[q] && q !== v && geo[q] && geo[v]).map(q => [q, Math.max(1, Math.round(km(geo[q], geo[v])))]).filter(q => q[1] <= RAYON).sort((a, b) => a[1] - b[1])]));
+  return pres.get(v);
+}
+const avecProches = (o, plus) => { const f = { ...S, ...plus }; return f.pr && f.dest ? { ...o, proches: { dest: f.dest, km: proches(f.dest) } } : o; };
+// Bout de trajet à faire à part : gare d'arrivée et gare de retour, quand ce n'est pas la destination.
+const arrivee = t => t.trains.at(-1).v2, loin = (x, v) => v === x.ville ? '' : v;
 // Trajets d'une autre personne pour les mêmes dates, par destination. Gardés en mémoire : la recherche de pistes les demande souvent.
 const memo = new Map();
 function trajetsAmi(v, aller, retour, plus) {
-  const o = criteres(aller, retour, { ...plus, ville: v }), k = JSON.stringify(o);
+  const o = avecProches(criteres(aller, retour, { ...plus, ville: v }), plus), k = JSON.stringify(o) + (o.proches?.dest || '');
   if (!memo.has(k)) { if (memo.size > 400) memo.clear(); memo.set(k, new Map(chercher(P, rangs, o).map(x => [x.ville, x]))); }
   return memo.get(k);
 }
@@ -232,7 +248,7 @@ const cherche = (aller, retour, plus) => {
   const m = am.map(v => trajetsAmi(v, aller, retour, plus));
   return l.filter(x => m.every(q => q.has(x.ville))).map(x => ({ ...x, amis: m.map((q, i) => ({ ...q.get(x.ville), de: am[i] })) })).filter(x => sejour(x) >= 180);
 };
-const seul = (aller, retour, plus) => chercher(P, rangs, criteres(aller, retour, plus)).filter(x => {
+const seul = (aller, retour, plus) => chercher(P, rangs, avecProches(criteres(aller, retour, plus), plus)).filter(x => {
   if (S.dest) return x.ville === S.dest;
   const f = { ...S, ...plus };
   return (!f.gr || x.rang === 2) && (!(f.mer || f.mon) || (f.mer && genre[x.ville] === 'mer') || (f.mon && genre[x.ville] === 'montagne')) && (!f.sol || (ciel(x)?.moy ?? -1) >= SOLEIL);
@@ -256,6 +272,7 @@ function toutes(plus) {
   for (let d = $('d1').min; d < info.fin; d = plusJours(d, 1)) for (const n of nuits) { const e = plusJours(d, n); if (e <= info.fin) l.push(...cherche(d, e, net)); }
   return l;
 }
+const voisines = x => { const g = [arrivee(x.allers[x.a]), x.retours[x.r].trains[0].v1].filter(v => v !== x.ville); return g.length ? ', gare proche : ' + esc([...new Set(g)].join(' et ')) : ''; };
 const nbVilles = l => new Set(l.map(x => x.ville)).size;
 // Tous les résultats pour les dates choisies, avec des critères modifiés au besoin.
 const portee = plus => S.we === 'dates' ? (S.d1 && S.d2 > S.d1 ? cherche(S.d1, S.d2, plus) : []) : S.we === 'tous' ? toutes(plus) : cherche(S.we, plusJours(S.we, 2), plus);
@@ -273,6 +290,7 @@ function calcule() {
   const na = amis().length; nbAmis = Math.max(nbAmis, na);
   for (const i of [1, 2]) { $('ami' + i).value = S['ami' + i]; $('ami' + i).parentNode.hidden = nbAmis < i; $('va' + i).hidden = nbAmis < i; }
   $('plus').textContent = nbAmis ? '+ Ajouter une autre personne' : '+ Partir avec une personne d’une autre ville'; $('plus').parentNode.hidden = nbAmis > 1;
+  $('pr').closest('label').hidden = !S.dest;
   $('gr').closest('label').hidden = $('ty').hidden = !!S.dest;
   const loin = d => !meteo || d > meteo.fin;
   $('mt').textContent = !meteo ? 'Prévisions météo indisponibles : la case Soleil ne peut rien trouver.' : `Soleil : prévisions du ${court(meteo.calcul.slice(0, 10))}, jusqu’au ${jour(meteo.fin)} ${dt(meteo.fin).getDate()} ${MM[dt(meteo.fin).getMonth()].replace(".", "")}.` + (S.mer && S.mon ? ' Mer et montagne cochées : l’une ou l’autre.' : '');
@@ -322,8 +340,8 @@ function etapes(t) {
     return h;
   }).join('') + '</ol>';
 }
-function trajet(titre, id, l, i) {
-  const t = l[i], opt = x => `${jour(x.trains[0].date).slice(0, 3)}. ${x.trains[0].h1} → ${x.trains.at(-1).h2}, ${x.trains.length > 1 ? 'via ' + x.trains[0].v2 : 'direct'}`;
+function trajet(titre, id, l, i, pre) {
+  const t = l[i], opt = x => `${jour(x.trains[0].date).slice(0, 3)}. ${x.trains[0].h1} → ${x.trains.at(-1).h2}, ${x.trains.length > 1 ? 'via ' + x.trains[0].v2 : 'direct'}${pre(x)}`;
   return `<div class="trip"><div class="head"><h3 style="font-size:28px">${titre} ${jour(t.trains[0].date)} ${court(t.trains[0].date)}</h3><span>${duree(t.arr - t.dep)}</span></div>
   <label for="${id}" style="display:block;margin-top:10px">${l.length > 1 ? l.length + ' horaires possibles' : 'Seul horaire possible'}<select id="${id}">${l.map((x, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc(opt(x))}</option>`).join('')}</select></label>${etapes(t)}</div>`;
 }
@@ -374,10 +392,15 @@ function vide() {
   let motif = '';
   const am = amis(), chezAmi = S.dest && am.includes(S.dest);
   if (am.length && w !== 'tous') {
-    const v = [S.ville, ...am], de = (q, i) => i ? new Set(trajetsAmi(q, a, b).keys()) : new Set(chercher(P, rangs, criteres(a, b)).map(x => x.ville));
+    const v = [S.ville, ...am], de = (q, i) => i ? new Set(trajetsAmi(q, a, b).keys()) : new Set((S.dest ? seul(a, b) : chercher(P, rangs, criteres(a, b))).map(x => x.ville));
     const sans = v.filter((q, i) => { const t = de(q, i); return S.dest ? !t.has(S.dest) : !t.size; });
     motif = chezAmi ? `${S.dest} est déjà la ville de départ d’une des personnes. Choisis une autre destination, ou enlève cette personne.` : sans.length ? `Pas d’aller-retour à 0 €${S.dest ? ' vers ' + S.dest : ''} depuis ${sans.join(' et ')}.` : 'Chacun a des trajets, mais pas vers la même ville au même moment, avec tes réglages actuels.';
-  } else  if (S.dest && w !== 'tous') {
+  } else if (S.dest && S.pr) {
+    const v = [...proches(S.dest).keys()].filter(q => q !== S.dest && q !== S.ville);
+    motif = v.length ? `J’ai aussi cherché dans les gares proches : ${v.slice(0, 6).join(', ')}${v.length > 6 ? '…' : ''}` + (v.length > 6 ? '' : '.') : 'Il n’y a pas d’autre gare avec des places TGV MAX à moins de 60 km.';
+  } else if (S.dest && dehors.has(S.dest)) {
+    motif = `${S.dest} n’a pas de place TGV MAX en ce moment. Coche « Gares à proximité aussi » pour arriver à côté.`;
+  } else if (S.dest && w !== 'tous') {
     const m = sens(P, criteres(a, b), S.dest);
     motif = m.aller && m.retour ? 'Il y a des places dans les deux sens, mais tes horaires les écartent.' : m.aller ? 'Il y a un aller, mais pas de retour à ces dates.' : m.retour ? 'Il y a un retour, mais pas d’aller à ces dates.' : 'Ni aller ni retour à ces dates.';
   } else if (S.sol && !S.dest && w !== 'tous' && (!meteo || b > meteo.fin)) motif = meteo ? `Les prévisions s’arrêtent au ${jour(meteo.fin)} ${court(meteo.fin)} : la météo de ces dates n’est pas encore connue.` : 'Les prévisions météo n’ont pas pu être chargées.';
@@ -385,6 +408,11 @@ function vide() {
   plans = chezAmi ? [] : pistes(a, b);
   const maj = t => t[0].toUpperCase() + t.slice(1);
   const bout = plans.map((p, i) => `<button type="button" data-i="${i}"><b>${esc(S.dest ? S.dest : nomsVilles(p.l))}</b><span>${maj([p.quand, p.w && plage(p.w, plusJours(p.w, 2)), ...p.t].filter(Boolean).join(', '))}</span></button>`);
+  // Une gare voisine, aux mêmes dates : c'est la piste la plus proche de la demande.
+  if (S.dest && !S.pr && !chezAmi) {
+    const l = portee({ pr: true });
+    if (l.length) { plans.push({ set: { pr: true } }); bout.unshift(`<button type="button" data-i="${plans.length - 1}"><b>${esc(S.dest)}, par une gare proche</b><span>${esc([...new Set(l.flatMap(x => [arrivee(x.allers[x.a]), x.retours[x.r].trains[0].v1]))].filter(v => v !== S.dest).slice(0, 4).join(', '))}, mêmes dates</span></button>`); }
+  }
   // « Peu importe » : proposer toute la semaine, ou toutes les durées.
   if (w === 'tous' && !chezAmi) {
     const set = !S.sem ? { sem: true, nu: '0' } : S.nu !== '0' ? { nu: '0' } : null, l = set ? toutes(set) : [];
@@ -395,11 +423,19 @@ function vide() {
     const set = { sol: false, mer: false, mon: false, gr: false }, seul = S.sol && (genres || S.gr) && { sol: false };
     for (const x of [seul, set].filter(Boolean)) { const l = portee(x); if (l.length) { plans.push({ set: x }); bout.push(`<button type="button" data-i="${plans.length - 1}"><b>${esc(nomsVilles(l))}</b><span>${x === seul || !(genres || S.gr) ? 'Sans tenir compte de la météo' : 'Tous les types de ville'}, mêmes dates</span></button>`); break; } }
   }
-  return `<h2>${titre}</h2>${motif ? `<p>${motif}</p>` : ''}${S.dest ? `<p>${F.villes.includes(S.dest) ? esc(S.dest) + ' est dans tes favoris : ses nouveaux week-ends seront signalés en haut de la page.' : 'Ajoute ' + esc(S.dest) + ' à tes favoris : ses nouveaux week-ends seront signalés en haut de la page.'}</p><p>${boutonFav(S.dest)}</p>` : ''}` + (bout.length ? `<p><b>Ce qui marche, en un clic :</b></p><div class="pistes">${bout.join('')}</div>` : `<p>Rien non plus aux autres dates. Essaie une autre ville de départ, ou actualise les places demain.</p>`);
+  return `<h2>${titre}</h2>${motif ? `<p>${motif}</p>` : ''}${S.dest && !dehors.has(S.dest) ? `<p>${F.villes.includes(S.dest) ? esc(S.dest) + ' est dans tes favoris : ses nouveaux week-ends seront signalés en haut de la page.' : 'Ajoute ' + esc(S.dest) + ' à tes favoris : ses nouveaux week-ends seront signalés en haut de la page.'}</p><p>${boutonFav(S.dest)}</p>` : ''}` + (bout.length ? `<p><b>Ce qui marche, en un clic :</b></p><div class="pistes">${bout.join('')}</div>` : `<p>Rien non plus aux autres dates. Essaie une autre ville de départ, ou actualise les places demain.</p>`);
 }
 // Du premier départ au dernier retour.
 const bornes = x => [gens(x).map(g => g.allers[g.a].trains[0].date).sort()[0], gens(x).map(g => g.retours[g.r].trains[0].date).sort().at(-1)];
-const boutonFav = v => `<button type="button" data-fav="${esc(v)}">${F.villes.includes(v) ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}</button>`;
+const boutonFav = v => dehors.has(v) ? '' : `<button type="button" data-fav="${esc(v)}">${F.villes.includes(v) ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}</button>`;
+// Dit quelles gares voisines servent, à quelle distance, et que ce bout de trajet reste à organiser.
+function bouts(x) {
+  const d = v => `${esc(v)}, à ${proches(x.ville).get(v)} km à vol d’oiseau`, l = gens(x).map((g, i) => {
+    const a = loin(x, arrivee(g.allers[g.a])), r = loin(x, g.retours[g.r].trains[0].v1), qui = x.amis ? `Depuis ${esc(depart(x, i))} : ` : '';
+    return !a && !r ? '' : `<br>${qui}${a && a === r ? `${qui ? 'a' : 'A'}rrivée et retour par ${d(a)}` : [`${qui ? 'a' : 'A'}rrivée à ${a ? d(a) : esc(x.ville)}`, r ? `retour depuis ${d(r)}` : `retour depuis ${esc(x.ville)}`].join(', ')}.`;
+  }).join('');
+  return l && `<p class="fin"><b>Gare à proximité</b>${l}<br>Le trajet jusqu’à ${esc(x.ville)} (TER, car…) n’est pas compris dans TGV MAX. Vérifie ses horaires avant de réserver.</p>`;
+}
 function autresDates(x) {
   const l = S.we === 'tous' ? res.filter(y => y.ville === x.ville).sort((a, b) => a.aller < b.aller ? -1 : a.aller > b.aller ? 1 : a.retour < b.retour ? -1 : 1) : [];
   const j = d => `${jour(d).slice(0, 3)}. ${court(d)}`, n = y => Math.round((dt(y.retour) - dt(y.aller)) / 864e5);
@@ -411,8 +447,8 @@ function dessine() {
   $('go').disabled = !S.dest && !res.length; $('go').textContent = S.dest ? 'Plutôt au hasard' : x ? 'Une autre destination' : 'Surprends-moi';
   if (x) {
     const nb = x.allers[x.a].trains.length + x.retours[x.r].trains.length, st = sejour(x);
-    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(...bornes(x)).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div>${autresDates(x)}<p>${st < 180 ? `<b class="tight">${x.amis ? 'Ces horaires ne vous laissent presque pas de temps ensemble.' : 'Ces deux horaires ne laissent pas le temps de visiter.'}</b>` : x.amis ? `<b>${duree(st)} ensemble sur place.</b>` : `<b>${duree(st)} sur place</b>, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${x.amis ? 'Réservations à 0 €, train par train : ' + gens(x).map((g, i) => `${g.allers[g.a].trains.length + g.retours[g.r].trains.length} depuis ${esc(depart(x, i))}`).join(', ') + '.' : nb + ' réservations à 0 €, à faire train par train.'} MAX JEUNE en autorise 6 à la fois${x.amis ? ' par personne' : ''}.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}${IDEES[x.ville] ? `<div class="idees"><b>À faire sur place</b><ul>${IDEES[x.ville].split('|').map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a><div class="actes"><button type="button" id="part" aria-expanded="false">Partager ce trajet</button>${boutonFav(x.ville)}</div><div id="envoi" hidden></div>`;
-    const deux = (g, i) => trajet('Aller', 'oa' + i, g.allers, g.a) + trajet('Retour', 'or' + i, g.retours, g.r);
+    $('who').innerHTML = `<p style="margin:0;font-weight:600">${plage(...bornes(x)).replace(/^d/, 'D')}</p><div class="big">${esc(x.ville)}</div>${autresDates(x)}${bouts(x)}<p>${st < 180 ? `<b class="tight">${x.amis ? 'Ces horaires ne vous laissent presque pas de temps ensemble.' : 'Ces deux horaires ne laissent pas le temps de visiter.'}</b>` : x.amis ? `<b>${duree(st)} ensemble sur place${bouts(x) ? ', trajets à part compris' : ''}.</b>` : `<b>${duree(st)} sur place</b>${bouts(x) ? ', trajet à part compris' : ''}, pour ${duree(route(x))} de trajet aller-retour.`}</p><p>${x.amis ? 'Réservations à 0 €, train par train : ' + gens(x).map((g, i) => `${g.allers[g.a].trains.length + g.retours[g.r].trains.length} depuis ${esc(depart(x, i))}`).join(', ') + '.' : nb + ' réservations à 0 €, à faire train par train.'} MAX JEUNE en autorise 6 à la fois${x.amis ? ' par personne' : ''}.</p>${(c => c ? `<dl>${c.jours.map(([d, m]) => `<div><dt>${jour(d).slice(0, 3)}. ${dt(d).getDate()}</dt><dd>${motCiel(+m[0])}, ${+m[1]}°${m[2] >= 1 ? `, pluie ${Math.round(m[2])} mm` : ''}</dd></div>`).join('')}</dl>` : meteo?.villes[x.ville] ? '<p style="color:var(--mut)">Météo pas encore connue pour toutes ces dates.</p>' : '')(ciel(x))}${IDEES[x.ville] ? `<div class="idees"><b>À faire sur place</b><ul>${IDEES[x.ville].split('|').map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}<a class="book" href="https://www.sncf-connect.com" target="_blank" rel="noopener">Vérifier sur SNCF Connect</a><div class="actes"><button type="button" id="part" aria-expanded="false">Partager ce trajet</button>${boutonFav(x.ville)}</div><div id="envoi" hidden></div>`;
+    const deux = (g, i) => trajet('Aller', 'oa' + i, g.allers, g.a, t => loin(x, arrivee(t)) && ', arrivée ' + arrivee(t)) + trajet('Retour', 'or' + i, g.retours, g.r, t => loin(x, t.trains[0].v1) && ', départ ' + t.trains[0].v1);
     $('trips').innerHTML = x.amis ? gens(x).map((g, i) => `<div class="grp g${i}"><h3>Depuis ${esc(depart(x, i))}</h3><div class="trips">${deux(g, i)}</div></div>`).join('') : deux(x, 0);
   } else $('none').innerHTML = vide();
   const tri = { date: (a, b) => a.aller < b.aller ? -1 : a.aller > b.aller ? 1 : sejour(b) - sejour(a), az: (a, b) => a.ville.localeCompare(b.ville, 'fr'), fast: (a, b) => route(a) - route(b), stay: (a, b) => sejour(b) - sejour(a) }[S.tri];
@@ -423,7 +459,7 @@ function dessine() {
   $('all').hidden = !l.length || (S.dest && l.length < 2);
   $('list').innerHTML = l.map(y => {
     const a = y.allers[y.a], r = y.retours[y.r], q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`, v = [...new Set([a, r].flatMap(t => t.trains.length > 1 ? [t.trains[0].v2] : []))];
-    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${une ? y.ville === x?.ville : y === x}"><b>${esc(y.ville)}${F.villes.includes(y.ville) ? ' ★' : ''}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + (nd.get(y.ville) > 1 ? ` ou ${nd.get(y.ville) - 1} autre${nd.get(y.ville) > 2 ? 's' : ''} date${nd.get(y.ville) > 2 ? 's' : ''}` : '') + '<br>' : ''}${y.amis ? gens(y).map((g, i) => `${esc(depart(y, i))} : ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('<br>') : `${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}`}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
+    return `<button type="button" data-k="${esc(cle(y))}" aria-current="${une ? y.ville === x?.ville : y === x}"><b>${esc(y.ville)}${F.villes.includes(y.ville) ? ' ★' : ''}</b><span>${duree(sejour(y))}</span><small>${S.we === 'tous' ? plage(y.aller, y.retour) + (nd.get(y.ville) > 1 ? ` ou ${nd.get(y.ville) - 1} autre${nd.get(y.ville) > 2 ? 's' : ''} date${nd.get(y.ville) > 2 ? 's' : ''}` : '') + '<br>' : ''}${y.amis ? gens(y).map((g, i) => `${esc(depart(y, i))} : ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('<br>') : `${q(a)}, retour ${q(r)}<br>${v.length ? 'via ' + esc(v.join(' et ')) : 'direct'}`}${voisines(y)}${(c => c ? `, ${motCiel(c.moy)} et ${Math.max(...c.jours.map(q => +q[1][1]))}°` : '')(ciel(y))}</small></button>`;
   }).join('');
   carte(x);
 }
@@ -461,6 +497,7 @@ function carte(x) {
     for (const [y, , i] of trains) for (const v of [y.v1, y.v2]) if (v !== x.ville && !departs.includes(v) && !vu.has(v)) { vu.add(v); viaQui.set(v, i); reserve(v, 7); }
     place(x.ville, 'sel');
     for (const v of vu) place(v, 'via');
+    for (const v of new Set(gens(x).flatMap(g => [arrivee(g.allers[g.a]), g.retours[g.r].trains[0].v1]))) if (v !== x.ville && pt(v) && pt(x.ville)) r += `<path class="loc" d="M${pt(v).map(n => n.toFixed())}L${pt(x.ville).map(n => n.toFixed())}"/>`;
     // Aller et retour se courbent chacun de leur côté, pour rester distincts.
     for (const [y, retour, i] of trains) {
       const a = pt(y.v1), b = pt(y.v2), k = .14 + .09 * i; if (!a || !b) continue;
@@ -476,7 +513,7 @@ function carte(x) {
   }
   const via = [...vu].filter(v => pt(v)).map(v => rond(pt(v), 5, `fill="var(--land)" stroke="var(--${['pop', 'a1', 'a2'][viaQui.get(v)]})" stroke-width="${(3 * u).toFixed(1)}" pointer-events="none"`)).join('');
   $('g').innerHTML = r + dots.join('') + via + departs.filter(v => pt(v)).map(v => rond(pt(v), 8, `fill="var(--sun)" stroke="#101a45" stroke-width="${(3 * u).toFixed(1)}"`)).join('') + lab.join('');
-  $('leg').innerHTML = [['o', 'Départ'], ['s', 'Destination'], ['p', 'Autre ville possible'], ...(x?.amis ? departs.map((v, i) => ['t' + i, 'Depuis ' + esc(v)]) : []), ['al', 'Aller'], ['re', 'Retour']].map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join('');
+  $('leg').innerHTML = [['o', 'Départ'], ['s', 'Destination'], ['p', 'Autre ville possible'], ...(x?.amis ? departs.map((v, i) => ['t' + i, 'Depuis ' + esc(v)]) : []), ['al', 'Aller'], ['re', 'Retour'], ...(r.includes('class="loc"') ? [['lo', 'Trajet à part']] : [])].map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join('');
   $('cap').hidden = !x; $('aide').hidden = !res.length;
   if (x) $('cap').innerHTML = `<b>${esc(x.ville)}</b>, ${duree(sejour(x))} ${x.amis ? 'ensemble' : 'sur place'}${S.we === 'tous' ? ', ' + plage(...bornes(x)) : ''}<span>Voir les horaires</span>`;
 }
@@ -490,7 +527,7 @@ function surprise() {
   const montre = () => { choisir(fin); if (innerWidth < 680) $('go').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); };
   (function pas() { if (!n--) return montre(); carte(res[Math.floor(Math.random() * res.length)]); anim = setTimeout(pas, 60 + (9 - n) * 14); })();
 }
-function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'nu', 'tri']) $(i).value = S[i]; for (const i of ['p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'sem', 'di']) $(i).checked = S[i]; }
+function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'nu', 'tri']) $(i).value = S[i]; for (const i of ['pr', 'p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'sem', 'di']) $(i).checked = S[i]; }
 
 // Villes favorites, gardées sur l'appareil. « vus » retient les jours possibles à la dernière visite, tous réglages ouverts :
 // un week-end n'est « nouveau » que si de nouvelles places sont parues, pas parce qu'un réglage a changé.
@@ -530,13 +567,14 @@ function adresse(x) {
   const al = q => q.allers[q.a], re = q => q.retours[q.r];
   const j = [jours(al, plusJours(x.aller, -1)), jours(al, plusJours(x.aller, 1)), jours(re, plusJours(x.retour, 1)), jours(re, plusJours(x.retour, 2))].map(Number).join('');
   if (j !== '0000') p.set('j', j);
+  if (S.pr && S.dest) p.set('pr', '1');
   if (x.amis) p.set('amis', x.amis.map(q => q.de).join('~'));
-  p.set('t', g.map(q => al(q).dep + '-' + re(q).dep).join('~'));
+  p.set('t', g.map(q => `${al(q).dep}.${al(q).arr}-${re(q).dep}.${re(q).arr}`).join('~'));
   return SITE + '#' + p;
 }
 function message(x) {
-  const q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`;
-  return `${x.ville} à 0 € avec TGV MAX, ${plage(...bornes(x))}, trouvé avec Patato Max\n` + gens(x).map((g, i) => `Depuis ${depart(x, i)} : aller ${q(g.allers[g.a])}, retour ${q(g.retours[g.r])}`).join('\n');
+  const q = t => `${jour(t.trains[0].date).slice(0, 3)}. ${t.trains[0].h1} → ${t.trains.at(-1).h2}`, ou = (v, m) => v === x.ville ? '' : ` (${m} ${v})`;
+  return `${x.ville} à 0 € avec TGV MAX, ${plage(...bornes(x))}, trouvé avec Patato Max\n` + gens(x).map((g, i) => `Depuis ${depart(x, i)} : aller ${q(g.allers[g.a])}${ou(arrivee(g.allers[g.a]), 'arrivée à')}, retour ${q(g.retours[g.r])}${ou(g.retours[g.r].trains[0].v1, 'départ de')}`).join('\n');
 }
 async function partage() {
   const x = cur, url = adresse(x), text = message(x), z = $('envoi');
@@ -553,14 +591,14 @@ async function copie() {
 // Lit un trajet reçu. Rend null si l'adresse n'en contient pas.
 function lisLien(noms) {
   const p = new URLSearchParams(location.hash.slice(1)), de = p.get('de'), a = p.get('a'), du = p.get('du'), au = p.get('au'), date = /^20\d\d-\d\d-\d\d$/;
-  if (!noms.includes(de) || !noms.includes(a) || !date.test(du) || !date.test(au) || au <= du) return null;
+  if (!noms.includes(de) || !(noms.includes(a) || dehors.has(a)) || !date.test(du) || !date.test(au) || au <= du) return null;
   const j = /^[01]{4}$/.test(p.get('j') || '') ? p.get('j') : '0000', am = (p.get('amis') || '').split('~').filter(v => noms.includes(v));
-  return { de, a, du, au, j, am, t: (p.get('t') || '').split('~').map(x => x.split('-').map(Number)) };
+  return { de, a, du, au, j, am, t: (p.get('t') || '').split('~').map(x => x.split('-').map(y => y.split('.').map(Number))), pr: p.get('pr') === '1' };
 }
 // Reprend les trains exacts du lien, ou dit ce qui a changé.
 function montreLien() {
   const x = cur && cur.ville === lien.a ? cur : null; let pareil = !!x;
-  if (x) { gens(x).forEach((g, i) => { const [d, f] = lien.t[i] || [], a = g.allers.findIndex(q => q.dep === d), r = g.retours.findIndex(q => q.dep === f); if (a < 0 || r < 0) pareil = false; else { g.a = a; g.r = r; } }); dessine(); }
+  if (x) { gens(x).forEach((g, i) => { const [d = [], f = []] = lien.t[i] || [], est = ([dep, arr]) => q => q.dep === dep && (!arr || q.arr === arr), a = g.allers.findIndex(est(d)), r = g.retours.findIndex(est(f)); if (a < 0 || r < 0) pareil = false; else { g.a = a; g.r = r; } }); dessine(); }
   $('recu').innerHTML = `<b>On t’a envoyé un trajet vers ${esc(lien.a)}, ${plage(...(pareil ? bornes(x) : [lien.du, lien.au]))}</b>` + (pareil ? 'Tous les trains ont encore des places à 0 €. Il faut l’abonnement MAX JEUNE pour les réserver.' : x ? 'Un des trains n’a plus de place à 0 €. Voici un autre horaire possible.' : 'Il n’y a plus de places à 0 € pour ce trajet.');
   $('recu').hidden = false; $('pick').scrollIntoView({ behavior: 'auto' });
 }
@@ -572,10 +610,12 @@ const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 function combo(id, noms) {
   const ch = $(id), li = $(id + 'L'), dest = id !== 'ville', ami = id.startsWith('ami');
   const base = noms.map(v => ({ v, k: [v, ...Object.values(info.gares).filter(g => g[1] === v).map(g => g[0])].map(simple) }));
+  // Destination : les villes sans place TGV MAX aussi, pour arriver dans une gare proche.
+  if (id === 'dest') for (const v of dehors.keys()) base.push({ v, k: [simple(v)] });
   let opts = [], act = -1;
   const trouve = t => {
     const q = simple(t), note = o => Math.min(...o.k.map(k => k === q ? 0 : k.startsWith(q) ? 1 : (' ' + k).includes(' ' + q) ? 2 : q.length > 2 && k.includes(q) ? 3 : 9));
-    return base.filter(o => !dest || o.v !== S.ville).map(o => [note(o), o.v]).filter(o => o[0] < 9).sort((a, b) => a[0] - b[0] || rangs[b[1]] - rangs[a[1]] || a[1].localeCompare(b[1], 'fr'));
+    return base.filter(o => !dest || o.v !== S.ville).map(o => [note(o), o.v]).filter(o => o[0] < 9).sort((a, b) => a[0] - b[0] || (rangs[b[1]] || 0) - (rangs[a[1]] || 0) || a[1].localeCompare(b[1], 'fr'));
   };
   const ferme = () => { li.hidden = true; act = -1; ch.setAttribute('aria-expanded', 'false'); ch.removeAttribute('aria-activedescendant'); };
   const marque = () => { [...li.querySelectorAll('[data-n]')].forEach((e, i) => e.setAttribute('aria-selected', i === act)); const e = act >= 0 && li.children[act]; if (e && opts.length) { ch.setAttribute('aria-activedescendant', e.id); e.scrollIntoView({ block: 'nearest' }); } };
@@ -583,10 +623,12 @@ function combo(id, noms) {
     const t = tout ? '' : ch.value.trim();
     opts = t ? trouve(t).slice(0, 12).map(o => o[1]) : [...(dest ? [''] : []), ...GROSSES.filter(v => noms.includes(v) && !(dest && v === S.ville))];
     act = t && opts.length ? 0 : -1;
-    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : ami ? 'Aucune' : 'Au hasard'}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? ami ? 'C’est aussi ta ville de départ : pas besoin de l’ajouter.' : 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
+    li.innerHTML = opts.length ? opts.map((v, i) => `<div role="option" id="${id}${i}" data-n="${i}">${v ? esc(v) : ami ? 'Aucune' : 'Au hasard'}${v && dehors.has(v) ? '<small>gares proches</small>' : ''}</div>`).join('') + (t ? '' : '<p>Pour une autre ville, tape son nom.</p>') : `<p>${dest && simple(t) === simple(S.ville) ? ami ? 'C’est aussi ta ville de départ : pas besoin de l’ajouter.' : 'C’est ta ville de départ.' : 'Aucune place à 0 € pour cette ville dans les 30 jours. Vérifie l’orthographe ou essaie une ville voisine.'}</p>`;
     li.hidden = false; li.scrollTop = 0; ch.setAttribute('aria-expanded', 'true'); marque();
   };
-  const prend = v => { ferme(); ch.value = v; if (v !== S[id]) { S[id] = v; change(); } };
+  const prend = v => { ferme(); ch.value = v; if (v !== S[id]) { S[id] = v; // Une ville sans place TGV MAX coche la case ; elle se décoche en revenant à une ville qui en a.
+    if (id === 'dest' && dehors.has(v)) { auto ||= !S.pr; S.pr = $('pr').checked = true; } else if (id === 'dest' && auto) auto = S.pr = $('pr').checked = false;
+    change(); } };
   ch.addEventListener('focus', () => { ch.select(); ouvre(true); });
   ch.addEventListener('click', () => { if (li.hidden) ouvre(true); });
   ch.addEventListener('input', () => ouvre(false));
@@ -609,14 +651,17 @@ async function demarre(d) {
     const lit = async u => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
     const [i, c] = await Promise.all([lit('infos.json').then(r => r.json()), lit('places.csv').then(r => r.text())]);
     info = i; P = charger(c, i.gares);
+    try { for (const [v, la, lo] of await (await lit('villes.json')).json()) dehors.set(v, [la, lo]); } catch {}
     try { meteo = await (await lit('meteo.json')).json(); } catch {}
   } catch (e) { $('maj').className = 'old'; $('maj').textContent = 'Les places n’ont pas pu être chargées. Recharge la page.'; return; }
   const acc = {};
-  for (const [, v, la, lo, r, g] of Object.values(info.gares)) { if (g) genre[v] = g; rangs[v] = Math.max(rangs[v] || 0, r); if (la !== null) (acc[v] ||= []).push(XY(lo, la)); }
+  for (const [, v, la, lo, r, g] of Object.values(info.gares)) { if (g) genre[v] = g; rangs[v] = Math.max(rangs[v] || 0, r); if (la !== null) { (acc[v] ||= []).push(XY(lo, la)); (geo[v] ||= [la, lo]); } }
   for (const v in acc) pos[v] = [0, 1].map(k => acc[v].reduce((s, p) => s + p[k], 0) / acc[v].length);
   const noms = Object.keys(rangs).filter(v => rangs[v]).sort((a, b) => a.localeCompare(b, 'fr'));
+  // Une ville peut avoir des places un jour et plus le lendemain : elle passe alors d'une liste à l'autre.
+  for (const [v, p] of dehors) if (rangs[v] !== undefined) dehors.delete(v); else { geo[v] = p; pos[v] = XY(p[1], p[0]); }
   if (!noms.includes(S.ville)) S.ville = 'Lille';
-  if (!noms.includes(S.dest)) S.dest = '';
+  if (!noms.includes(S.dest) && !dehors.has(S.dest)) S.dest = '';
   combo('ville', noms); combo('dest', noms); combo('ami1', noms); combo('ami2', noms);
   for (const i of ['ami1', 'ami2']) if (!noms.includes(S[i])) S[i] = '';
   for (const i of ['h1', 'h2']) $(i).innerHTML = '<option value="00:00">à toute heure</option>' + Array.from({ length: 17 }, (_, k) => `<option value="${pad(k + 6)}:00">après ${k + 6} h</option>`).join('');
@@ -626,7 +671,7 @@ async function demarre(d) {
   lien = lisLien(noms);
   if (lien) {
     const f = [...lien.j].map(c => c === '1');
-    Object.assign(S, { ville: lien.de, dest: lien.a, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p3: f[3], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du + '|' + lien.au });
+    Object.assign(S, { ville: lien.de, dest: lien.a, pr: lien.pr, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p3: f[3], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du + '|' + lien.au });
     if (wes.includes(lien.du) && lien.au === plusJours(lien.du, 2)) S.we = lien.du; else { S.we = 'dates'; S.d1 = lien.du >= deb ? lien.du : ''; S.d2 = lien.du >= deb && lien.au <= info.fin ? lien.au : ''; }
   }
   if (S.we && S.we !== 'tous' && S.we !== 'dates' && !wes.includes(S.we)) S.we = null;
@@ -643,7 +688,7 @@ async function demarre(d) {
   $('favl').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; quitteLien(); S.dest = b.dataset.v; S.we = b.dataset.w; champs(); change(); $('pick').scrollIntoView({ behavior: 'auto' }); });
   $('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fav) basculeFav(b.dataset.fav); else if (b.id === 'part') partage(); else if (b.id === 'copie') copie(); });
   $('f').addEventListener('submit', e => { e.preventDefault(); surprise(); });
-  $('f').addEventListener('change', e => { const t = e.target; if (!(t.id in S) || t.type === 'text') return; S[t.id] = t.type === 'checkbox' ? t.checked : t.value; change(); });
+  $('f').addEventListener('change', e => { const t = e.target; if (!(t.id in S) || t.type === 'text') return; S[t.id] = t.type === 'checkbox' ? t.checked : t.value; if (t.id === 'pr') auto = false; change(); });
   $('we').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.we = b.dataset.v; if (S.we === 'dates' && !S.d1 && wes[0]) { S.d1 = wes[0]; S.d2 = plusJours(wes[0], 2); champs(); } change(); document.querySelector(`#we [data-v="${S.we}"]`).focus(); });
   $('tri').addEventListener('change', e => { S.tri = e.target.value; garde(); dessine(); });
   $('who').addEventListener('change', e => { if (e.target.id !== 'quand') return; const x = res.find(y => cle(y) === e.target.value); if (x) { choisir(x); $('quand').focus(); } });
