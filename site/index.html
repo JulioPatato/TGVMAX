@@ -121,7 +121,7 @@ footer{color:var(--mut);font-size:15px}footer p{max-width:70ch;margin:0 0 8px}
 <label for="d1" class="dt">Aller le<input type="date" id="d1"></label><label for="d2" class="dt">Retour le<input type="date" id="d2"></label>
 <label for="h1"><span id="l1">Partir</span><select id="h1"></select></label><label for="h2"><span id="l2">Revenir</span><select id="h2"></select></label>
 <label class="ck" for="p1"><input type="checkbox" id="p1"><span id="t1"></span></label><label class="ck" for="p2"><input type="checkbox" id="p2"><span id="t2"></span></label>
-<label class="ck" for="p0"><input type="checkbox" id="p0"><span id="t0"></span></label><label class="ck" for="p3"><input type="checkbox" id="p3"><span id="t3"></span></label>
+<label class="ck" for="p0"><input type="checkbox" id="p0"><span id="t0"></span></label><label class="ck" for="p4"><input type="checkbox" id="p4"><span id="t4"></span></label>
 <label class="ck" for="gr"><input type="checkbox" id="gr">Grandes villes seulement</label><label class="ck" for="di"><input type="checkbox" id="di">Trains directs seulement</label>
 <fieldset class="w" id="ty"><legend>Type de destination</legend><div class="trio"><label class="ck" for="mer"><input type="checkbox" id="mer">Bord de mer</label><label class="ck" for="mon"><input type="checkbox" id="mon">Montagne</label><label class="ck" for="sol"><input type="checkbox" id="sol">Soleil</label></div><p id="mt" role="status"></p></fieldset>
 <div class="w"><button id="go" type="submit" disabled>Surprends-moi</button></div>
@@ -208,7 +208,7 @@ const IDEES = {
   "Vannes": "Longer les remparts et leurs jardins|Trouver la maison de Vannes et sa Femme, sculptées dans le bois|Marcher du port jusqu’à la presqu’île de Conleau, au bord du golfe"
 };
 
-let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', pr: false, p0: false, p1: true, p2: false, p3: false, gr: false, mer: false, mon: false, sol: false, di: false, sem: false, nu: '0', tri: 'stay', sel: null };
+let S = { ville: 'Lille', dest: '', ami1: '', ami2: '', we: null, d1: '', d2: '', h1: '00:00', h2: '00:00', pr: false, p0: false, p1: true, p2: false, p4: false, gr: false, mer: false, mon: false, sol: false, di: false, sem: false, nu: '0', tri: 'stay', sel: null };
 let P, info, wes = [], res = [], cur = null, sac = [], rangs = {}, pos = {}, anim = 0, meteo = null, genre = {};
 // Un trajet reçu par lien ne remplace pas les réglages gardés, tant que la personne n'a rien changé.
 let lien = null, nbAmis = 0;
@@ -219,10 +219,10 @@ const gens = x => [x, ...(x.amis || [])], depart = (x, i) => i ? x.amis[i - 1].d
 const cle = x => x.ville + '|' + x.aller + '|' + x.retour;
 const garde = () => { if (!lien) try { localStorage.setItem('tgvmax-public', JSON.stringify(S)); } catch {} };
 
-// « plus » remplace des réglages de S (ex. { p3: true }).
+// « plus » remplace des réglages de S (ex. { p4: true }).
 const criteres = (aller, retour, plus) => {
   const f = { ...S, ...plus };
-  return { ville: f.ville, aller, retour, allerMoins: f.p0, allerPlus: f.p1, retourPlus: f.p2, retourPlus2: f.p3, h1: f.h1, h2: f.h2, direct: f.di, maintenant: maintenant() };
+  return { ville: f.ville, aller, retour, allerMoins: f.p0, allerPlus: f.p1, retourMoins: f.p4, retourPlus: f.p2, h1: f.h1, h2: f.h2, direct: f.di, maintenant: maintenant() };
 };
 // Gares à moins de 60 km de la destination, à vol d'oiseau. « dehors » : les villes sans place TGV MAX en ce moment.
 let auto = false;
@@ -268,7 +268,7 @@ const motCiel = p => p >= SOLEIL ? 'soleil' : p >= 35 ? 'éclaircies' : 'couvert
 const semaine = () => S.we === 'tous' && S.sem;
 function toutes(plus) {
   const f = { ...S, ...plus }, l = []; if (!f.sem) return wes.flatMap(w => cherche(w, plusJours(w, 2), plus));
-  const net = { ...plus, p0: false, p1: false, p2: false, p3: false }, nuits = f.nu === '0' ? [1, 2, 3, 4, 5, 6, 7] : f.nu === 'plus' ? Array.from({ length: 23 }, (_, i) => i + 8) : [+f.nu];
+  const net = { ...plus, p0: false, p1: false, p2: false, p4: false }, nuits = f.nu === '0' ? [1, 2, 3, 4, 5, 6, 7] : f.nu === 'plus' ? Array.from({ length: 23 }, (_, i) => i + 8) : [+f.nu];
   for (let d = $('d1').min; d < info.fin; d = plusJours(d, 1)) for (const n of nuits) { const e = plusJours(d, n); if (e <= info.fin) l.push(...cherche(d, e, net)); }
   return l;
 }
@@ -302,10 +302,10 @@ function calcule() {
   res = S.we === 'dates' ? perso() : S.we === 'tous' ? tout : par[wes.indexOf(S.we)];
   const a = S.we === 'dates' ? S.d1 : semaine() ? '' : S.we === 'tous' ? wes[0] : S.we, b = S.we === 'dates' ? S.d2 : a && plusJours(a, 2);
   $('sema').hidden = S.we !== 'tous'; $('nuits').hidden = !S.sem;
-  for (const i of ['p0', 'p1', 'p2', 'p3']) $(i).closest('label').hidden = semaine();
+  for (const i of ['p0', 'p1', 'p2', 'p4']) $(i).closest('label').hidden = semaine();
   document.querySelectorAll('.dt').forEach(e => e.hidden = S.we !== 'dates');
   $('l1').textContent = a ? 'Partir ' + jour(a) : 'Partir'; $('l2').textContent = b ? 'Revenir ' + jour(b) : 'Revenir';
-  $('t0').textContent = a ? 'Je peux partir ' + jour(plusJours(a, -1)) : 'Je peux partir la veille'; $('t3').textContent = b ? 'Je peux rentrer ' + jour(plusJours(b, 2)) : 'Je peux rentrer deux jours après';
+  $('t0').textContent = a ? 'Je peux partir ' + jour(plusJours(a, -1)) : 'Je peux partir la veille'; $('t4').textContent = b ? 'Je peux rentrer ' + jour(plusJours(b, -1)) : 'Je peux rentrer la veille';
   $('t1').textContent = a ? 'Je peux partir ' + jour(plusJours(a, 1)) : 'Je peux partir le lendemain'; $('t2').textContent = b ? 'Je peux rentrer ' + jour(plusJours(b, 1)) : 'Je peux rentrer le lendemain';
   sac = [];
   favoris();
@@ -351,7 +351,7 @@ const nomsVilles = l => { const v = [...new Set([...l].sort((a, b) => b.rang - a
 // Cherche le plus petit changement de réglages (un, deux, puis trois) qui donne des villes, d'abord à ces dates, puis aux autres week-ends.
 function pistes(a, b) {
   const J = n => jour(plusJours(n < 0 || n === 1.5 ? a : b, n === 1.5 ? 1 : n)), regl = [
-    !S.p1 && ['partir aussi ' + J(1.5), { p1: true }], !S.p2 && ['rentrer aussi ' + J(1), { p2: true }], !S.p3 && ['rentrer aussi ' + J(2), { p3: true }], !S.p0 && ['partir aussi ' + J(-1), { p0: true }],
+    !S.p1 && ['partir aussi ' + J(1.5), { p1: true }], !S.p2 && ['rentrer aussi ' + J(1), { p2: true }], !S.p4 && ['rentrer aussi ' + jour(plusJours(b, -1)), { p4: true }], !S.p0 && ['partir aussi ' + J(-1), { p0: true }],
     S.di && ['accepter un changement', { di: false }], (S.h1 !== '00:00' || S.h2 !== '00:00') && ['accepter toutes les heures', { h1: '00:00', h2: '00:00' }],
 
   ].filter(Boolean);
@@ -368,7 +368,7 @@ function pistes(a, b) {
   // Si tout oblige à changer les réglages : dates libres, hors week-end aussi, de 1 à 4 nuits.
   const libres = [];
   if (!ailleurs.some(t => !t[0].t.length)) {
-    const net = { p0: false, p1: false, p2: false, p3: false };
+    const net = { p0: false, p1: false, p2: false, p4: false };
     for (let d = $('d1').min; d < info.fin; d = plusJours(d, 1)) for (let n = 1; n < 5; n++) {
       const f = plusJours(d, n), l = f <= info.fin ? cherche(d, f, net) : [];
       if (l.length) libres.push({ set: { ...net, we: 'dates', d1: d, d2: f }, t: [], l, quand: `${jour(d)} ${court(d)} au ${jour(f)} ${court(f)}` });
@@ -527,7 +527,7 @@ function surprise() {
   const montre = () => { choisir(fin); if (innerWidth < 680) $('go').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); };
   (function pas() { if (!n--) return montre(); carte(res[Math.floor(Math.random() * res.length)]); anim = setTimeout(pas, 60 + (9 - n) * 14); })();
 }
-function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'nu', 'tri']) $(i).value = S[i]; for (const i of ['pr', 'p0', 'p1', 'p2', 'p3', 'gr', 'mer', 'mon', 'sol', 'sem', 'di']) $(i).checked = S[i]; }
+function champs() { for (const i of ['ville', 'dest', 'ami1', 'ami2', 'd1', 'd2', 'h1', 'h2', 'nu', 'tri']) $(i).value = S[i]; for (const i of ['pr', 'p0', 'p1', 'p2', 'p4', 'gr', 'mer', 'mon', 'sol', 'sem', 'di']) $(i).checked = S[i]; }
 
 // Villes favorites, gardées sur l'appareil. « vus » retient les jours possibles à la dernière visite, tous réglages ouverts :
 // un week-end n'est « nouveau » que si de nouvelles places sont parues, pas parce qu'un réglage a changé.
@@ -541,7 +541,7 @@ function favoris() {
   const par = plus => wes.map(w => new Map(chercher(P, rangs, criteres(w, plusJours(w, 2), plus)).map(x => [x.ville, x])));
   const k = v => S.ville + '|' + v;
   if (l.some(v => F.vus[k(v)]?.maj !== info.maj)) {
-    const tout = par({ p0: true, p1: true, p2: true, p3: true, h1: '00:00', h2: '00:00', di: false });
+    const tout = par({ p0: true, p1: true, p2: true, p4: true, h1: '00:00', h2: '00:00', di: false });
     for (const v of l) {
       const e = F.vus[k(v)]; if (e?.maj === info.maj) continue;
       const la = [...new Set(tout.flatMap(m => m.has(v) ? couples(m.get(v)) : []))];
@@ -565,8 +565,8 @@ function basculeFav(v) {
 function adresse(x) {
   const g = gens(x), p = new URLSearchParams({ de: S.ville, a: x.ville, du: x.aller, au: x.retour }), jours = (f, d) => g.some(q => f(q).trains[0].date === d);
   const al = q => q.allers[q.a], re = q => q.retours[q.r];
-  const j = [jours(al, plusJours(x.aller, -1)), jours(al, plusJours(x.aller, 1)), jours(re, plusJours(x.retour, 1)), jours(re, plusJours(x.retour, 2))].map(Number).join('');
-  if (j !== '0000') p.set('j', j);
+  const j = [jours(al, plusJours(x.aller, -1)), jours(al, plusJours(x.aller, 1)), jours(re, plusJours(x.retour, 1)), false, jours(re, plusJours(x.retour, -1))].map(Number).join('');
+  if (j !== '00000') p.set('j', j);
   if (S.pr && S.dest) p.set('pr', '1');
   if (x.amis) p.set('amis', x.amis.map(q => q.de).join('~'));
   p.set('t', g.map(q => `${al(q).dep}.${al(q).arr}-${re(q).dep}.${re(q).arr}`).join('~'));
@@ -592,8 +592,11 @@ async function copie() {
 function lisLien(noms) {
   const p = new URLSearchParams(location.hash.slice(1)), de = p.get('de'), a = p.get('a'), du = p.get('du'), au = p.get('au'), date = /^20\d\d-\d\d-\d\d$/;
   if (!noms.includes(de) || !(noms.includes(a) || dehors.has(a)) || !date.test(du) || !date.test(au) || au <= du) return null;
-  const j = /^[01]{4}$/.test(p.get('j') || '') ? p.get('j') : '0000', am = (p.get('amis') || '').split('~').filter(v => noms.includes(v));
-  return { de, a, du, au, j, am, t: (p.get('t') || '').split('~').map(x => x.split('-').map(y => y.split('.').map(Number))), pr: p.get('pr') === '1' };
+  // j : partir la veille, le lendemain, rentrer le lendemain, deux jours après (anciens liens seulement), la veille.
+  let j = /^[01]{4,5}$/.test(p.get('j') || '') ? p.get('j') : '0000', fin = au;
+  if (j[3] === '1') { fin = plusJours(au, 1); j = j.slice(0, 2) + '101'; }
+  const am = (p.get('amis') || '').split('~').filter(v => noms.includes(v));
+  return { de, a, du, au: fin, j, am, t: (p.get('t') || '').split('~').map(x => x.split('-').map(y => y.split('.').map(Number))), pr: p.get('pr') === '1' };
 }
 // Reprend les trains exacts du lien, ou dit ce qui a changé.
 function montreLien() {
@@ -671,7 +674,7 @@ async function demarre(d) {
   lien = lisLien(noms);
   if (lien) {
     const f = [...lien.j].map(c => c === '1');
-    Object.assign(S, { ville: lien.de, dest: lien.a, pr: lien.pr, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p3: f[3], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du + '|' + lien.au });
+    Object.assign(S, { ville: lien.de, dest: lien.a, pr: lien.pr, ami1: lien.am[0] || '', ami2: lien.am[1] || '', p0: f[0], p1: f[1], p2: f[2], p4: !!f[4], h1: '00:00', h2: '00:00', di: false, sel: lien.a + '|' + lien.du + '|' + lien.au });
     if (wes.includes(lien.du) && lien.au === plusJours(lien.du, 2)) S.we = lien.du; else { S.we = 'dates'; S.d1 = lien.du >= deb ? lien.du : ''; S.d2 = lien.du >= deb && lien.au <= info.fin ? lien.au : ''; }
   }
   if (S.we && S.we !== 'tous' && S.we !== 'dates' && !wes.includes(S.we)) S.we = null;

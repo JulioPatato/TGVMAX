@@ -50,7 +50,7 @@
     return r;
   }
 
-  // o : { ville, aller, retour, allerMoins, allerPlus, retourPlus, retourPlus2, h1, h2, direct, maintenant }
+  // o : { ville, aller, retour, allerMoins, allerPlus, retourMoins, retourPlus, h1, h2, direct, maintenant }
   function chercher(P, rangs, o) {
     const allers = new Map(), pr = o.proches;
     // Un kilomètre à finir par ses propres moyens : 25 min d'attente, puis 50 km/h.
@@ -66,17 +66,19 @@
     }
     const res = [];
     for (const [v, l] of allers) {
-      const ret = [[0, o.retour], o.retourPlus && [1, plusJours(o.retour, 1)], o.retourPlus2 && [1, plusJours(o.retour, 2)]].filter(Boolean)
+      const ret = [[0, o.retour], o.retourMoins && [1, plusJours(o.retour, -1)], o.retourPlus && [1, plusJours(o.retour, 1)]].filter(Boolean)
         .flatMap(([i, d]) => (pr ? [...pr.km.keys()] : [v]).flatMap(q => entre(P, q, o.ville, d, o.direct)).filter(x => i || x.dep >= enMin(d, o.h2)));
       if (!ret.length) continue;
-      const A = utiles(l), R = utiles(ret);
+      // Au moins une nuit sur place : partir et rentrer le même samedi ne compte pas.
+      const nuit = (a, b) => a.trains.at(-1).date < b.trains[0].date;
+      const A = utiles(l.filter(a => ret.some(b => nuit(a, b)))), R = utiles(ret.filter(b => l.some(a => nuit(a, b))));
       // Meilleur couple : le plus de temps sur place, une heure de train coûtant 1 h 30.
       let best = null;
       A.forEach((a, i) => R.forEach((b, j) => {
         // Sans aucun bout de trajet à part, le couple passe devant tous les autres.
         const ba = bout(a.trains.at(-1).v2), bb = bout(b.trains[0].v1);
         const s = (ba || bb ? 0 : 1e6) - ba - bb + b.dep - a.arr - 1.5 * (a.arr - a.dep + b.arr - b.dep);
-        if (b.dep - a.arr >= 180 && (!best || s > best.s)) best = { s, i, j };
+        if (b.dep - a.arr >= 180 && nuit(a, b) && (!best || s > best.s)) best = { s, i, j };
       }));
       if (best) res.push({ ville: v, rang: rangs[v] || 1, allers: A, retours: R, a: best.i, r: best.j, aller: o.aller, retour: o.retour });
     }
@@ -87,7 +89,7 @@
     const j = (d, ...n) => n.filter(x => x !== null).map(x => plusJours(d, x));
     return {
       aller: j(o.aller, 0, o.allerMoins ? -1 : null, o.allerPlus ? 1 : null).some(d => entre(P, o.ville, dest, d, o.direct).some(x => x.dep > o.maintenant)),
-      retour: j(o.retour, 0, o.retourPlus ? 1 : null, o.retourPlus2 ? 2 : null).some(d => entre(P, dest, o.ville, d, o.direct).length > 0)
+      retour: j(o.retour, 0, o.retourMoins ? -1 : null, o.retourPlus ? 1 : null).some(d => entre(P, dest, o.ville, d, o.direct).length > 0)
     };
   }
   root.Trajets = { sens, charger, chercher, enMin, plusJours };
